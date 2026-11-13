@@ -8,8 +8,12 @@ import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
 
+/**
+ * Item registry. Snake jade is both the ore drop and the armor repair material; the
+ * crown is a standalone helmet with its own feature renderer.
+ */
 public class ModItems {
-    // 所有物品都只声明引用，不进行静态初始化
+
     public static Item SNAKE_JADE;
     public static ArmorItem SNAKE_JADE_HELMET;
     public static ArmorItem SNAKE_JADE_CHESTPLATE;
@@ -23,13 +27,12 @@ public class ModItems {
     public static SpawnEggItem BLAZE_SERPENT_HATCHLING_SPAWN_EGG;
 
     public static void registerAll() {
-        Thinity.LOGGER.info("注册模组物品...");
 
-        // 蛇玉：蛇玉矿的掉落物，也是蛇玉护甲的修复材料
+        // Ore drop and repair material for the snake jade armor.
         SNAKE_JADE = register("snake_jade",
                 new Item(new Item.Settings()));
 
-        // 蛇玉护甲
+        // Four-piece set; a full set removes poison.
         SNAKE_JADE_HELMET = register("snake_jade_helmet",
                 new SnakeJadeArmorItem(ModArmorMaterials.SNAKE_JADE,
                         ArmorItem.Type.HELMET, new Item.Settings()));
@@ -46,12 +49,12 @@ public class ModItems {
                 new SnakeJadeArmorItem(ModArmorMaterials.SNAKE_JADE,
                         ArmorItem.Type.BOOTS, new Item.Settings()));
 
-        // 皇冠头盔：5 点护甲，戴在头上
+        // Standalone helmet; the visible crown is rendered as a player feature.
         CROWN_HELMET = register("crown_helmet",
                 new CrownHelmetItem(net.minecraft.registry.entry.RegistryEntry.of(ModArmorMaterials.CROWN),
                         ArmorItem.Type.HELMET, new Item.Settings().maxDamage(500)));
 
-        // 注册刷怪蛋
+        // Spawn eggs mirror the entity registry.
         SNAKE_SPAWN_EGG = register("snake_spawn_egg",
                 new SpawnEggItem(ModEntities.SNAKE, 0xFFFFFFFF, 0xFFFFFFFF,
                         new Item.Settings()));
@@ -72,7 +75,6 @@ public class ModItems {
                 new SpawnEggItem(ModEntities.BLAZE_SERPENT_HATCHLING, 0xFFFFFFFF, 0xFFFFFFFF,
                         new Item.Settings()));
 
-        // 添加到创造模式物品栏
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(entries -> {
             entries.add(SNAKE_JADE);
         });
@@ -93,7 +95,6 @@ public class ModItems {
             entries.add(BLAZE_SERPENT_HATCHLING_SPAWN_EGG);
         });
 
-        Thinity.LOGGER.info("物品注册完成！");
     }
 
     private static <T extends Item> T register(String name, T item) {

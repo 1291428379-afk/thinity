@@ -13,17 +13,18 @@ import net.minecraft.util.Identifier;
 import net.minecraft.world.biome.BiomeKeys;
 import net.minecraft.world.gen.GenerationStep;
 
+/**
+ * World generation hooks: the floating-islands chunk generator, snake jade ore in the
+ * overworld, and natural snake/king cobra spawns.
+ */
 public class ModWorldGeneration {
 
     public static void register() {
-        Thinity.LOGGER.info("注册世界生成 for " + Thinity.MOD_ID);
-
-        // 浮岛维度区块生成器
         Registry.register(Registries.CHUNK_GENERATOR,
                 Identifier.of(Thinity.MOD_ID, "floating_islands"),
                 FloatingIslandsChunkGenerator.CODEC);
 
-        // 蛇玉矿：主世界 -30 ~ -10 层生成
+        // Snake jade ore: Y -30..-10 in the overworld.
         BiomeModifications.addFeature(
                 BiomeSelectors.all(),
                 GenerationStep.Feature.UNDERGROUND_ORES,
@@ -31,7 +32,7 @@ public class ModWorldGeneration {
                         Identifier.of(Thinity.MOD_ID, "snake_jade_ore"))
         );
 
-        // 普通蛇在主世界生成
+        // Natural snake spawns.
         BiomeModifications.addSpawn(
                 BiomeSelectors.includeByKey(
                         BiomeKeys.PLAINS,
@@ -49,7 +50,7 @@ public class ModWorldGeneration {
                 3
         );
 
-        // KingCobra 在主世界丛林生成
+        // King Cobra spawns in jungle biomes.
         BiomeModifications.addSpawn(
                 BiomeSelectors.includeByKey(
                         BiomeKeys.JUNGLE,
@@ -62,8 +63,5 @@ public class ModWorldGeneration {
                 1,
                 1
         );
-
-        // BlazeSerpentKing 不再自然生成：
-        // 它由 thinity:ruins1 结构文件（ruins1.nbt）里的结构实体固定放在遗迹中央。
     }
 }

@@ -9,6 +9,10 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.Identifier;
 import java.util.EnumMap;
 
+/**
+ * Armor material definitions. Snake jade keeps the old fossil set stats:
+ * 4/8/6/4 defense, 10 durability multiplier, and 2 toughness.
+ */
 public final class ModArmorMaterials {
 
     public static final ArmorMaterial SNAKE_JADE = new ArmorMaterial(
@@ -26,7 +30,7 @@ public final class ModArmorMaterials {
             0.0F
     );
 
-    /** 皇冠头盔：5 点护甲。 */
+    // Helmet-only material; the crown uses its own armor layer.
     public static final ArmorMaterial CROWN = new ArmorMaterial(
             new EnumMap<>(ArmorItem.Type.class) {{
                 put(ArmorItem.Type.HELMET, 5);

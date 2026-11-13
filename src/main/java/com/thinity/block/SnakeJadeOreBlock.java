@@ -12,9 +12,9 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
 /**
- * 蛇玉矿：
- * - 只有钻石镐/下界合金镐 + 精准采集才掉蛇玉
- * - 其他情况什么都不掉（不调用 super，跳过原版战利品表）
+ * Snake jade ore. Drops exactly one snake jade only when mined with a diamond or
+ * netherite pickaxe enchanted with silk touch. Overriding afterBreak without calling
+ * super also prevents the vanilla loot table from dropping the ore itself.
  */
 public class SnakeJadeOreBlock extends Block {
 
@@ -22,6 +22,7 @@ public class SnakeJadeOreBlock extends Block {
         super(settings);
     }
 
+    // No super call: without silk touch this block intentionally drops nothing.
     @Override
     public void afterBreak(World world, PlayerEntity player, BlockPos pos, BlockState state,
                            BlockEntity blockEntity, ItemStack tool) {
@@ -38,6 +39,6 @@ public class SnakeJadeOreBlock extends Block {
         if (correctTier && silkTouch) {
             dropStack(world, pos, new ItemStack(ModItems.SNAKE_JADE));
         }
-        // 故意不调用 super：没有精准采集/镐子等级不够时，什么都不掉。
+
     }
 }

@@ -38,30 +38,22 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.UUID;
 
 /**
- * 眼镜王蛇 BOSS。
- * 模型/动画/纹理资源：
- * - geo/king_cobra.geo.json
- * - animations/king_cobra.animation.json（walk / attack1 / attack2）
- * - textures/entity/king_cobra.png
+ * King Cobra. Two-phase boss with bite, grab/throw, and a synchronized second-phase
+ * state. The boss bar is server-side only.
  */
 public class KingCobraEntity extends HostileEntity implements GeoEntity {
 
-    // ========== 动画 ==========
-    /** 攻击结束后的 2 秒停顿姿势（静止 idle）。 */
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
     private static final RawAnimation ATTACK1 = RawAnimation.begin().thenPlay("attack1");
     private static final RawAnimation ATTACK2 = RawAnimation.begin().thenPlay("attack2");
 
-    /** 攻击动画状态同步，客户端也要用它来切换碰撞箱。 */
     private static final TrackedData<Boolean> ATTACK_ANIM =
             DataTracker.registerData(KingCobraEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
 
-    /** 二阶段状态同步，客户端 predicate 需要知道是否要停掉 attack1 基础循环。 */
+    // Synced to clients so the model and animations can react to phase two.
     private static final TrackedData<Boolean> SECOND_PHASE =
             DataTracker.registerData(KingCobraEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
 
-    // ========== 碰撞箱 ==========
-    /** 只有一个碰撞箱：7×7×5.5。 */
     private static final double NORMAL_HALF_WIDTH = 3.5D;
     private static final double BODY_HEIGHT = 5.5D;
 
@@ -76,15 +68,13 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
     private int attackAnimTimer = 0;
     private int attackCooldownTicks = 0;
     private int attackVariant = 0;
-    /** 攻击动画播完后的 2 秒停顿。 */
+
     private int attackPauseTicks = 0;
 
-    // 攻击循环：一阶段每 5 秒 attack1；二阶段每 5 秒 attack2，中间补一次 attack1
     private int patternTimer = 0;
     private int gapAttackTimer = 0;
     private boolean pendingGrab = false;
 
-    // 咬住玩家
     private UUID grabbedPlayerUuid;
     private int grabTicks = 0;
     private static final int GRAB_MAX_TICKS = 60;
@@ -122,7 +112,6 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
         this.targetSelector.add(1, new ActiveTargetGoal<>(this, PlayerEntity.class, true));
     }
 
-    // ========== GeckoLib ==========
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar registrar) {
         registrar.add(new AnimationController<>(this, "controller", 6, this::predicate)
@@ -134,7 +123,7 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
         if (this.isDead()) {
             return PlayState.STOP;
         }
-        // 基础姿势用静止 idle；attack1/attack2 播完后回到这里停顿 2 秒
+
         return event.setAndContinue(IDLE);
     }
 
@@ -143,7 +132,6 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
         return cache;
     }
 
-    // ========== 攻击 ==========
     public boolean isAttackAnimating() {
         return this.dataTracker.get(ATTACK_ANIM);
     }
@@ -162,13 +150,11 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
         this.pendingGrab = "attack1".equals(name);
         this.triggerAnim("controller", name);
 
-        // attack2 播放时出现紫色粒子特效
         if ("attack2".equals(name)) {
             this.spawnPurpleEffect();
         }
     }
 
-    /** attack2 的紫色粒子：头部周围三层扩散光环 + 紫色粒子云。 */
     private void spawnPurpleEffect() {
         if (!(this.getWorld() instanceof ServerWorld server)) {
             return;
@@ -176,7 +162,6 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
 
         Vec3d center = this.getHeadPos();
 
-        // 三层紫色光环
         for (int ring = 1; ring <= 3; ring++) {
             double radius = ring * 1.2D;
             int count = 16;
@@ -188,7 +173,6 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
             }
         }
 
-        // 头部紫色粒子云
         server.spawnParticles(ParticleTypes.PORTAL,
                 center.x, center.y, center.z, 40, 1.0D, 1.0D, 1.0D, 0.1D);
         server.spawnParticles(ParticleTypes.WITCH,
@@ -200,14 +184,14 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
         super.tick();
 
         if (!this.getWorld().isClient) {
-            // 有目标时平滑转向目标，避免身体/头原地乱转
+
             LivingEntity target = this.getTarget();
             if (target != null && target.isAlive()) {
                 double dx = target.getX() - this.getX();
                 double dz = target.getZ() - this.getZ();
-                // 目标几乎站在脚下时不更新，避免 atan2 抖动
+
                 if (dx * dx + dz * dz > 1.0E-4D) {
-                    // 这个模型头朝 -Z（Blockbench 北），而 MC yaw 0 朝 +Z，所以要 +180°
+
                     float targetYaw = (float) Math.toDegrees(Math.atan2(dz, dx)) - 90.0F + 180.0F;
                     float newYaw = this.getYaw() + MathHelper.wrapDegrees(targetYaw - this.getYaw()) * 0.25F;
                     this.setYaw(newYaw);
@@ -223,7 +207,6 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
                 this.enterSecondPhase();
             }
 
-            // 咬住玩家期间锁住攻击循环
             if (this.isGrabbing()) {
                 this.tickGrab();
                 return;
@@ -237,7 +220,7 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
                         this.pendingGrab = false;
                         this.tryGrab();
                     }
-                    // 攻击播完后停顿 2 秒
+
                     this.attackPauseTicks = 40;
                 }
                 return;
@@ -248,12 +231,10 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
                 return;
             }
 
-            // 停顿结束，一阶段 attack1、二阶段 attack2
             this.triggerAttackAnimation(this.isSecondPhase() ? "attack2" : "attack1");
         }
     }
 
-    // ========== 咬住 / 挣脱 ==========
     private Vec3d getForward() {
         double yaw = Math.toRadians(this.getYaw());
         return new Vec3d(-Math.sin(yaw), 0.0D, Math.cos(yaw));
@@ -261,7 +242,7 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
 
     private Vec3d getHeadPos() {
         Vec3d forward = this.getForward();
-        // 模型头在 -Z 方向，所以取 -forward；高度按 3 倍模型头部约 4 格
+
         return this.getPos().add(-forward.x * 2.2D, 4.0D, -forward.z * 2.2D);
     }
 
@@ -274,6 +255,7 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
         return this.grabbedPlayerUuid != null;
     }
 
+    // attack1 starts a grab; attack2 is the phase-two alternative.
     private void tryGrab() {
         if (this.getWorld().isClient || this.isGrabbing()) {
             return;
@@ -310,6 +292,7 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
         player.velocityModified = true;
     }
 
+    // The grabbed player is held in front of the boss for up to 3 seconds.
     private void tickGrab() {
         if (this.getServer() == null) {
             return;
@@ -346,7 +329,6 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
         this.gapAttackTimer = 0;
     }
 
-    /** 被咬住的玩家必须瞄准头部攻击才能挣脱。 */
     @Override
     public boolean damage(DamageSource source, float amount) {
         if (!this.getWorld().isClient && this.isGrabbing()
@@ -369,7 +351,6 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
                 this.getZ() + NORMAL_HALF_WIDTH);
     }
 
-    // ========== 二阶段 ==========
     public void enterSecondPhase() {
         this.dataTracker.set(SECOND_PHASE, true);
         this.patternTimer = 0;
@@ -401,12 +382,11 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
         return this.dataTracker.get(SECOND_PHASE);
     }
 
-    // ========== 咬人：蛇毒 + 原版效果 ==========
     @Override
     public boolean tryAttack(Entity target) {
         boolean success = super.tryAttack(target);
         if (success && target instanceof LivingEntity livingTarget) {
-            // 只有 attack1 命中才施加蛇毒
+
             boolean fromAttack1 = this.isAttackAnimating() && this.attackVariant == 0;
 
             if (fromAttack1) {
@@ -440,7 +420,6 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
         return success;
     }
 
-    // ========== BOSS 血条 / 音效 ==========
     @Override
     public void onStartedTrackingBy(ServerPlayerEntity player) {
         super.onStartedTrackingBy(player);

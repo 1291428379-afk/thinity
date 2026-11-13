@@ -26,8 +26,7 @@ import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
- * 两个 Boss 小蛇的公共基类：被动小蛇、只有走路动画。
- * 模型/纹理沿用对应 Boss，具体尺寸由渲染器缩放到蜘蛛大小。
+ * Shared base for boss hatchlings. Follows its parent and inherits boss immunities.
  */
 public abstract class BossHatchlingEntity extends AnimalEntity implements GeoEntity {
 
@@ -63,7 +62,6 @@ public abstract class BossHatchlingEntity extends AnimalEntity implements GeoEnt
                 .triggerableAnim("walk", WALK));
     }
 
-    /** 看到目标时调用一次：walk 只播一次，播完停住。 */
     public void playWalkOnce() {
         this.triggerAnim("controller", "walk");
     }

@@ -13,6 +13,9 @@ import net.minecraft.util.math.Vec3d;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Networking registration for boss bone hitboxes.
+ */
 public final class ModNetworking {
 
     private ModNetworking() {
@@ -61,7 +64,7 @@ public final class ModNetworking {
                     (box.minX + box.maxX) * 0.5D,
                     (box.minY + box.maxY) * 0.5D,
                     (box.minZ + box.maxZ) * 0.5D);
-            // 3 倍模型的蛇身/尾巴可以伸到离实体很远的地方，不能再用 16 格把身体盒子丢掉
+
             if (center.squaredDistanceTo(serpent.getPos()) > 64.0D * 64.0D) {
                 continue;
             }

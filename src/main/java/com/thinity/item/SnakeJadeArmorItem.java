@@ -10,12 +10,17 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.world.World;
 
+/**
+ * Snake jade armor. A full set continuously removes vanilla poison; the check is
+ * throttled to every 10 ticks instead of running four times per tick.
+ */
 public class SnakeJadeArmorItem extends ArmorItem {
 
     public SnakeJadeArmorItem(ArmorMaterial material, Type type, Settings settings) {
         super(RegistryEntry.of(material), type, settings);
     }
 
+    // inventoryTick runs once per armor piece, so throttle the full-set check.
     @Override
     public void inventoryTick(ItemStack stack, World world, Entity entity, int slot, boolean selected) {
         super.inventoryTick(stack, world, entity, slot, selected);
@@ -23,7 +28,6 @@ public class SnakeJadeArmorItem extends ArmorItem {
         if (!(entity instanceof LivingEntity living)) return;
         if (!isFullSetWorn(living)) return;
 
-        // 蛇玉全套：免疫中毒
         living.removeStatusEffect(StatusEffects.POISON);
     }
 

@@ -12,13 +12,6 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.util.math.Box;
 import net.minecraft.world.World;
 
-/**
- * 单个骨骼的碰撞实体。
- * <p>
- * 每个 {@link BlazeSerpentKingEntity} 的每根骨骼都会生成一个这种隐形实体，
- * 它自己的包围盒就是那根骨骼当前的世界包围盒；F3+B 会把它画出来，
- * 玩家/弹射物打到它时伤害转交给 Boss 本体。
- */
 public class BoneHitboxEntity extends Entity {
 
     private static final TrackedData<Float> WIDTH =
@@ -72,7 +65,6 @@ public class BoneHitboxEntity extends Entity {
         this.lastUpdateAge = this.age;
     }
 
-    /** 服务端：把该骨骼当前的世界包围盒同步到这个实体上。 */
     public void setPartBox(Box box) {
         this.partWidth = (float) (box.maxX - box.minX);
         this.partHeight = (float) (box.maxY - box.minY);

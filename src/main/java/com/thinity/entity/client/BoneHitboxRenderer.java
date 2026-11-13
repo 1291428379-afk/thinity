@@ -8,9 +8,6 @@ import net.minecraft.client.render.entity.EntityRendererFactory;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.Identifier;
 
-/**
- * 逐骨骼碰撞实体本身不画模型，只靠 F3+B 显示包围盒。
- */
 public class BoneHitboxRenderer extends EntityRenderer<BoneHitboxEntity> {
 
     public BoneHitboxRenderer(EntityRendererFactory.Context context) {

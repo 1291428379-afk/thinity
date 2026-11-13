@@ -14,17 +14,23 @@ import net.minecraft.registry.Registry;
 import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.util.Identifier;
 
+/**
+ * Block registry. Snake jade ore uses a custom block to enforce silk-touch-only
+ * drops; the snake portal is a non-collidable, luminous portal block.
+ */
 public class ModBlocks {
-    // 只声明引用，不在静态初始化时创建实例
+
+    // Snake ruins decoration.
     public static Block SNAKE_BONE_BLOCK;
+    // Non-solid portal block; teleport logic lives in SnakePortalBlock.
     public static Block SNAKE_PORTAL;
+    // Surface block for the snake dimension.
     public static Block SNAKE_GRASS_BLOCK;
+    // Silk-touch-only ore; see SnakeJadeOreBlock.
     public static Block SNAKE_JADE_ORE;
 
     public static void registerModBlocks() {
-        Thinity.LOGGER.info("注册模组方块..." + Thinity.MOD_ID);
 
-        // 创建并注册方块
         SNAKE_BONE_BLOCK = registerBlock("snake_bone_block",
                 new SnakeBoneBlock(AbstractBlock.Settings.create()
                         .mapColor(MapColor.WHITE_GRAY)
@@ -54,7 +60,6 @@ public class ModBlocks {
                 )
         );
 
-        // 蛇玉矿：蛇之地带中的玉石矿石，掉落蛇玉
         SNAKE_JADE_ORE = registerBlock("snake_jade_ore",
                 new SnakeJadeOreBlock(AbstractBlock.Settings.create()
                         .mapColor(MapColor.GREEN)
@@ -64,7 +69,6 @@ public class ModBlocks {
                 )
         );
 
-        // 添加到创造模式物品栏
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(entries -> {
             entries.add(SNAKE_BONE_BLOCK);
             entries.add(SNAKE_GRASS_BLOCK);
@@ -76,7 +80,6 @@ public class ModBlocks {
             entries.add(SNAKE_JADE_ORE);
         });
 
-        Thinity.LOGGER.info("方块注册完成！");
     }
 
     private static Block registerBlock(String name, Block block) {

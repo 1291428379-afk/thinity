@@ -3,7 +3,7 @@ package com.thinity.network;
 import net.minecraft.util.math.Box;
 
 /**
- * 单个骨骼判定箱：骨骼名字 + 世界坐标包围盒。
+ * One synchronized bone hitbox: a world-space box plus the owning bone name.
  */
 public record BoneBox(String bone,
                       double minX, double minY, double minZ,

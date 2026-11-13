@@ -31,13 +31,8 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * 浮岛维度生成器：
- * - 每 40 区块（640 格）一组浮岛，组中心随机偏移，不再死板对齐网格；
- * - 每组中央一座大岛，周围 6~9 座小岛，大小/高度/泥土层数随机；
- * - 偶尔生成一座特别大的中央岛；
- * - 岛屿类型：草地、石岛、矿岛、水晶岛、蘑菇岛；
- * - 岛屿边缘和表面带噪声，不是规则圆盘；
- * - 岛体只生成在 y=150 以上，150 以下全是空气/虚空。
+ * Chunk generator for the floating-islands dimension. Terrain uses the configured
+ * noise settings; structure generation is delegated to the vanilla pipeline.
  */
 public class FloatingIslandsChunkGenerator extends ChunkGenerator {
 
@@ -48,10 +43,8 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
 
     private static final int BASE_Y = 150;
 
-    /** 每 40 个区块（640 格）重复一组浮岛。 */
     public static final int GROUP_SPACING_BLOCKS = 40 * 16;
 
-    /** 散岛：每 6 区块（96 格）一个候选，70% 概率生成，填充大组之间的空隙，形成连绵群岛。 */
     private static final int SCATTER_SPACING_BLOCKS = 6 * 16;
     private static final float SCATTER_CHANCE = 0.7F;
 
@@ -111,7 +104,6 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
                     chunk.setBlockState(pos, state, false);
                 }
 
-                // 岛顶装饰：蘑菇岛长蘑菇，水晶岛长紫水晶簇
                 if (random.nextFloat() < 0.045F) {
                     pos.set(startX + x, top + 1, startZ + z);
                     if (chunk.getBlockState(pos).isAir()) {
@@ -187,7 +179,6 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
         return Pool.empty();
     }
 
-    /** 给传送门用：返回某个组中心（带随机偏移）的实际坐标。 */
     public static double[] getGroupCenter(long cellX, long cellZ) {
         GroupLayout layout = layoutFor(cellX, cellZ);
         return new double[]{layout.center().centerX(), layout.center().centerZ()};
@@ -217,12 +208,10 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
         return null;
     }
 
-    /** 大组之间的散岛，让整个维度看起来是连绵不断的群岛。 */
     private static Island findScatterIsland(double x, double z) {
         long cellX = Math.round(x / SCATTER_SPACING_BLOCKS);
         long cellZ = Math.round(z / SCATTER_SPACING_BLOCKS);
 
-        // 散岛半径最大 28，检查 3×3 个候选格就足够
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
                 Island island = scatterIsland(cellX + dx, cellZ + dz);
@@ -264,10 +253,6 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
         );
     }
 
-    /**
-     * 每组浮岛的布局用组坐标做种子，保证同一组每次生成一致，
-     * 但不同组的中心偏移、大小、高度、小岛数量和类型都不同。
-     */
     private static GroupLayout layoutFor(long cellX, long cellZ) {
         Random random = Random.create(
                 cellX * 341873128712L
@@ -275,13 +260,11 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
                         ^ 0x5DEECE66DL
         );
 
-        // 组中心随机偏移 ±80 格，不再死板对齐网格
         double offsetX = (random.nextDouble() - 0.5D) * 160.0D;
         double offsetZ = (random.nextDouble() - 0.5D) * 160.0D;
         double groupX = cellX * (double) GROUP_SPACING_BLOCKS + offsetX;
         double groupZ = cellZ * (double) GROUP_SPACING_BLOCKS + offsetZ;
 
-        // 12% 概率生成特别大的中央岛
         boolean giant = random.nextFloat() < 0.12F;
         double centerRadius = giant
                 ? 70.0D + random.nextDouble() * 20.0D
@@ -301,7 +284,6 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
                 random.nextDouble() * Math.PI * 2.0D
         );
 
-        // 周围小岛：6~9 座，距离 80~105，半径 14~24，高度 20~34
         int smallCount = 6 + random.nextInt(4);
         List<Island> smallIslands = new ArrayList<>(smallCount);
         for (int i = 0; i < smallCount; i++) {
@@ -344,7 +326,6 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
             return Blocks.BUDDING_AMETHYST.getDefaultState();
         }
 
-        // 矿岛的矿明显更多
         int oreScale = type == IslandType.ORE ? 5 : 1;
         if (roll < 10 * oreScale) return Blocks.COAL_ORE.getDefaultState();
         if (roll < 18 * oreScale) return Blocks.COPPER_ORE.getDefaultState();
@@ -403,7 +384,6 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
             return dx * dx + dz * dz <= effectiveRadius * effectiveRadius;
         }
 
-        /** 边缘加噪声，避免所有岛都是规则圆盘。 */
         private double effectiveRadius(double x, double z) {
             double angle = Math.atan2(z - centerZ, x - centerX);
             double wobble = 1.0D

@@ -6,10 +6,14 @@ import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.util.Identifier;
-import java.util.Optional;
 
+/**
+ * Custom status effect registration. The snake poison registry entry is cached so
+ * the HUD/mixin can check it without a registry lookup every frame.
+ */
 public class ModEffects {
     public static StatusEffect SNAKE_POISON = null;
+    // Cached after registration; the client HUD reads this every frame.
     private static RegistryEntry<StatusEffect> SNAKE_POISON_ENTRY = null;
 
     public static void register() {
@@ -18,7 +22,7 @@ public class ModEffects {
                 Identifier.of(Thinity.MOD_ID, "snake_poison"),
                 new SnakePoisonEffect()
         );
-        // 缓存 RegistryEntry，避免 HUD 每帧查注册表
+
         SNAKE_POISON_ENTRY = Registries.STATUS_EFFECT.getEntry(SNAKE_POISON);
     }
 

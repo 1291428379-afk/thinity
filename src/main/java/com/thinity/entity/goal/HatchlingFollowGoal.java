@@ -6,10 +6,6 @@ import net.minecraft.entity.player.PlayerEntity;
 
 import java.util.EnumSet;
 
-/**
- * 幼蛇跟随最近的玩家，但不会攻击。
- * 距离超过 followRange 就放弃，进入 stopDistance 内就停下并看着玩家。
- */
 public class HatchlingFollowGoal extends Goal {
 
     private final BossHatchlingEntity snake;
@@ -46,7 +42,7 @@ public class HatchlingFollowGoal extends Goal {
 
     @Override
     public void start() {
-        // 看到目标：只播一次 walk
+
         this.snake.playWalkOnce();
         this.snake.getNavigation().startMovingTo(this.target, this.speed);
     }

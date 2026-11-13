@@ -15,8 +15,11 @@ import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
 
+/**
+ * Entity type registration and attribute wiring. Spawn eggs are registered in ModItems.
+ */
 public class ModEntities {
-    // 普通蛇
+
     public static final EntityType<SnakeEntity> SNAKE = Registry.register(
             Registries.ENTITY_TYPE,
             Identifier.of(Thinity.MOD_ID, "snake"),
@@ -25,7 +28,6 @@ public class ModEntities {
                     .build()
     );
 
-    // 烈蟒巨王
     public static final EntityType<BlazeSerpentKingEntity> BLAZE_SERPENT_KING = Registry.register(
             Registries.ENTITY_TYPE,
             Identifier.of(Thinity.MOD_ID, "blaze_serpent_king"),
@@ -34,7 +36,6 @@ public class ModEntities {
                     .build()
     );
 
-    // 眼镜王蛇
     public static final EntityType<KingCobraEntity> KING_COBRA = Registry.register(
             Registries.ENTITY_TYPE,
             Identifier.of(Thinity.MOD_ID, "king_cobra"),
@@ -43,7 +44,6 @@ public class ModEntities {
                     .build()
     );
 
-    // 眼镜王蛇幼蛇（蜘蛛体型）
     public static final EntityType<KingCobraHatchlingEntity> KING_COBRA_HATCHLING = Registry.register(
             Registries.ENTITY_TYPE,
             Identifier.of(Thinity.MOD_ID, "king_cobra_hatchling"),
@@ -52,7 +52,6 @@ public class ModEntities {
                     .build()
     );
 
-    // 烈焰蛇王幼蛇（蜘蛛体型）
     public static final EntityType<BlazeSerpentHatchlingEntity> BLAZE_SERPENT_HATCHLING = Registry.register(
             Registries.ENTITY_TYPE,
             Identifier.of(Thinity.MOD_ID, "blaze_serpent_hatchling"),
@@ -61,7 +60,6 @@ public class ModEntities {
                     .build()
     );
 
-    // 逐骨骼碰撞实体（隐形，只用于碰撞/判定）
     public static final EntityType<BoneHitboxEntity> BONE_HITBOX = Registry.register(
             Registries.ENTITY_TYPE,
             Identifier.of(Thinity.MOD_ID, "bone_hitbox"),
@@ -71,7 +69,6 @@ public class ModEntities {
     );
 
     public static void register() {
-        Thinity.LOGGER.info("注册实体 for " + Thinity.MOD_ID);
 
         FabricDefaultAttributeRegistry.register(SNAKE, SnakeEntity.createMobAttributes());
         FabricDefaultAttributeRegistry.register(BLAZE_SERPENT_KING, BlazeSerpentKingEntity.createAttributes());

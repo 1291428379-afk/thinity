@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 客户端渲染器算出的逐骨骼碰撞箱列表，发给服务端生成/更新每个骨骼的碰撞实体。
+ * Packet payload carrying the current set of Blaze Serpent King bone boxes.
  */
 public record BlazeHitboxPayload(int entityId, List<BoneBox> boxes) implements CustomPayload {
 

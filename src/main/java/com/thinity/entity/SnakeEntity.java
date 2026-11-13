@@ -16,7 +16,6 @@ import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-// ✅ 改为实现 GeoEntity 接口（专用于实体）
 public class SnakeEntity extends AnimalEntity implements GeoEntity {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
@@ -24,10 +23,9 @@ public class SnakeEntity extends AnimalEntity implements GeoEntity {
         super(type, world);
     }
 
-    // ✅ GeckoLib 4/5 必须实现：注册动画控制器
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        // 添加一个默认控制器，动画名需与你的 animation.json 一致
+
         controllers.add(new AnimationController<>(this, "controller", 0, state -> state.setAndContinue(null)));
     }
 
@@ -35,8 +33,6 @@ public class SnakeEntity extends AnimalEntity implements GeoEntity {
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return cache;
     }
-
-
 
     @Override
     public boolean isBreedingItem(ItemStack stack) {
@@ -52,6 +48,6 @@ public class SnakeEntity extends AnimalEntity implements GeoEntity {
     @Nullable
     @Override
     public PassiveEntity createChild(ServerWorld world, PassiveEntity parent) {
-        return null; // 若不想繁殖，保持 null
+        return null;
     }
 }

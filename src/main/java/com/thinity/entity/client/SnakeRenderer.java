@@ -15,7 +15,7 @@ public class SnakeRenderer extends GeoEntityRenderer<SnakeEntity> {
     public void render(SnakeEntity entity, float entityYaw, float partialTick,
                        MatrixStack poseStack, VertexConsumerProvider bufferSource,
                        int packedLight) {
-        // 普通蛇大小 1.0 倍（你可以自己改，比如 1.2f 变大）
+
         poseStack.scale(1.0f, 1.0f, 1.0f);
         super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
     }

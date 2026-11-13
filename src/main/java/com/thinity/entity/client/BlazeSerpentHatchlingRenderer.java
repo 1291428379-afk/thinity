@@ -8,7 +8,6 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class BlazeSerpentHatchlingRenderer extends GeoEntityRenderer<BlazeSerpentHatchlingEntity> {
 
-    /** 蜘蛛体型：模型约为 1 格宽、1 格高。 */
     private static final float SCALE = 0.7F;
 
     public BlazeSerpentHatchlingRenderer(EntityRendererFactory.Context context) {

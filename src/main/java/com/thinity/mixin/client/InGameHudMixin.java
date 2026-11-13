@@ -9,10 +9,12 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
-/**
- * 蛇毒时把普通红心切换成原版“中毒心”材质，不新增自定义心形贴图。
- */
 @Mixin(InGameHud.class)
+/**
+ * Swaps normal hearts for the vanilla poisoned-heart type while the custom snake
+ * poison effect is active. HeartType is private in Yarn, so this relies on the
+ * access widener declared in fabric.mod.json.
+ */
 public class InGameHudMixin {
 
     @ModifyVariable(
@@ -21,6 +23,7 @@ public class InGameHudMixin {
             argsOnly = true,
             index = 2
     )
+    // Only normal hearts are replaced; containers, absorption, and frozen hearts stay vanilla.
     private InGameHud.HeartType thinity$usePoisonedHeart(InGameHud.HeartType type) {
         if (type != InGameHud.HeartType.NORMAL) {
             return type;

@@ -30,27 +30,18 @@ import java.util.Set;
 
 public class BlazeSerpentKingRenderer extends GeoEntityRenderer<BlazeSerpentKingEntity> {
 
-    /** 本帧每根骨骼的碰撞盒。 */
     private final List<BoneBox> boneBoxes = new ArrayList<>();
 
-    /** 本帧已收集的骨骼，避免重复。 */
     private final Set<String> collectedBones = new HashSet<>();
 
-    /** 逐骨骼判定盒同步间隔（tick），2 = 10 Hz。 */
     private static final int HITBOX_SYNC_INTERVAL = 2;
 
-    /** 本帧是否收集逐骨骼盒子（只在同步 tick 收集）。 */
     private boolean collectHitboxes = false;
 
     public BlazeSerpentKingRenderer(EntityRendererFactory.Context renderManager) {
         super(renderManager, new BlazeSerpentKingModel());
     }
 
-    /**
-     * 渲染每根骨骼时，用它的完整渲染矩阵算出世界包围盒。
-     * 有 cube 的骨骼按 cube 算；没有 cube 的根/关节骨骼也给一个小盒子，
-     * 这样“每根骨骼一个碰撞箱”。
-     */
     @Override
     public void renderRecursively(MatrixStack poseStack, BlazeSerpentKingEntity animatable, GeoBone bone,
                                   RenderLayer renderType, VertexConsumerProvider bufferSource, VertexConsumer buffer,
@@ -65,10 +56,8 @@ public class BlazeSerpentKingRenderer extends GeoEntityRenderer<BlazeSerpentKing
             Vector4f pivot = new Matrix4f(poseStack.peek().getPositionMatrix())
                     .transform(new Vector4f(0.0F, 0.0F, 0.0F, 1.0F));
 
-            // poseStack 是相对摄像机的坐标，加上相机世界坐标才是真正的世界坐标
             Vec3d camera = MinecraftClient.getInstance().gameRenderer.getCamera().getPos();
 
-            // 头骨骼 pivot 给喷火粒子用
             if ("tou".equals(bone.getName())) {
                 animatable.touBoneWorldPos = new Vec3d(
                         pivot.x() + camera.x, pivot.y() + camera.y, pivot.z() + camera.z);
@@ -134,15 +123,13 @@ public class BlazeSerpentKingRenderer extends GeoEntityRenderer<BlazeSerpentKing
         this.collectHitboxes = BlazeSerpentKingEntity.ENABLE_BONE_HITBOXES
                 && entity.age % HITBOX_SYNC_INTERVAL == 0;
 
-        // 设置缩放（3倍大小）。push/pop 防止 3 倍缩放泄漏到 F3+B 碰撞箱渲染
         poseStack.push();
         poseStack.scale(3.0f, 3.0f, 3.0f);
-        // 模型原点比脚底低约 0.18 格，抬高一点避免模型底部插进地板
+
         poseStack.translate(0.0D, 0.18D, 0.0D);
         super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
         poseStack.pop();
 
-        // 低频同步逐骨骼判定盒到服务端（物理碰撞箱已经改成两套静态箱，不再需要并集）
         if (this.collectHitboxes && !this.boneBoxes.isEmpty()
                 && entity.lastHitboxSyncAge != entity.age) {
             entity.lastHitboxSyncAge = entity.age;

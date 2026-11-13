@@ -8,7 +8,6 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class KingCobraHatchlingRenderer extends GeoEntityRenderer<KingCobraHatchlingEntity> {
 
-    /** 蜘蛛体型：模型约为 1.1 格宽、1 格高。 */
     private static final float SCALE = 0.55F;
 
     public KingCobraHatchlingRenderer(EntityRendererFactory.Context context) {

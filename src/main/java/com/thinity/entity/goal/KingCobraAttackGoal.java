@@ -4,10 +4,6 @@ import com.thinity.entity.KingCobraEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ai.goal.MeleeAttackGoal;
 
-/**
- * 眼镜王蛇的近战 + 突进 AI。
- * 二阶段之前，距离目标较远时会向目标方向突进。
- */
 public class KingCobraAttackGoal extends MeleeAttackGoal {
 
     private final KingCobraEntity cobra;
