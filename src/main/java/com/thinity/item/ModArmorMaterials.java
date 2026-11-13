@@ -30,6 +30,23 @@ public final class ModArmorMaterials {
             0.0F
     );
 
+
+    /** Helmet-only material: no vanilla armor layer, because the head model is rendered from the item model. */
+    public static final ArmorMaterial SNAKE_JADE_HELMET = new ArmorMaterial(
+            new EnumMap<>(ArmorItem.Type.class) {{
+                put(ArmorItem.Type.HELMET, 4);
+                put(ArmorItem.Type.CHESTPLATE, 0);
+                put(ArmorItem.Type.LEGGINGS, 0);
+                put(ArmorItem.Type.BOOTS, 0);
+            }},
+            10,
+            SoundEvents.ITEM_ARMOR_EQUIP_DIAMOND,
+            () -> Ingredient.ofItems(ModItems.SNAKE_JADE),
+            java.util.List.of(),
+            2.0F,
+            0.0F
+    );
+
     // Helmet-only material; the crown uses its own armor layer.
     public static final ArmorMaterial CROWN = new ArmorMaterial(
             new EnumMap<>(ArmorItem.Type.class) {{
