@@ -41,10 +41,13 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
                     BiomeSource.CODEC.fieldOf("biome_source").forGetter(ChunkGenerator::getBiomeSource)
             ).apply(instance, FloatingIslandsChunkGenerator::new));
 
+    // Islands are generated around this Y level, well above the void.
     private static final int BASE_Y = 150;
 
+    // One large island group per 40x40 chunks.
     public static final int GROUP_SPACING_BLOCKS = 40 * 16;
 
+    // Sparse standalone islands fill the gaps between groups.
     private static final int SCATTER_SPACING_BLOCKS = 6 * 16;
     private static final float SCATTER_CHANCE = 0.7F;
 
@@ -78,6 +81,7 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
     }
 
     @Override
+    // Fully deterministic: the same chunk seed always produces the same island.
     public CompletableFuture<Chunk> populateNoise(Blender blender, NoiseConfig noiseConfig,
                                                   StructureAccessor structureAccessor, Chunk chunk) {
         ChunkPos chunkPos = chunk.getPos();
@@ -124,6 +128,7 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
     }
 
     @Override
+    // No surface or carver pass; every block is placed directly in populateNoise.
     public void buildSurface(ChunkRegion region, StructureAccessor structures,
                              NoiseConfig noiseConfig, Chunk chunk) {
     }
@@ -184,6 +189,7 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
         return new double[]{layout.center().centerX(), layout.center().centerZ()};
     }
 
+    // Large groups take priority; scatter islands fill the gaps.
     private static Island findIsland(double x, double z) {
         Island groupIsland = findGroupIsland(x, z);
         if (groupIsland != null) {
@@ -253,6 +259,7 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
         );
     }
 
+    // Deterministic group layout: one large center plus 6-9 satellites.
     private static GroupLayout layoutFor(long cellX, long cellZ) {
         Random random = Random.create(
                 cellX * 341873128712L
@@ -317,6 +324,7 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
         return IslandType.MUSHROOM;
     }
 
+    // ORE islands have a much higher ore density than normal islands.
     private static BlockState stoneOrOre(Random random, IslandType type) {
         int roll = random.nextInt(1000);
         if (type == IslandType.CRYSTAL) {

@@ -12,6 +12,8 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.util.math.Box;
 import net.minecraft.world.World;
 
+    // Invisible server-side proxy for one animated bone. The client sends bone boxes;
+    // this entity applies damage and forwards it to the boss.
 public class BoneHitboxEntity extends Entity {
 
     private static final TrackedData<Float> WIDTH =

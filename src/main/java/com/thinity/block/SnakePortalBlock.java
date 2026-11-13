@@ -71,6 +71,8 @@ public class SnakePortalBlock extends Block {
     }
 
     @Override
+    // Portals are bidirectional: the snake dimension returns to the overworld.
+    // The 300-tick cooldown prevents an instant bounce when the return portal is created.
     public void onEntityCollision(BlockState state, World world, BlockPos pos, Entity entity) {
         if (!world.isClient
                 && !entity.hasVehicle()

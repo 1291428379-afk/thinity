@@ -29,6 +29,8 @@ public class CrownHelmetFeatureRenderer extends FeatureRenderer<AbstractClientPl
 
     private final ModelPart crown;
 
+        // Kept as a plain ModelPart: a GeckoLib armor renderer would require a client
+        // renderer provider and extra synchronization for a single cosmetic helmet.
     public CrownHelmetFeatureRenderer(FeatureRendererContext<AbstractClientPlayerEntity, PlayerEntityModel<AbstractClientPlayerEntity>> context) {
         super(context);
 

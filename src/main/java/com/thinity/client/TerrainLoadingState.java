@@ -17,6 +17,8 @@ public final class TerrainLoadingState {
         startTime = 0L;
     }
 
+    // Wait at least one second, then require a 17x17 chunk area around the player.
+    // The hard timeout prevents a broken server from trapping the player on the loading screen.
     public static boolean isTerrainReady() {
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.player == null || client.world == null) {

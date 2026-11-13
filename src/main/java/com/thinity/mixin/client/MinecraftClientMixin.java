@@ -16,6 +16,8 @@ public abstract class MinecraftClientMixin {
     @Shadow
     public Screen currentScreen;
 
+    // The vanilla screen is dismissed as soon as the player entity exists; keep it while
+    // the surrounding chunks are still loading to avoid falling through unloaded terrain.
     @Inject(method = "setScreen", at = @At("HEAD"), cancellable = true)
     private void thinity$keepTerrainLoadingScreen(Screen screen, CallbackInfo ci) {
 

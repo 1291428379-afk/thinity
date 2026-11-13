@@ -32,6 +32,8 @@ public final class ModNetworking {
         });
     }
 
+    // Treat client-supplied boxes as untrusted: validate entity, range, count, and size
+    // before they become hitboxes on the server.
     private static void applyHitbox(ServerPlayerEntity player, BlazeHitboxPayload payload) {
         if (!(player.getWorld() instanceof ServerWorld world)) {
             return;

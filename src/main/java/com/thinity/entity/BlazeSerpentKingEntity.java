@@ -144,6 +144,8 @@ public class BlazeSerpentKingEntity extends HostileEntity implements GeoEntity {
 
     private final Map<UUID, Integer> lastFlameDamageAge = new HashMap<>();
 
+    // Bone boxes are produced from client animation bounds; reuse one invisible hitbox per bone
+    // and discard bones that disappeared from the current animation.
     public void updateBoneHitboxes(List<BoneBox> boxes) {
         if (this.getWorld().isClient || !ENABLE_BONE_HITBOXES) return;
 
@@ -232,6 +234,7 @@ public class BlazeSerpentKingEntity extends HostileEntity implements GeoEntity {
     }
 
     @Override
+    // The animation can extend far beyond the idle body, so the collision box grows while attacking.
     protected Box calculateBoundingBox() {
         double half = this.isAnimationActive() ? ANIMATION_HALF_WIDTH : BODY_HALF_WIDTH;
         return new Box(
@@ -244,6 +247,7 @@ public class BlazeSerpentKingEntity extends HostileEntity implements GeoEntity {
         return this.isAttackAnimating() || this.isAwakening();
     }
 
+    // The model is much wider than a normal mob; try progressively farther positions to unstick it.
     private void pushOutOfBlocks(Box box) {
         double[] radii = {1.0D, 2.0D, 4.0D, 8.0D};
         int[] dx = {1, -1, 0, 0};
@@ -472,6 +476,7 @@ public class BlazeSerpentKingEntity extends HostileEntity implements GeoEntity {
         return player.isAlive() && !player.isSpectator();
     }
 
+    // Minecraft yaw: 0 faces +Z, so the horizontal forward vector is (-sin(yaw), 0, cos(yaw)).
     private Vec3d getFlameForward() {
         double yaw = Math.toRadians(this.getYaw());
         return new Vec3d(-Math.sin(yaw), 0.0D, Math.cos(yaw));

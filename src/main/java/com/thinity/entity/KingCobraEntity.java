@@ -140,6 +140,7 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
         this.dataTracker.set(ATTACK_ANIM, value);
     }
 
+    // attack1 is a bite that starts a grab; attack2 is the phase-two variant with its own VFX.
     public void triggerAttackAnimation(String name) {
         if (this.getWorld().isClient || this.isAttackAnimating() || this.isGrabbing()) {
             return;
@@ -155,6 +156,7 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
         }
     }
 
+    // Phase-two telegraph: expanding dragon-breath rings around the head.
     private void spawnPurpleEffect() {
         if (!(this.getWorld() instanceof ServerWorld server)) {
             return;
@@ -180,6 +182,8 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
     }
 
     @Override
+    // Phase two starts at 50% health. Attacks lock movement until the animation timer ends,
+    // then a short pause gives the player a window to counterattack.
     public void tick() {
         super.tick();
 
@@ -330,6 +334,7 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
     }
 
     @Override
+    // A grabbed player can break free by looking at the cobra's head and hitting it.
     public boolean damage(DamageSource source, float amount) {
         if (!this.getWorld().isClient && this.isGrabbing()
                 && source.getAttacker() instanceof PlayerEntity player
