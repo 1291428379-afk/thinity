@@ -34,7 +34,7 @@ public class ModItems {
 
         // Four-piece set; a full set removes poison.
         SNAKE_JADE_HELMET = register("snake_jade_helmet",
-                new SnakeJadeArmorItem(ModArmorMaterials.SNAKE_JADE,
+                new SnakeJadeHelmetItem(ModArmorMaterials.SNAKE_JADE_HELMET,
                         ArmorItem.Type.HELMET, new Item.Settings()));
 
         SNAKE_JADE_CHESTPLATE = register("snake_jade_chestplate",

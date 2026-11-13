@@ -18,7 +18,7 @@ public class SnakeJadeHelmetRenderer extends GeoArmorRenderer<SnakeJadeHelmetIte
                           VertexConsumerProvider bufferSource, VertexConsumer buffer,
                           boolean isReRender, float partialTick, int packedLight, int packedOverlay, int colour) {
         matrices.translate(0.0F, -0.85F, 0.0F);
-        matrices.scale(0.32F, 0.32F, 0.32F);
+        matrices.scale(0.6F, 0.6F, 0.6F);
         super.preRender(matrices, animatable, model, bufferSource, buffer, isReRender,
                 partialTick, packedLight, packedOverlay, colour);
     }

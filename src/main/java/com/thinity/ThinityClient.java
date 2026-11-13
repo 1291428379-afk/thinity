@@ -4,7 +4,6 @@ import com.thinity.entity.client.BlazeSerpentHatchlingRenderer;
 import com.thinity.entity.client.BlazeSerpentKingRenderer;
 import com.thinity.entity.client.BoneHitboxRenderer;
 import com.thinity.entity.client.CrownHelmetFeatureRenderer;
-import com.thinity.entity.client.SnakeJadeHelmetFeatureRenderer;
 import com.thinity.entity.client.KingCobraHatchlingRenderer;
 import com.thinity.entity.client.KingCobraRenderer;
 import com.thinity.entity.client.SnakeRenderer;
@@ -34,7 +33,6 @@ public class ThinityClient implements ClientModInitializer {
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {
             if (entityRenderer instanceof PlayerEntityRenderer playerRenderer) {
                 registrationHelper.register(new CrownHelmetFeatureRenderer(playerRenderer));
-                registrationHelper.register(new SnakeJadeHelmetFeatureRenderer(playerRenderer));
             }
         });
     }
