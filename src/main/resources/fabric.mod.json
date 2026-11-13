@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "thinity",
+	"version": "${version}",
+	"name": "Thinity",
+	"description": "蛇维度模组",
+	"authors": ["你的名字"],
+	"license": "MIT",
+	"icon": "assets/thinity/icon.png",
+	"environment": "*",
+	"accessWidener": "thinity.accesswidener",
+	"mixins": [
+		{
+			"config": "thinity.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"entrypoints": {
+		"main": [
+			"com.thinity.Thinity"
+		],
+		"client": [
+			"com.thinity.ThinityClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*",
+		"geckolib": ">=4.0.0"
+	}
+}

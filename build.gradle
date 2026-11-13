@@ -1,0 +1,82 @@
+plugins {
+	id 'fabric-loom' version '1.9-SNAPSHOT'
+	id 'maven-publish'
+}
+
+version = "1.0.0"
+group = "com.thinity"
+
+base {
+	archivesName = "thinity"
+}
+
+repositories {
+	// 本地Maven缓存
+	mavenLocal()
+
+	// FabricMC 官方仓库（包含 Fabric API 和 Fabric Loader）
+	maven { url "https://maven.fabricmc.net/" }
+
+	// GeckoLib 官方 CloudSmith 仓库
+	maven { url "https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/" }
+
+	// Modrinth 仓库（备用）
+	maven {
+		name = "Modrinth"
+		url = "https://api.modrinth.com/maven"
+	}
+
+	// Maven Central（标准库）
+	mavenCentral()
+
+	// 阿里云镜像（国内加速）
+	maven { url "https://maven.aliyun.com/repository/public" }
+}
+
+dependencies {
+	// Minecraft
+	minecraft "com.mojang:minecraft:1.21.1"
+
+	// Yarn 映射
+	mappings "net.fabricmc:yarn:1.21.1+build.3:v2"
+
+	// Fabric Loader
+	modImplementation "net.fabricmc:fabric-loader:0.16.9"
+
+	// ✅ 修正：Fabric API 正确坐标
+	modImplementation "net.fabricmc.fabric-api:fabric-api:0.110.0+1.21.1"
+
+	// ✅ 修正：GeckoLib 正确版本（1.21.1 对应 4.7.2）
+	modImplementation "software.bernie.geckolib:geckolib-fabric-1.21.1:4.7.2"
+	// 把 GeckoLib 作为 Jar-in-Jar 内置进 mod，玩家不需要单独装 GeckoLib
+	include "software.bernie.geckolib:geckolib-fabric-1.21.1:4.7.2"
+}
+
+loom {
+	accessWidenerPath = file("src/main/resources/thinity.accesswidener")
+	mixin {
+		defaultRefmapName = "thinity.refmap.json"
+	}
+}
+
+processResources {
+	inputs.property "version", project.version
+	filteringCharset = "UTF-8"
+
+	filesMatching("fabric.mod.json") {
+		expand "version": project.version
+	}
+}
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+	withSourcesJar()
+}
+
+tasks.named("compileJava") {
+	options.encoding = "UTF-8"
+}
+
+

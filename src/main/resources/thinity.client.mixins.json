@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"package": "com.thinity.mixin.client",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"MinecraftClientMixin",
+		"InGameHudMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"refmap": "thinity.refmap.json"
+}

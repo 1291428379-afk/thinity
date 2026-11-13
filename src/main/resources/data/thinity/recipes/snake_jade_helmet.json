@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "# #"
+  ],
+  "key": {
+    "#": {
+      "item": "thinity:snake_jade"
+    }
+  },
+  "result": {
+    "item": "thinity:snake_jade_helmet"
+  }
+}

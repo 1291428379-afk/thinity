@@ -1,0 +1,82 @@
+package com.thinity.registry;
+
+import com.thinity.Thinity;
+import com.thinity.entity.BoneHitboxEntity;
+import com.thinity.entity.SnakeEntity;
+import com.thinity.entity.BlazeSerpentKingEntity;
+import com.thinity.entity.BossHatchlingEntity;
+import com.thinity.entity.BlazeSerpentHatchlingEntity;
+import com.thinity.entity.KingCobraEntity;
+import com.thinity.entity.KingCobraHatchlingEntity;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.SpawnGroup;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.util.Identifier;
+
+public class ModEntities {
+    // 普通蛇
+    public static final EntityType<SnakeEntity> SNAKE = Registry.register(
+            Registries.ENTITY_TYPE,
+            Identifier.of(Thinity.MOD_ID, "snake"),
+            EntityType.Builder.create(SnakeEntity::new, SpawnGroup.CREATURE)
+                    .dimensions(0.8F, 0.4F)
+                    .build()
+    );
+
+    // 烈蟒巨王
+    public static final EntityType<BlazeSerpentKingEntity> BLAZE_SERPENT_KING = Registry.register(
+            Registries.ENTITY_TYPE,
+            Identifier.of(Thinity.MOD_ID, "blaze_serpent_king"),
+            EntityType.Builder.create(BlazeSerpentKingEntity::new, SpawnGroup.MONSTER)
+                    .dimensions(8.0F, 4.7F)
+                    .build()
+    );
+
+    // 眼镜王蛇
+    public static final EntityType<KingCobraEntity> KING_COBRA = Registry.register(
+            Registries.ENTITY_TYPE,
+            Identifier.of(Thinity.MOD_ID, "king_cobra"),
+            EntityType.Builder.create(KingCobraEntity::new, SpawnGroup.MONSTER)
+                    .dimensions(7.0F, 5.5F)
+                    .build()
+    );
+
+    // 眼镜王蛇幼蛇（蜘蛛体型）
+    public static final EntityType<KingCobraHatchlingEntity> KING_COBRA_HATCHLING = Registry.register(
+            Registries.ENTITY_TYPE,
+            Identifier.of(Thinity.MOD_ID, "king_cobra_hatchling"),
+            EntityType.Builder.create(KingCobraHatchlingEntity::new, SpawnGroup.CREATURE)
+                    .dimensions(1.4F, 0.9F)
+                    .build()
+    );
+
+    // 烈焰蛇王幼蛇（蜘蛛体型）
+    public static final EntityType<BlazeSerpentHatchlingEntity> BLAZE_SERPENT_HATCHLING = Registry.register(
+            Registries.ENTITY_TYPE,
+            Identifier.of(Thinity.MOD_ID, "blaze_serpent_hatchling"),
+            EntityType.Builder.create(BlazeSerpentHatchlingEntity::new, SpawnGroup.CREATURE)
+                    .dimensions(1.4F, 0.9F)
+                    .build()
+    );
+
+    // 逐骨骼碰撞实体（隐形，只用于碰撞/判定）
+    public static final EntityType<BoneHitboxEntity> BONE_HITBOX = Registry.register(
+            Registries.ENTITY_TYPE,
+            Identifier.of(Thinity.MOD_ID, "bone_hitbox"),
+            EntityType.Builder.create(BoneHitboxEntity::new, SpawnGroup.MISC)
+                    .dimensions(1.0F, 1.0F)
+                    .build()
+    );
+
+    public static void register() {
+        Thinity.LOGGER.info("注册实体 for " + Thinity.MOD_ID);
+
+        FabricDefaultAttributeRegistry.register(SNAKE, SnakeEntity.createMobAttributes());
+        FabricDefaultAttributeRegistry.register(BLAZE_SERPENT_KING, BlazeSerpentKingEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(KING_COBRA, KingCobraEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(KING_COBRA_HATCHLING, BossHatchlingEntity.createHatchlingAttributes());
+        FabricDefaultAttributeRegistry.register(BLAZE_SERPENT_HATCHLING, BossHatchlingEntity.createHatchlingAttributes());
+    }
+}

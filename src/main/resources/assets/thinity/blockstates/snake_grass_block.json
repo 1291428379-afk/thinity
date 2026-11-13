@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "thinity:block/snake_grass_block" }
+  }
+}

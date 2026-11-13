@@ -1,0 +1,12 @@
+{
+  "structures": [
+    { "structure": "thinity:ruins1", "weight": 1 }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 123456789,
+    "spacing": 20,
+    "separation": 10,
+    "spread_type": "linear"
+  }
+}

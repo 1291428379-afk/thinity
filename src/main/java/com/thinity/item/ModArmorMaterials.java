@@ -1,0 +1,44 @@
+package com.thinity.item;
+
+import com.thinity.Thinity;
+import net.minecraft.item.ArmorItem;
+import net.minecraft.item.ArmorMaterial;
+import net.minecraft.item.Items;
+import net.minecraft.recipe.Ingredient;
+import net.minecraft.sound.SoundEvents;
+import net.minecraft.util.Identifier;
+import java.util.EnumMap;
+
+public final class ModArmorMaterials {
+
+    public static final ArmorMaterial SNAKE_JADE = new ArmorMaterial(
+            new EnumMap<>(ArmorItem.Type.class) {{
+                put(ArmorItem.Type.HELMET, 4);
+                put(ArmorItem.Type.CHESTPLATE, 8);
+                put(ArmorItem.Type.LEGGINGS, 6);
+                put(ArmorItem.Type.BOOTS, 4);
+            }},
+            10,
+            SoundEvents.ITEM_ARMOR_EQUIP_DIAMOND,
+            () -> Ingredient.ofItems(ModItems.SNAKE_JADE),
+            java.util.List.of(new ArmorMaterial.Layer(Identifier.of(Thinity.MOD_ID, "snake_jade"))),
+            2.0F,
+            0.0F
+    );
+
+    /** 皇冠头盔：5 点护甲。 */
+    public static final ArmorMaterial CROWN = new ArmorMaterial(
+            new EnumMap<>(ArmorItem.Type.class) {{
+                put(ArmorItem.Type.HELMET, 5);
+                put(ArmorItem.Type.CHESTPLATE, 0);
+                put(ArmorItem.Type.LEGGINGS, 0);
+                put(ArmorItem.Type.BOOTS, 0);
+            }},
+            15,
+            SoundEvents.ITEM_ARMOR_EQUIP_GOLD,
+            () -> Ingredient.ofItems(Items.GOLD_INGOT),
+            java.util.List.of(new ArmorMaterial.Layer(Identifier.of(Thinity.MOD_ID, "crown"))),
+            0.0F,
+            0.0F
+    );
+}
