@@ -15,7 +15,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 /** Short-lived cosmetic snake shadow shown behind the player when a skill is cast. */
 public class SnakePhantomEntity extends Entity implements GeoEntity {
 
-    private static final RawAnimation CAST = RawAnimation.begin().thenPlay("attack1");
+    private static final RawAnimation CAST = RawAnimation.begin().thenPlay("cast");
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
     public SnakePhantomEntity(EntityType<?> type, World world) {
