@@ -25,6 +25,10 @@ public final class SerpentSkillManager {
     public static void cast(ServerPlayerEntity player, int slot) {
         if (!(player.getWorld() instanceof ServerWorld world)) return;
 
+        if (player.getItemCooldownManager().isCoolingDown(ModItems.SNAKE_JADE_CHESTPLATE)) {
+            return;
+        }
+
         var chest = player.getEquippedStack(net.minecraft.entity.EquipmentSlot.CHEST);
         if (!(chest.getItem() instanceof SerpentChestplateItem) || !SerpentSoulData.hasSoul(chest)) {
             return;

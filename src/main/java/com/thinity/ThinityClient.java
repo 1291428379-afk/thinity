@@ -32,6 +32,9 @@ public class ThinityClient implements ClientModInitializer {
     private static KeyBinding skill1;
     private static KeyBinding skill2;
     private static KeyBinding skill3;
+    private static boolean wasV;
+    private static boolean wasB;
+    private static boolean wasN;
 
     @Override
     public void onInitializeClient() {
@@ -43,9 +46,20 @@ public class ThinityClient implements ClientModInitializer {
                 "key.thinity.skill_3", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_N, "category.thinity"));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (skill1.wasPressed()) ClientPlayNetworking.send(new SerpentSkillPayload(1));
-            while (skill2.wasPressed()) ClientPlayNetworking.send(new SerpentSkillPayload(2));
-            while (skill3.wasPressed()) ClientPlayNetworking.send(new SerpentSkillPayload(3));
+            if (client.getWindow() == null) return;
+            long handle = client.getWindow().getHandle();
+
+            boolean v = InputUtil.isKeyPressed(handle, GLFW.GLFW_KEY_V);
+            boolean b = InputUtil.isKeyPressed(handle, GLFW.GLFW_KEY_B);
+            boolean n = InputUtil.isKeyPressed(handle, GLFW.GLFW_KEY_N);
+
+            if ((v && !wasV) || skill1.wasPressed()) ClientPlayNetworking.send(new SerpentSkillPayload(1));
+            if ((b && !wasB) || skill2.wasPressed()) ClientPlayNetworking.send(new SerpentSkillPayload(2));
+            if ((n && !wasN) || skill3.wasPressed()) ClientPlayNetworking.send(new SerpentSkillPayload(3));
+
+            wasV = v;
+            wasB = b;
+            wasN = n;
         });
 
         HudRenderCallback.EVENT.register(new SerpentHud());
