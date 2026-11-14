@@ -1,1 +1,106 @@
-# thinity
+# Thinity
+
+Fabric mod for Minecraft 1.21.1 with a snake-themed dimension, bosses, armor and a captured-serpent skill system.
+
+## Version
+
+**Alpha 0.1** — technical alpha.
+
+This is not a complete 5-boss release. See **Known Issues** below before playing.
+
+## Requirements
+
+- Minecraft **1.21.1**
+- Fabric Loader **0.16+**
+- Fabric API
+- Java **21**
+
+GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separately.
+
+## Installation
+
+1. Install Fabric Loader for Minecraft 1.21.1.
+2. Put Fabric API in the `mods` folder.
+3. Put `thinity-0.1.0-alpha.jar` in the `mods` folder.
+4. Start the game with the Fabric 1.21.1 profile.
+
+## Current Content
+
+- Snake Jade ore, blocks and world generation
+- Snake Jade armor set with full-set poison immunity
+- Smithing template and diamond-armor smithing recipes
+- Snake Realm dimension and floating islands
+- Snake portal (3x3 bone-block frame, activated with Snake Jade or Flint and Steel)
+- King Cobra boss (swamp temple)
+- Blaze Serpent King boss (Nether ruins)
+- Boss loot tables, snake eggs and hatchlings
+- Captured-serpent chestplate:
+  - sneak + right-click a baby snake to absorb it
+  - HUD with element, control and skill slots
+  - V / B / N skill keys
+  - Growth Stone and Delay Stone
+  - Serpent Domain
+  - Phantom snake skill visual
+  - control loss and berserk boss
+- Advancements and in-game guide book
+- English and Chinese localization
+
+## Progression
+
+```text
+Mine Snake Jade
+-> craft Snake Jade Smithing Template
+-> upgrade diamond armor at a Smithing Table
+-> craft Snake Bone Blocks
+-> build the portal frame
+-> enter the Snake Realm
+-> defeat bosses
+-> collect eggs and capture baby snakes
+```
+
+## Controls
+
+| Key | Action |
+|---|---|
+| `V` | Skill 1 |
+| `B` | Skill 2 |
+| `N` | Skill 3 |
+| `Shift` + right-click baby snake | Absorb into chestplate |
+| Right-click Growth Stone | Unlock the next skill slot |
+| Right-click Delay Stone | Restore control |
+
+## Debug Commands
+
+These commands are for testing and may be changed later:
+
+```text
+/thinity skill 1
+/thinity skill 2
+/thinity skill 3
+/thinity skill absorb
+/thinity skill stone growth
+/thinity skill stone delay
+```
+
+## Known Issues / Not Finished
+
+- Only **2 bosses** are implemented. Pharaoh Serpent, Jörmungandr and Quetzalcoatl are not in this build.
+- The 3D Snake Helmet is not finished; the helmet currently uses the vanilla green armor layer.
+- The final Quetzalcoatl altar and its lightning ritual are not implemented.
+- Boss combat has not had a full survival balance pass.
+- The complete survival loop (mining -> template -> smithing -> portal -> boss) still needs a full manual test.
+- Sounds are synthesized placeholders, not final audio.
+- Some art and textures are prototype quality.
+- Debug commands are available and not yet permission-restricted.
+
+## Building
+
+```bash
+./gradlew build
+```
+
+The remapped jar is written to `build/libs/`.
+
+## License
+
+MIT
