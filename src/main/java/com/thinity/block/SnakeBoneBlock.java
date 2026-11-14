@@ -3,10 +3,17 @@ package com.thinity.block;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
+import net.minecraft.util.Hand;
+import net.minecraft.util.ItemActionResult;
+import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import com.thinity.item.ModItems;
 
 /**
  * Snake bone block. The skeletal decoration block used in snake ruins.
@@ -15,6 +22,26 @@ public class SnakeBoneBlock extends Block {
 
     public SnakeBoneBlock(Settings settings) {
         super(settings);
+    }
+
+
+    @Override
+    protected ItemActionResult onUseWithItem(ItemStack stack, BlockState state, World world, BlockPos pos,
+                                             PlayerEntity player, Hand hand, BlockHitResult hit) {
+        if (!stack.isOf(ModItems.SNAKE_JADE) && !stack.isOf(Items.FLINT_AND_STEEL)) {
+            return ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (world.isClient) {
+            return ItemActionResult.SUCCESS;
+        }
+        if (!checkFrameStructure(world, pos)) {
+            return ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        activatePortal(world, pos);
+        if (stack.isOf(ModItems.SNAKE_JADE) && !player.getAbilities().creativeMode) {
+            stack.decrement(1);
+        }
+        return ItemActionResult.SUCCESS;
     }
 
     public void tryActivateFromLightning(World world, BlockPos pos) {
