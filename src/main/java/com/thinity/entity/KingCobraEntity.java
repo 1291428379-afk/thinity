@@ -2,6 +2,7 @@ package com.thinity.entity;
 
 import com.thinity.registry.ModEntities;
 import com.thinity.registry.ModSounds;
+import com.thinity.effect.ModEffects;
 import com.thinity.entity.goal.KingCobraAttackGoal;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
@@ -89,8 +90,8 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
 
     public static DefaultAttributeContainer.Builder createAttributes() {
         return HostileEntity.createHostileAttributes()
-                .add(EntityAttributes.GENERIC_MAX_HEALTH, 450.0D)
-                .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 14.0D)
+                .add(EntityAttributes.GENERIC_MAX_HEALTH, 200.0D)
+                .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 12.0D)
                 .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.33D)
                 .add(EntityAttributes.GENERIC_FOLLOW_RANGE, 30.0D)
                 .add(EntityAttributes.GENERIC_KNOCKBACK_RESISTANCE, 0.9D);
@@ -181,6 +182,11 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
                 center.x, center.y, center.z, 40, 1.0D, 1.0D, 1.0D, 0.1D);
         server.spawnParticles(ParticleTypes.WITCH,
                 center.x, center.y, center.z, 20, 1.2D, 1.0D, 1.2D, 0.05D);
+
+        Box poisonBox = new Box(center.add(-5.0D, -3.0D, -5.0D), center.add(5.0D, 3.0D, 5.0D));
+        for (PlayerEntity player : server.getEntitiesByClass(PlayerEntity.class, poisonBox, PlayerEntity::isAlive)) {
+            player.addStatusEffect(new StatusEffectInstance(ModEffects.getSnakePoisonEntry(), 100, 0));
+        }
     }
 
     @Override
@@ -363,7 +369,7 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
         this.patternTimer = 0;
         this.gapAttackTimer = 0;
         this.getAttributeInstance(EntityAttributes.GENERIC_MOVEMENT_SPEED).setBaseValue(0.42D);
-        this.getAttributeInstance(EntityAttributes.GENERIC_ATTACK_DAMAGE).setBaseValue(20.0D);
+        this.getAttributeInstance(EntityAttributes.GENERIC_ATTACK_DAMAGE).setBaseValue(16.0D);
 
         if (this.getWorld() instanceof net.minecraft.server.world.ServerWorld serverWorld) {
             for (int i = 0; i < this.random.nextInt(3) + 3; i++) {

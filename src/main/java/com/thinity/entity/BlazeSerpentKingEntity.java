@@ -27,6 +27,7 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.world.World;
 import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.animatable.GeoEntity;
@@ -108,6 +109,8 @@ public class BlazeSerpentKingEntity extends HostileEntity implements GeoEntity {
     public int attackAnimTimer = 0;
 
     private int attackCooldownTicks = 0;
+
+    private int constrictCooldown = 0;
 
     private boolean wasAnimationActive = false;
 
@@ -270,8 +273,8 @@ public class BlazeSerpentKingEntity extends HostileEntity implements GeoEntity {
 
     public static DefaultAttributeContainer.Builder createAttributes() {
         return MobEntity.createMobAttributes()
-                .add(EntityAttributes.GENERIC_MAX_HEALTH, 300.0D)
-                .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 20.0D)
+                .add(EntityAttributes.GENERIC_MAX_HEALTH, 200.0D)
+                .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 14.0D)
                 .add(EntityAttributes.GENERIC_ATTACK_SPEED, 1.6D)
                 .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.165D)
                 .add(EntityAttributes.GENERIC_ARMOR, 8.0D)
@@ -298,6 +301,10 @@ public class BlazeSerpentKingEntity extends HostileEntity implements GeoEntity {
         if (!this.getWorld().isClient) {
             this.updateEngagement();
             this.boneHitboxes.entrySet().removeIf(entry -> !entry.getValue().isAlive());
+            if (this.constrictCooldown > 0) {
+                this.constrictCooldown--;
+            }
+            this.tryConstrict();
         }
 
         if (this.age <= 1) {
@@ -585,11 +592,42 @@ public class BlazeSerpentKingEntity extends HostileEntity implements GeoEntity {
         this.triggerAnim("controller", "attack");
     }
 
+    // Close-range constriction: roots the player with heavy slowness and weakens them.
+    private void tryConstrict() {
+        if (this.constrictCooldown > 0) {
+            return;
+        }
+        if (!(this.getTarget() instanceof PlayerEntity player) || !player.isAlive()) {
+            return;
+        }
+        if (this.squaredDistanceTo(player) > 36.0D || !this.canSee(player)) {
+            return;
+        }
+
+        player.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 60, 4));
+        player.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, 60, 1));
+        this.constrictCooldown = 160;
+        this.playSound(ModSounds.BLAZE_SERPENT_ROAR, 1.0F, 0.8F);
+
+        if (this.getWorld() instanceof ServerWorld server) {
+            Vec3d p = player.getPos();
+            for (int i = 0; i < 36; i++) {
+                double angle = this.random.nextDouble() * Math.PI * 2.0D;
+                double radius = 1.0D + this.random.nextDouble() * 1.5D;
+                server.spawnParticles(ParticleTypes.FLAME,
+                        p.x + Math.cos(angle) * radius,
+                        p.y + 0.2D + this.random.nextDouble() * 1.5D,
+                        p.z + Math.sin(angle) * radius,
+                        1, 0.02D, 0.02D, 0.02D, 0.01D);
+            }
+        }
+    }
+
     // Rage is one-way and triggers below 30% health.
     private void enterRageMode() {
         isRaging = true;
         this.getAttributeInstance(EntityAttributes.GENERIC_MOVEMENT_SPEED).setBaseValue(0.418D);
-        this.getAttributeInstance(EntityAttributes.GENERIC_ATTACK_DAMAGE).setBaseValue(28.0D);
+        this.getAttributeInstance(EntityAttributes.GENERIC_ATTACK_DAMAGE).setBaseValue(20.0D);
         this.getAttributeInstance(EntityAttributes.GENERIC_ARMOR).setBaseValue(11.0D);
 
         this.playSound(SoundEvents.ENTITY_ENDER_DRAGON_GROWL, 2.5F, 0.5F);
