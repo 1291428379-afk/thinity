@@ -27,24 +27,27 @@ public final class SerpentSoulEvents {
     private static ActionResult onUseEntity(PlayerEntity player, World world, Hand hand,
                                             Entity entity, EntityHitResult hitResult) {
         if (world.isClient || !player.isSneaking()) return ActionResult.PASS;
+        return absorb(player, entity) ? ActionResult.SUCCESS : ActionResult.PASS;
+    }
 
+    public static boolean absorb(PlayerEntity player, Entity entity) {
         ItemStack chest = player.getEquippedStack(EquipmentSlot.CHEST);
-        if (!(chest.getItem() instanceof SerpentChestplateItem)) return ActionResult.PASS;
+        if (!(chest.getItem() instanceof SerpentChestplateItem)) return false;
         if (SerpentSoulData.hasSoul(chest)) {
             player.sendMessage(Text.translatable("message.thinity.soul.already"), true);
-            return ActionResult.FAIL;
+            return false;
         }
 
         String element = null;
         if (entity instanceof KingCobraHatchlingEntity) element = "king_cobra";
         else if (entity instanceof BlazeSerpentHatchlingEntity) element = "blaze";
-        if (element == null) return ActionResult.PASS;
+        if (element == null) return false;
 
         SerpentSoulData.set(chest, element, 0, 20, 1);
         entity.discard();
         if (player instanceof ServerPlayerEntity serverPlayer) {
             serverPlayer.sendMessage(Text.translatable("message.thinity.soul.absorbed", element), true);
         }
-        return ActionResult.SUCCESS;
+        return true;
     }
 }

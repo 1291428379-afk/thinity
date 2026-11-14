@@ -7,6 +7,7 @@ import com.thinity.entity.client.CrownHelmetFeatureRenderer;
 import com.thinity.entity.client.KingCobraHatchlingRenderer;
 import com.thinity.entity.client.KingCobraRenderer;
 import com.thinity.entity.client.SnakeRenderer;
+import com.thinity.entity.client.SnakePhantomRenderer;
 import com.thinity.network.SerpentSkillPayload;
 import com.thinity.client.SerpentHud;
 import com.thinity.registry.ModEntities;
@@ -50,6 +51,7 @@ public class ThinityClient implements ClientModInitializer {
         HudRenderCallback.EVENT.register(new SerpentHud());
 
         EntityRendererRegistry.register(ModEntities.SNAKE, SnakeRenderer::new);
+        EntityRendererRegistry.register(ModEntities.SNAKE_PHANTOM, SnakePhantomRenderer::new);
 
         EntityRendererRegistry.register(ModEntities.BLAZE_SERPENT_KING, BlazeSerpentKingRenderer::new);
         EntityRendererRegistry.register(ModEntities.KING_COBRA, KingCobraRenderer::new);

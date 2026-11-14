@@ -1,6 +1,10 @@
 package com.thinity.item;
 
 import com.thinity.effect.ModEffects;
+import com.thinity.entity.BlazeSerpentKingEntity;
+import com.thinity.entity.KingCobraEntity;
+import com.thinity.entity.SnakePhantomEntity;
+import com.thinity.registry.ModEntities;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
@@ -10,6 +14,7 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Vec3d;
 
 /** Server-authoritative skill casting for the captured snake. */
 public final class SerpentSkillManager {
@@ -30,6 +35,7 @@ public final class SerpentSkillManager {
         String element = SerpentSoulData.element(chest);
         if (slot < 1 || slot > slots || control <= 0) return;
 
+        spawnPhantom(world, player);
         if (slot >= 2) {
             SerpentDomain.apply(world, player, slot == 3 ? 2 : 1);
         } else {
@@ -41,6 +47,7 @@ public final class SerpentSkillManager {
         if (control <= 0) {
             SerpentSoulData.clear(chest);
             player.sendMessage(Text.translatable("message.thinity.soul.lost"), true);
+            spawnBerserk(world, player, element);
         } else {
             SerpentSoulData.update(chest, growth, control, slots);
         }
@@ -79,6 +86,33 @@ public final class SerpentSkillManager {
                 }
             }
             default -> SerpentDomain.apply(world, player, 1);
+        }
+    }
+
+    private static void spawnPhantom(ServerWorld world, ServerPlayerEntity player) {
+        SnakePhantomEntity phantom = ModEntities.SNAKE_PHANTOM.create(world);
+        if (phantom == null) return;
+        Vec3d back = player.getRotationVec(1.0F).normalize().multiply(-2.0D);
+        phantom.refreshPositionAndAngles(player.getX() + back.x, player.getY() + 0.2D, player.getZ() + back.z,
+                player.getYaw() + 180.0F, 0.0F);
+        world.spawnEntity(phantom);
+    }
+
+    private static void spawnBerserk(ServerWorld world, ServerPlayerEntity player, String element) {
+        if ("blaze".equals(element)) {
+            BlazeSerpentKingEntity boss = ModEntities.BLAZE_SERPENT_KING.create(world);
+            if (boss != null) {
+                boss.refreshPositionAndAngles(player.getX(), player.getY(), player.getZ(), player.getYaw(), 0.0F);
+                boss.setTarget(player);
+                world.spawnEntity(boss);
+            }
+        } else {
+            KingCobraEntity boss = ModEntities.KING_COBRA.create(world);
+            if (boss != null) {
+                boss.refreshPositionAndAngles(player.getX(), player.getY(), player.getZ(), player.getYaw(), 0.0F);
+                boss.setTarget(player);
+                world.spawnEntity(boss);
+            }
         }
     }
 }

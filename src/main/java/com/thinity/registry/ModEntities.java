@@ -3,6 +3,7 @@ package com.thinity.registry;
 import com.thinity.Thinity;
 import com.thinity.entity.BoneHitboxEntity;
 import com.thinity.entity.SnakeEntity;
+import com.thinity.entity.SnakePhantomEntity;
 import com.thinity.entity.BlazeSerpentKingEntity;
 import com.thinity.entity.BossHatchlingEntity;
 import com.thinity.entity.BlazeSerpentHatchlingEntity;
@@ -57,6 +58,14 @@ public class ModEntities {
             Identifier.of(Thinity.MOD_ID, "blaze_serpent_hatchling"),
             EntityType.Builder.create(BlazeSerpentHatchlingEntity::new, SpawnGroup.CREATURE)
                     .dimensions(1.4F, 0.9F)
+                    .build()
+    );
+
+    public static final EntityType<SnakePhantomEntity> SNAKE_PHANTOM = Registry.register(
+            Registries.ENTITY_TYPE,
+            Identifier.of(Thinity.MOD_ID, "snake_phantom"),
+            EntityType.Builder.create(SnakePhantomEntity::new, SpawnGroup.MISC)
+                    .dimensions(1.0F, 1.0F)
                     .build()
     );
 

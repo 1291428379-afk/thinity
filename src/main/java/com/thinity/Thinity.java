@@ -7,6 +7,7 @@ import com.thinity.event.LightningEvents;
 import com.thinity.item.ModItemGroups;
 import com.thinity.item.ModItems;
 import com.thinity.item.SerpentSoulEvents;
+import com.thinity.item.SerpentCommand;
 import com.thinity.network.ModNetworking;
 import com.thinity.registry.ModDimensions;
 import com.thinity.registry.ModSounds;
@@ -29,6 +30,7 @@ public class Thinity implements ModInitializer {
         ModBlocks.registerModBlocks();
         ModItems.registerAll();
         SerpentSoulEvents.register();
+        SerpentCommand.register();
         ModItemGroups.registerItemGroups();
 
         ModEffects.register();
