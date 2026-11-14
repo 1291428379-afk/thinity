@@ -25,6 +25,8 @@ public class ModItems {
     public static SmithingTemplateItem SNAKE_JADE_SMITHING_TEMPLATE;
     public static ArmorItem SNAKE_JADE_HELMET;
     public static ArmorItem SNAKE_JADE_CHESTPLATE;
+    public static SerpentStoneItem GROWTH_STONE;
+    public static SerpentStoneItem DELAY_STONE;
     public static ArmorItem SNAKE_JADE_LEGGINGS;
     public static ArmorItem SNAKE_JADE_BOOTS;
     public static CrownHelmetItem CROWN_HELMET;
@@ -83,7 +85,7 @@ public class ModItems {
                         ArmorItem.Type.HELMET, new Item.Settings()));
 
         SNAKE_JADE_CHESTPLATE = register("snake_jade_chestplate",
-                new SnakeJadeArmorItem(ModArmorMaterials.SNAKE_JADE,
+                new SerpentChestplateItem(ModArmorMaterials.SNAKE_JADE,
                         ArmorItem.Type.CHESTPLATE, new Item.Settings()));
 
         SNAKE_JADE_LEGGINGS = register("snake_jade_leggings",
@@ -104,6 +106,12 @@ public class ModItems {
 
         BLAZE_SERPENT_EGG = register("blaze_serpent_egg",
                 new SnakeEggItem(ModEntities.BLAZE_SERPENT_HATCHLING, new Item.Settings()));
+
+        GROWTH_STONE = register("growth_stone",
+                new SerpentStoneItem(SerpentStoneItem.Kind.GROWTH, new Item.Settings()));
+
+        DELAY_STONE = register("delay_stone",
+                new SerpentStoneItem(SerpentStoneItem.Kind.DELAY, new Item.Settings()));
 
         // Spawn eggs mirror the entity registry.
         SNAKE_SPAWN_EGG = register("snake_spawn_egg",
@@ -129,6 +137,8 @@ public class ModItems {
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(entries -> {
             entries.add(SNAKE_JADE);
             entries.add(SNAKE_JADE_SMITHING_TEMPLATE);
+            entries.add(GROWTH_STONE);
+            entries.add(DELAY_STONE);
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entries -> {

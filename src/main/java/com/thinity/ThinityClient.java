@@ -7,10 +7,19 @@ import com.thinity.entity.client.CrownHelmetFeatureRenderer;
 import com.thinity.entity.client.KingCobraHatchlingRenderer;
 import com.thinity.entity.client.KingCobraRenderer;
 import com.thinity.entity.client.SnakeRenderer;
+import com.thinity.network.SerpentSkillPayload;
+import com.thinity.client.SerpentHud;
 import com.thinity.registry.ModEntities;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.util.InputUtil;
+import org.lwjgl.glfw.GLFW;
 import net.minecraft.client.render.entity.PlayerEntityRenderer;
 
 /**
@@ -19,8 +28,27 @@ import net.minecraft.client.render.entity.PlayerEntityRenderer;
  */
 public class ThinityClient implements ClientModInitializer {
 
+    private static KeyBinding skill1;
+    private static KeyBinding skill2;
+    private static KeyBinding skill3;
+
     @Override
     public void onInitializeClient() {
+        skill1 = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.thinity.skill_1", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_V, "category.thinity"));
+        skill2 = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.thinity.skill_2", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_B, "category.thinity"));
+        skill3 = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.thinity.skill_3", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_N, "category.thinity"));
+
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (skill1.wasPressed()) ClientPlayNetworking.send(new SerpentSkillPayload(1));
+            while (skill2.wasPressed()) ClientPlayNetworking.send(new SerpentSkillPayload(2));
+            while (skill3.wasPressed()) ClientPlayNetworking.send(new SerpentSkillPayload(3));
+        });
+
+        HudRenderCallback.EVENT.register(new SerpentHud());
+
         EntityRendererRegistry.register(ModEntities.SNAKE, SnakeRenderer::new);
 
         EntityRendererRegistry.register(ModEntities.BLAZE_SERPENT_KING, BlazeSerpentKingRenderer::new);

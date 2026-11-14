@@ -46,5 +46,21 @@
   "book.thinity.snake_guide.page3": "Build a 3x3 frame of Bone Blocks, with a Snake Bone Block in the center. Use Snake Jade or Flint and Steel on the center to open the portal.",
   "book.thinity.snake_guide.page4": "In the Snake Realm, defeat the King Cobra and the Blaze Serpent King.\n\nThe Blaze Serpent King drops Snake Jade and a Crown.",
   "item.thinity.king_cobra_egg": "King Cobra Egg",
-  "item.thinity.blaze_serpent_egg": "Blaze Serpent Egg"
+  "item.thinity.blaze_serpent_egg": "Blaze Serpent Egg",
+  "item.thinity.growth_stone": "Growth Stone",
+  "item.thinity.delay_stone": "Delay Stone",
+  "tooltip.thinity.serpent_chestplate.empty": "Sneak + right-click a baby snake to absorb it",
+  "tooltip.thinity.serpent_chestplate.element": "Serpent: %s",
+  "tooltip.thinity.serpent_chestplate.control": "Control: %s/20",
+  "tooltip.thinity.serpent_chestplate.slots": "Skill Slots: %s/3",
+  "message.thinity.soul.absorbed": "Absorbed serpent: %s",
+  "message.thinity.soul.already": "This chestplate already contains a serpent",
+  "message.thinity.soul.lost": "The serpent has broken free!",
+  "message.thinity.domain.active": "Serpent Domain activated",
+  "message.thinity.growth.max": "This serpent is already in its final form",
+  "message.thinity.delay.full": "Control is already full",
+  "key.thinity.skill_1": "Cast Skill 1",
+  "key.thinity.skill_2": "Cast Skill 2",
+  "key.thinity.skill_3": "Cast Skill 3",
+  "category.thinity": "Thinity"
 }

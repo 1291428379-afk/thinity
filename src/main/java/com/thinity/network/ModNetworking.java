@@ -1,6 +1,7 @@
 package com.thinity.network;
 
 import com.thinity.entity.BlazeSerpentKingEntity;
+import com.thinity.item.SerpentSkillManager;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.entity.Entity;
@@ -23,6 +24,15 @@ public final class ModNetworking {
 
     public static void registerCommon() {
         PayloadTypeRegistry.playC2S().register(BlazeHitboxPayload.ID, BlazeHitboxPayload.CODEC);
+        PayloadTypeRegistry.playC2S().register(SerpentSkillPayload.ID, SerpentSkillPayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(SerpentSkillPayload.ID, (payload, context) -> {
+            ServerPlayerEntity player = context.player();
+            MinecraftServer server = player.getServer();
+            if (server != null) {
+                int slot = Math.max(1, Math.min(3, payload.slot()));
+                server.execute(() -> SerpentSkillManager.cast(player, slot));
+            }
+        });
         ServerPlayNetworking.registerGlobalReceiver(BlazeHitboxPayload.ID, (payload, context) -> {
             ServerPlayerEntity player = context.player();
             MinecraftServer server = player.getServer();

@@ -46,5 +46,21 @@
   "book.thinity.snake_guide.page3": "用骨块摆成 3×3 框架，中间放蛇骨块。\n手持蛇玉或打火石右键中间的蛇骨块，即可开启传送门。",
   "book.thinity.snake_guide.page4": "进入蛇界后，挑战眼镜王蛇与烈焰蛇王。\n\n烈焰蛇王会掉落蛇玉和皇冠。",
   "item.thinity.king_cobra_egg": "眼镜王蛇蛋",
-  "item.thinity.blaze_serpent_egg": "烈焰蛇王蛋"
+  "item.thinity.blaze_serpent_egg": "烈焰蛇王蛋",
+  "item.thinity.growth_stone": "成长石",
+  "item.thinity.delay_stone": "延时石",
+  "tooltip.thinity.serpent_chestplate.empty": "潜行并右键小蛇可将其吸收",
+  "tooltip.thinity.serpent_chestplate.element": "蛇灵：%s",
+  "tooltip.thinity.serpent_chestplate.control": "控制值：%s/20",
+  "tooltip.thinity.serpent_chestplate.slots": "技能栏：%s/3",
+  "message.thinity.soul.absorbed": "已吸收蛇灵：%s",
+  "message.thinity.soul.already": "这件胸甲已经吸收过蛇灵",
+  "message.thinity.soul.lost": "蛇灵失控了！",
+  "message.thinity.domain.active": "蛇域已展开",
+  "message.thinity.growth.max": "这条蛇已经达到最终形态",
+  "message.thinity.delay.full": "控制值已满",
+  "key.thinity.skill_1": "释放技能 1",
+  "key.thinity.skill_2": "释放技能 2",
+  "key.thinity.skill_3": "释放技能 3",
+  "category.thinity": "蛇界"
 }
