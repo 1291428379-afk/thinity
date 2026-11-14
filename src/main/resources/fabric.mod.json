@@ -3,7 +3,7 @@
   "id": "thinity",
   "version": "${version}",
   "name": "Thinity",
-  "description": "Thinity - a snake-themed Fabric mod for Minecraft 1.21.1",
+  "description": "Thinity Alpha 0.1 - a snake-themed Fabric mod for Minecraft 1.21.1",
   "authors": [
     "1291428379-afk"
   ],
@@ -31,5 +31,10 @@
     "java": ">=21",
     "fabric-api": "*",
     "geckolib": ">=4.0.0"
+  },
+  "contact": {
+    "homepage": "https://github.com/1291428379-afk/thinity",
+    "sources": "https://github.com/1291428379-afk/thinity",
+    "issues": "https://github.com/1291428379-afk/thinity/issues"
   }
 }
