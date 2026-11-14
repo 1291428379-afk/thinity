@@ -14,9 +14,7 @@ author API token. The files below are ready for a manual upload.
 | Game version | 1.21.1 |
 | Mod loader | Fabric |
 | Environment | Client + Server |
-| License | GPL-3.0-only (code), CC BY-SA 4.0 (original art) |
-| Source | https://github.com/1291428379-afk/thinity |
-| Issues | https://github.com/1291428379-afk/thinity/issues |
+| License | All Rights Reserved |
 | Category | Adventure and RPG / Equipment / World Gen / Mobs |
 
 ## Files to upload
@@ -47,11 +45,11 @@ dependency unless CurseForge asks for it.
 ## Before clicking Publish
 
 - [ ] Confirm you own or have permission for every model, texture, sound and structure file.
-- [ ] Confirm the GPL-3.0 / CC BY-SA 4.0 license files are in the repository.
+- [ ] Confirm the All Rights Reserved license files are in the repository.
 - [ ] Upload the built JAR, not the sources JAR.
 - [ ] Select **Alpha**, not Release.
 - [ ] Paste the Known Issues section from `DESCRIPTION.md`.
-- [ ] Add the source and issue links.
+- [ ] Do not add a public source link while the repository is private.
 - [ ] Check the file downloads and starts on a clean Fabric 1.21.1 instance with Fabric API only.
 - [ ] Do not claim five bosses or a finished 3D helmet in the description.
 

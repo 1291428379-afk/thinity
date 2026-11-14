@@ -137,9 +137,8 @@ Thinity is not affiliated with or endorsed by Mojang, Microsoft, GeckoLib or the
 
 ## Links
 
-- Source: https://github.com/1291428379-afk/thinity
-- Issues: https://github.com/1291428379-afk/thinity/issues
-- License: GPL-3.0-only for code; CC BY-SA 4.0 for original art
+- Source code is currently private.
+- License: All Rights Reserved
 
 ---
 

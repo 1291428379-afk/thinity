@@ -23,7 +23,7 @@ Initial technical alpha.
 - Advancements
 - In-game guide book
 - English and Simplified Chinese localization
-- GPL-3.0 code license and CC BY-SA 4.0 art license
+- All Rights Reserved (source is currently private)
 
 ## Known Issues
 

@@ -7,7 +7,7 @@
   "authors": [
     "1291428379-afk"
   ],
-  "license": "GPL-3.0-only",
+  "license": "All-Rights-Reserved",
   "icon": "assets/thinity/icon.png",
   "environment": "*",
   "accessWidener": "thinity.accesswidener",
@@ -31,10 +31,5 @@
     "java": ">=21",
     "fabric-api": "*",
     "geckolib": ">=4.0.0"
-  },
-  "contact": {
-    "homepage": "https://github.com/1291428379-afk/thinity",
-    "sources": "https://github.com/1291428379-afk/thinity",
-    "issues": "https://github.com/1291428379-afk/thinity/issues"
   }
 }

@@ -110,10 +110,9 @@ The remapped jar is written to `build/libs/`.
 
 ## License
 
-- Source code: **GNU GPL v3.0 only** (see `LICENSE`)
-- Original art, models, textures and sounds: **CC BY-SA 4.0** (see `ASSETS_LICENSE.md`)
-- Editable model sources: `art-source/bbmodels/`
-- Third-party notices: see `THIRD_PARTY.md`
+This project is currently **All Rights Reserved**.
 
-If you distribute a modified version, you must provide the corresponding
-source code and keep the modified project open under the same licenses.
+- Source code is private.
+- Original art, models, textures and sounds are proprietary.
+- Redistribution or reuse requires written permission.
+- Third-party notices: see `THIRD_PARTY.md`.

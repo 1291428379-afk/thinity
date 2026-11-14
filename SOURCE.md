@@ -1,14 +1,8 @@
-# Source and Art Sources
+# Source Availability
 
-Thinity is distributed as open source.
+The source code for this project is currently private.
 
-- Java source: `src/main/java/`
-- Resources: `src/main/resources/`
-- Build source jar: `build/libs/thinity-0.1.0-alpha-sources.jar`
-- Art source files: `art-source/bbmodels/`
+Redistribution of the source code, editable model files or project files is not
+permitted without written permission from the author.
 
-The `art-source/bbmodels/` directory contains the editable Blockbench source
-files for the models used by this project.
-
-If you redistribute a modified version, provide the corresponding source code
-and editable art sources under the same licenses as the original project.
+The compiled mod jar may be distributed through the official project page.
