@@ -4,6 +4,9 @@ import com.thinity.Thinity;
 import com.thinity.registry.ModEntities;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.item.*;
+import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.WrittenBookContentComponent;
+import net.minecraft.text.RawFilteredPair;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.text.Text;
@@ -18,6 +21,7 @@ import java.util.List;
 public class ModItems {
 
     public static Item SNAKE_JADE;
+    public static WrittenBookItem SNAKE_GUIDE;
     public static SmithingTemplateItem SNAKE_JADE_SMITHING_TEMPLATE;
     public static ArmorItem SNAKE_JADE_HELMET;
     public static ArmorItem SNAKE_JADE_CHESTPLATE;
@@ -35,6 +39,22 @@ public class ModItems {
         // Ore drop and repair material for the snake jade armor.
         SNAKE_JADE = register("snake_jade",
                 new Item(new Item.Settings()));
+
+        WrittenBookContentComponent guideContent = new WrittenBookContentComponent(
+                RawFilteredPair.of("Snake Realm Guide"),
+                "Thinity",
+                0,
+                List.of(
+                        RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page1")),
+                        RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page2")),
+                        RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page3")),
+                        RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page4"))
+                ),
+                true
+        );
+        SNAKE_GUIDE = register("snake_guide",
+                new WrittenBookItem(new Item.Settings()
+                        .component(DataComponentTypes.WRITTEN_BOOK_CONTENT, guideContent)));
 
         SNAKE_JADE_SMITHING_TEMPLATE = register("snake_jade_smithing_template",
                 new SmithingTemplateItem(
@@ -101,6 +121,10 @@ public class ModItems {
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(entries -> {
             entries.add(SNAKE_JADE);
             entries.add(SNAKE_JADE_SMITHING_TEMPLATE);
+        });
+
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entries -> {
+            entries.add(SNAKE_GUIDE);
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register(entries -> {

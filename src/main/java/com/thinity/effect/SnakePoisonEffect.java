@@ -21,14 +21,14 @@ public class SnakePoisonEffect extends StatusEffect {
     public boolean applyUpdateEffect(LivingEntity entity, int amplifier) {
         if (entity instanceof PlayerEntity player) {
 
-            player.damage(player.getDamageSources().magic(), 0.3f);
+            player.damage(player.getDamageSources().magic(), 1.0f);
         }
         return true;
     }
 
     @Override
     public boolean canApplyUpdateEffect(int duration, int amplifier) {
-        return true;
+        return duration % 20 == 0;
     }
 
     @Override

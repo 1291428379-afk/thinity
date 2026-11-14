@@ -68,7 +68,7 @@ public class BlazeSerpentKingEntity extends HostileEntity implements GeoEntity {
 
     private static final int FLAME_DAMAGE_INTERVAL = 20;
 
-    private static final float FLAME_DAMAGE_PER_SECOND = 5.0F;
+    private static final float FLAME_DAMAGE_PER_SECOND = 4.0F;
 
     private static final float FLAME_BURN_SECONDS = 4.0F;
 
@@ -269,8 +269,8 @@ public class BlazeSerpentKingEntity extends HostileEntity implements GeoEntity {
 
     public static DefaultAttributeContainer.Builder createAttributes() {
         return MobEntity.createMobAttributes()
-                .add(EntityAttributes.GENERIC_MAX_HEALTH, 230.0D)
-                .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 22.0D)
+                .add(EntityAttributes.GENERIC_MAX_HEALTH, 300.0D)
+                .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 20.0D)
                 .add(EntityAttributes.GENERIC_ATTACK_SPEED, 1.6D)
                 .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.165D)
                 .add(EntityAttributes.GENERIC_ARMOR, 8.0D)
@@ -588,7 +588,7 @@ public class BlazeSerpentKingEntity extends HostileEntity implements GeoEntity {
     private void enterRageMode() {
         isRaging = true;
         this.getAttributeInstance(EntityAttributes.GENERIC_MOVEMENT_SPEED).setBaseValue(0.418D);
-        this.getAttributeInstance(EntityAttributes.GENERIC_ATTACK_DAMAGE).setBaseValue(30.0D);
+        this.getAttributeInstance(EntityAttributes.GENERIC_ATTACK_DAMAGE).setBaseValue(28.0D);
         this.getAttributeInstance(EntityAttributes.GENERIC_ARMOR).setBaseValue(11.0D);
 
         this.playSound(SoundEvents.ENTITY_ENDER_DRAGON_GROWL, 2.5F, 0.5F);

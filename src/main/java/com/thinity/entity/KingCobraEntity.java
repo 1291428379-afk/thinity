@@ -88,8 +88,8 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
 
     public static DefaultAttributeContainer.Builder createAttributes() {
         return HostileEntity.createHostileAttributes()
-                .add(EntityAttributes.GENERIC_MAX_HEALTH, 600.0D)
-                .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 16.0D)
+                .add(EntityAttributes.GENERIC_MAX_HEALTH, 450.0D)
+                .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 14.0D)
                 .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.33D)
                 .add(EntityAttributes.GENERIC_FOLLOW_RANGE, 30.0D)
                 .add(EntityAttributes.GENERIC_KNOCKBACK_RESISTANCE, 0.9D);
@@ -362,7 +362,7 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
         this.patternTimer = 0;
         this.gapAttackTimer = 0;
         this.getAttributeInstance(EntityAttributes.GENERIC_MOVEMENT_SPEED).setBaseValue(0.42D);
-        this.getAttributeInstance(EntityAttributes.GENERIC_ATTACK_DAMAGE).setBaseValue(22.0D);
+        this.getAttributeInstance(EntityAttributes.GENERIC_ATTACK_DAMAGE).setBaseValue(20.0D);
 
         if (this.getWorld() instanceof net.minecraft.server.world.ServerWorld serverWorld) {
             for (int i = 0; i < this.random.nextInt(3) + 3; i++) {
