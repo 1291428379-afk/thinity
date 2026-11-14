@@ -17,6 +17,11 @@ public final class SerpentCommand {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
                 dispatcher.register(CommandManager.literal("thinity")
                         .then(CommandManager.literal("skill")
+                                .then(CommandManager.literal("stone")
+                                        .then(CommandManager.literal("growth")
+                                                .executes(context -> applyStone(context.getSource(), true)))
+                                        .then(CommandManager.literal("delay")
+                                                .executes(context -> applyStone(context.getSource(), false))))
                                 .then(CommandManager.literal("absorb")
                                         .executes(context -> {
                                             ServerCommandSource source = context.getSource();
@@ -41,5 +46,30 @@ public final class SerpentCommand {
                                             source.sendFeedback(() -> Text.literal("Cast serpent skill " + slot), false);
                                             return 1;
                                         })))));
+    }
+
+    private static int applyStone(ServerCommandSource source, boolean growth) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var player = source.getPlayerOrThrow();
+        var chest = player.getEquippedStack(net.minecraft.entity.EquipmentSlot.CHEST);
+        if (!SerpentSoulData.hasSoul(chest)) {
+            source.sendError(Text.literal("No absorbed serpent"));
+            return 0;
+        }
+        int g = SerpentSoulData.growth(chest);
+        int c = SerpentSoulData.control(chest);
+        int s = SerpentSoulData.slots(chest);
+        if (growth) {
+            if (g >= 2) {
+                source.sendError(Text.literal("Already final form"));
+                return 0;
+            }
+            g++;
+            s = Math.min(3, s + 1);
+        } else {
+            c = Math.min(20, c + 5);
+        }
+        SerpentSoulData.update(chest, g, c, s);
+        source.sendFeedback(() -> Text.literal(growth ? "Growth applied" : "Delay applied"), false);
+        return 1;
     }
 }

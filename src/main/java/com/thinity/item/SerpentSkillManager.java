@@ -42,6 +42,7 @@ public final class SerpentSkillManager {
             castBasic(world, player, element);
         }
 
+        player.sendMessage(Text.translatable("message.thinity.skill.cast", slot), true);
         control--;
         int growth = SerpentSoulData.growth(chest);
         if (control <= 0) {

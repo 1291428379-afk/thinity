@@ -62,5 +62,6 @@
   "key.thinity.skill_1": "Cast Skill 1",
   "key.thinity.skill_2": "Cast Skill 2",
   "key.thinity.skill_3": "Cast Skill 3",
-  "category.thinity": "Thinity"
+  "category.thinity": "Thinity",
+  "message.thinity.skill.cast": "Cast serpent skill %s"
 }

@@ -62,5 +62,6 @@
   "key.thinity.skill_1": "释放技能 1",
   "key.thinity.skill_2": "释放技能 2",
   "key.thinity.skill_3": "释放技能 3",
-  "category.thinity": "蛇界"
+  "category.thinity": "蛇界",
+  "message.thinity.skill.cast": "释放蛇灵技能 %s"
 }
