@@ -225,6 +225,7 @@ public class BlazeSerpentKingEntity extends HostileEntity implements GeoEntity {
     public BlazeSerpentKingEntity(EntityType<? extends HostileEntity> entityType, World world) {
         super(entityType, world);
         this.ignoreCameraFrustum = true;
+        this.setPersistent();
         this.experiencePoints = 700;
     }
 

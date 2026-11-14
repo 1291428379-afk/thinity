@@ -84,6 +84,7 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
         super(entityType, world);
         this.experiencePoints = 1000;
         this.ignoreCameraFrustum = true;
+        this.setPersistent();
     }
 
     public static DefaultAttributeContainer.Builder createAttributes() {
