@@ -21,5 +21,10 @@
   "item.thinity.snake_jade_helmet": "Snake Jade Helmet",
   "item.thinity.snake_jade_chestplate": "Snake Jade Chestplate",
   "item.thinity.snake_jade_leggings": "Snake Jade Leggings",
-  "item.thinity.snake_jade_boots": "Snake Jade Boots"
+  "item.thinity.snake_jade_boots": "Snake Jade Boots",
+  "item.thinity.snake_jade_smithing_template": "Snake Jade Smithing Template",
+  "item.thinity.snake_jade_smithing_template.applies_to": "Diamond armor",
+  "item.thinity.snake_jade_smithing_template.ingredients": "Snake Jade",
+  "item.thinity.snake_jade_smithing_template.base_slot_description": "Add diamond helmet, chestplate, leggings, or boots",
+  "item.thinity.snake_jade_smithing_template.additions_slot_description": "Add Snake Jade"
 }

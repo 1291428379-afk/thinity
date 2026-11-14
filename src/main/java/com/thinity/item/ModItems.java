@@ -6,7 +6,10 @@ import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.item.*;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
+import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
+
+import java.util.List;
 
 /**
  * Item registry. Snake jade is both the ore drop and the armor repair material; the
@@ -15,6 +18,7 @@ import net.minecraft.util.Identifier;
 public class ModItems {
 
     public static Item SNAKE_JADE;
+    public static SmithingTemplateItem SNAKE_JADE_SMITHING_TEMPLATE;
     public static ArmorItem SNAKE_JADE_HELMET;
     public static ArmorItem SNAKE_JADE_CHESTPLATE;
     public static ArmorItem SNAKE_JADE_LEGGINGS;
@@ -31,6 +35,25 @@ public class ModItems {
         // Ore drop and repair material for the snake jade armor.
         SNAKE_JADE = register("snake_jade",
                 new Item(new Item.Settings()));
+
+        SNAKE_JADE_SMITHING_TEMPLATE = register("snake_jade_smithing_template",
+                new SmithingTemplateItem(
+                        Text.translatable("item.thinity.snake_jade_smithing_template.applies_to"),
+                        Text.translatable("item.thinity.snake_jade_smithing_template.ingredients"),
+                        Text.translatable("item.thinity.snake_jade_smithing_template"),
+                        Text.translatable("item.thinity.snake_jade_smithing_template.base_slot_description"),
+                        Text.translatable("item.thinity.snake_jade_smithing_template.additions_slot_description"),
+                        List.of(
+                                Identifier.of("minecraft", "item/empty_armor_slot_helmet"),
+                                Identifier.of("minecraft", "item/empty_armor_slot_chestplate"),
+                                Identifier.of("minecraft", "item/empty_armor_slot_leggings"),
+                                Identifier.of("minecraft", "item/empty_armor_slot_boots")
+                        ),
+                        List.of(
+                                Identifier.of("minecraft", "item/empty_slot_diamond"),
+                                Identifier.of("minecraft", "item/empty_slot_emerald")
+                        )
+                ));
 
         // Four-piece set; a full set removes poison.
         SNAKE_JADE_HELMET = register("snake_jade_helmet",
@@ -77,6 +100,7 @@ public class ModItems {
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(entries -> {
             entries.add(SNAKE_JADE);
+            entries.add(SNAKE_JADE_SMITHING_TEMPLATE);
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register(entries -> {

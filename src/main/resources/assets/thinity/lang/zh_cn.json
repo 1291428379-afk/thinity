@@ -21,5 +21,10 @@
   "item.thinity.snake_jade_helmet": "蛇玉头盔",
   "item.thinity.snake_jade_chestplate": "蛇玉胸甲",
   "item.thinity.snake_jade_leggings": "蛇玉护腿",
-  "item.thinity.snake_jade_boots": "蛇玉靴子"
+  "item.thinity.snake_jade_boots": "蛇玉靴子",
+  "item.thinity.snake_jade_smithing_template": "蛇玉锻造模板",
+  "item.thinity.snake_jade_smithing_template.applies_to": "钻石盔甲",
+  "item.thinity.snake_jade_smithing_template.ingredients": "蛇玉",
+  "item.thinity.snake_jade_smithing_template.base_slot_description": "放入钻石头盔、胸甲、护腿或靴子",
+  "item.thinity.snake_jade_smithing_template.additions_slot_description": "放入蛇玉"
 }

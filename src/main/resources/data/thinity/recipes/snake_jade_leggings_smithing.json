@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "thinity:snake_jade_smithing_template"
+  },
+  "base": {
+    "item": "minecraft:diamond_leggings"
+  },
+  "addition": {
+    "item": "thinity:snake_jade"
+  },
+  "result": {
+    "item": "thinity:snake_jade_leggings"
+  }
+}
