@@ -29,6 +29,8 @@ public class ModItems {
     public static ArmorItem SNAKE_JADE_BOOTS;
     public static CrownHelmetItem CROWN_HELMET;
     public static SpawnEggItem SNAKE_SPAWN_EGG;
+    public static SnakeEggItem KING_COBRA_EGG;
+    public static SnakeEggItem BLAZE_SERPENT_EGG;
     public static SpawnEggItem BLAZE_SERPENT_KING_SPAWN_EGG;
     public static SpawnEggItem KING_COBRA_SPAWN_EGG;
     public static SpawnEggItem KING_COBRA_HATCHLING_SPAWN_EGG;
@@ -97,6 +99,12 @@ public class ModItems {
                 new CrownHelmetItem(net.minecraft.registry.entry.RegistryEntry.of(ModArmorMaterials.CROWN),
                         ArmorItem.Type.HELMET, new Item.Settings().maxDamage(500)));
 
+        KING_COBRA_EGG = register("king_cobra_egg",
+                new SnakeEggItem(ModEntities.KING_COBRA_HATCHLING, new Item.Settings()));
+
+        BLAZE_SERPENT_EGG = register("blaze_serpent_egg",
+                new SnakeEggItem(ModEntities.BLAZE_SERPENT_HATCHLING, new Item.Settings()));
+
         // Spawn eggs mirror the entity registry.
         SNAKE_SPAWN_EGG = register("snake_spawn_egg",
                 new SpawnEggItem(ModEntities.SNAKE, 0xFFFFFFFF, 0xFFFFFFFF,
@@ -136,6 +144,8 @@ public class ModItems {
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS).register(entries -> {
+            entries.add(KING_COBRA_EGG);
+            entries.add(BLAZE_SERPENT_EGG);
             entries.add(SNAKE_SPAWN_EGG);
             entries.add(BLAZE_SERPENT_KING_SPAWN_EGG);
             entries.add(KING_COBRA_SPAWN_EGG);

@@ -44,5 +44,7 @@
   "book.thinity.snake_guide.page1": "欢迎来到蛇界。\n\n挖掘蛇玉矿石，然后制作蛇玉锻造模板：\n8 个蛇玉 + 1 个钻石。",
   "book.thinity.snake_guide.page2": "在锻造台升级钻石装备：\n模板 + 钻石装备 + 蛇玉。\n\n穿戴整套蛇玉护甲可免疫原版中毒。",
   "book.thinity.snake_guide.page3": "用骨块摆成 3×3 框架，中间放蛇骨块。\n手持蛇玉或打火石右键中间的蛇骨块，即可开启传送门。",
-  "book.thinity.snake_guide.page4": "进入蛇界后，挑战眼镜王蛇与烈焰蛇王。\n\n烈焰蛇王会掉落蛇玉和皇冠。"
+  "book.thinity.snake_guide.page4": "进入蛇界后，挑战眼镜王蛇与烈焰蛇王。\n\n烈焰蛇王会掉落蛇玉和皇冠。",
+  "item.thinity.king_cobra_egg": "眼镜王蛇蛋",
+  "item.thinity.blaze_serpent_egg": "烈焰蛇王蛋"
 }

@@ -44,5 +44,7 @@
   "book.thinity.snake_guide.page1": "Welcome to the Snake Realm.\n\nMine Snake Jade ore, then craft a Snake Jade Smithing Template:\n8 Snake Jade + 1 Diamond.",
   "book.thinity.snake_guide.page2": "Upgrade diamond armor at a Smithing Table:\nTemplate + Diamond Armor + Snake Jade.\n\nA full Snake Jade set removes vanilla poison.",
   "book.thinity.snake_guide.page3": "Build a 3x3 frame of Bone Blocks, with a Snake Bone Block in the center. Use Snake Jade or Flint and Steel on the center to open the portal.",
-  "book.thinity.snake_guide.page4": "In the Snake Realm, defeat the King Cobra and the Blaze Serpent King.\n\nThe Blaze Serpent King drops Snake Jade and a Crown."
+  "book.thinity.snake_guide.page4": "In the Snake Realm, defeat the King Cobra and the Blaze Serpent King.\n\nThe Blaze Serpent King drops Snake Jade and a Crown.",
+  "item.thinity.king_cobra_egg": "King Cobra Egg",
+  "item.thinity.blaze_serpent_egg": "Blaze Serpent Egg"
 }

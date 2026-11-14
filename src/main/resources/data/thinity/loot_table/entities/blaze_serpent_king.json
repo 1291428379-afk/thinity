@@ -27,6 +27,15 @@
           "name": "thinity:crown_helmet"
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "thinity:blaze_serpent_egg"
+        }
+      ]
     }
   ]
 }
