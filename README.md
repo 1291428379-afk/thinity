@@ -101,6 +101,13 @@ These commands are for testing and may be changed later:
 
 The remapped jar is written to `build/libs/`.
 
+## Credits
+
+- Concept, design, art, models, textures and structures: 1291428379-afk
+- Code implementation and synthesized placeholder sounds: DeepSeek Harness (AI coding agent)
+- GeckoLib: MIT
+- Fabric API: Apache-2.0
+
 ## License
 
 - Source code: **GNU GPL v3.0 only** (see `LICENSE`)
