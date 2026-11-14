@@ -16,6 +16,7 @@ public class SerpentChestplateItem extends SnakeJadeArmorItem {
         super(material, type, settings);
     }
 
+    // Tooltip is the only UI hint on the item itself; the HUD shows live combat state.
     @Override
     public void appendTooltip(ItemStack stack, Item.TooltipContext context, List<Text> tooltip, TooltipType type) {
         NbtCompound nbt = SerpentSoulData.get(stack);

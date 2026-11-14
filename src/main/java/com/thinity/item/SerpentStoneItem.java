@@ -28,6 +28,7 @@ public class SerpentStoneItem extends Item {
         ItemStack stone = user.getStackInHand(hand);
         ItemStack chest = user.getEquippedStack(EquipmentSlot.CHEST);
 
+        // Stones only work on a chestplate that already contains a captured snake.
         if (!(chest.getItem() instanceof SerpentChestplateItem) || !SerpentSoulData.hasSoul(chest)) {
             return TypedActionResult.pass(stone);
         }
@@ -41,6 +42,7 @@ public class SerpentStoneItem extends Item {
         int slots = nbt == null ? 1 : Math.max(1, nbt.getInt(SerpentSoulData.SLOTS));
 
         if (kind == Kind.GROWTH) {
+            // Growth 0 -> 1 -> 2; growth 2 is the final form.
             if (growth >= 2) {
                 user.sendMessage(net.minecraft.text.Text.translatable("message.thinity.growth.max"), true);
                 return TypedActionResult.fail(stone);
@@ -48,6 +50,7 @@ public class SerpentStoneItem extends Item {
             growth++;
             slots = Math.min(3, slots + 1);
         } else {
+            // Delay Stone restores five control, capped at the initial maximum of 20.
             if (control >= 20) {
                 user.sendMessage(net.minecraft.text.Text.translatable("message.thinity.delay.full"), true);
                 return TypedActionResult.fail(stone);

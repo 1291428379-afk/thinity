@@ -22,9 +22,11 @@ public final class SerpentSkillManager {
     private SerpentSkillManager() {
     }
 
+    // Server-authoritative entry point: clients only send a slot number.
     public static void cast(ServerPlayerEntity player, int slot) {
         if (!(player.getWorld() instanceof ServerWorld world)) return;
 
+        // Item cooldown also protects against a client spamming the C2S payload.
         if (player.getItemCooldownManager().isCoolingDown(ModItems.SNAKE_JADE_CHESTPLATE)) {
             return;
         }
@@ -39,6 +41,7 @@ public final class SerpentSkillManager {
         String element = SerpentSoulData.element(chest);
         if (slot < 1 || slot > slots || control <= 0) return;
 
+        // Slot 1 is the element attack; slots 2/3 are the domain and its upgraded form.
         spawnPhantom(world, player);
         if (slot >= 2) {
             SerpentDomain.apply(world, player, slot == 3 ? 2 : 1);
@@ -49,6 +52,7 @@ public final class SerpentSkillManager {
         player.sendMessage(Text.translatable("message.thinity.skill.cast", slot), true);
         control--;
         int growth = SerpentSoulData.growth(chest);
+        // Running out of control consumes the soul and releases a hostile boss.
         if (control <= 0) {
             SerpentSoulData.clear(chest);
             player.sendMessage(Text.translatable("message.thinity.soul.lost"), true);

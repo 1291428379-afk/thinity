@@ -13,6 +13,7 @@ import net.minecraft.item.ItemStack;
 /** Small HUD showing the captured snake, control value, and skill slots. */
 public final class SerpentHud implements HudRenderCallback {
 
+    // Only rendered when a chestplate currently contains a captured serpent.
     @Override
     public void onHudRender(DrawContext context, RenderTickCounter tickCounter) {
         MinecraftClient client = MinecraftClient.getInstance();

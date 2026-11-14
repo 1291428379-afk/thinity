@@ -30,6 +30,7 @@ public final class SerpentSoulEvents {
         return absorb(player, entity) ? ActionResult.SUCCESS : ActionResult.PASS;
     }
 
+    // Shared by the sneak-right-click event and the debug command so both paths behave identically.
     public static boolean absorb(PlayerEntity player, Entity entity) {
         ItemStack chest = player.getEquippedStack(EquipmentSlot.CHEST);
         if (!(chest.getItem() instanceof SerpentChestplateItem)) return false;
@@ -38,6 +39,7 @@ public final class SerpentSoulEvents {
             return false;
         }
 
+        // Only the two implemented hatchlings can be captured for now.
         String element = null;
         if (entity instanceof KingCobraHatchlingEntity) element = "king_cobra";
         else if (entity instanceof BlazeSerpentHatchlingEntity) element = "blaze";

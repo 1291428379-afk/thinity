@@ -15,10 +15,12 @@ public final class SerpentDomain {
     private SerpentDomain() {
     }
 
+    // A 12x12x12 box centered on the caster; level 2 is the upgraded/ultimate domain.
     public static void apply(ServerWorld world, ServerPlayerEntity caster, int level) {
         int duration = level >= 2 ? 240 : 160;
         Box area = caster.getBoundingBox().expand(6.0D);
 
+        // Hostiles and other players are debuffed; the caster is excluded below.
         for (LivingEntity entity : world.getEntitiesByClass(LivingEntity.class, area,
                 e -> e != caster && e.isAlive())) {
             entity.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS, duration, 0));

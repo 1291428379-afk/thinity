@@ -38,6 +38,7 @@ public class ThinityClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        // V/B/N are the three captured-serpent skill slots.
         skill1 = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.thinity.skill_1", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_V, "category.thinity"));
         skill2 = KeyBindingHelper.registerKeyBinding(new KeyBinding(
@@ -45,6 +46,8 @@ public class ThinityClient implements ClientModInitializer {
         skill3 = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.thinity.skill_3", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_N, "category.thinity"));
 
+        // Polling is a fallback for environments where the normal KeyBinding callback
+        // is unreliable; both paths send the same C2S payload.
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.getWindow() == null) return;
             long handle = client.getWindow().getHandle();
@@ -53,6 +56,7 @@ public class ThinityClient implements ClientModInitializer {
             boolean b = InputUtil.isKeyPressed(handle, GLFW.GLFW_KEY_B);
             boolean n = InputUtil.isKeyPressed(handle, GLFW.GLFW_KEY_N);
 
+            // Edge-detect the polled key so holding it does not cast every tick.
             if ((v && !wasV) || skill1.wasPressed()) ClientPlayNetworking.send(new SerpentSkillPayload(1));
             if ((b && !wasB) || skill2.wasPressed()) ClientPlayNetworking.send(new SerpentSkillPayload(2));
             if ((n && !wasN) || skill3.wasPressed()) ClientPlayNetworking.send(new SerpentSkillPayload(3));
@@ -62,6 +66,7 @@ public class ThinityClient implements ClientModInitializer {
             wasN = n;
         });
 
+        // Compact HUD: element, control pips and unlocked skill slots.
         HudRenderCallback.EVENT.register(new SerpentHud());
 
         EntityRendererRegistry.register(ModEntities.SNAKE, SnakeRenderer::new);

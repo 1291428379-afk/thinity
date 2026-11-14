@@ -36,6 +36,7 @@ public class SnakePhantomEntity extends Entity implements GeoEntity {
     protected void readCustomDataFromNbt(NbtCompound nbt) {
     }
 
+    // Cosmetic entity: no collision, no AI, and a fixed short lifetime.
     @Override
     public void tick() {
         super.tick();

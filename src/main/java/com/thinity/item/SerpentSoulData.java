@@ -8,6 +8,7 @@ import net.minecraft.nbt.NbtCompound;
 /** Persistent data stored on the serpent chestplate via the vanilla custom-data component. */
 public final class SerpentSoulData {
 
+    // Keys are namespaced to avoid clashing with custom data added by other mods.
     public static final String ELEMENT = "ThinitySoulElement";
     public static final String GROWTH = "ThinitySoulGrowth";
     public static final String CONTROL = "ThinitySoulControl";
@@ -16,6 +17,7 @@ public final class SerpentSoulData {
     private SerpentSoulData() {
     }
 
+    // Returns a copy so callers cannot mutate the component accidentally.
     public static NbtCompound get(ItemStack stack) {
         NbtComponent component = stack.get(DataComponentTypes.CUSTOM_DATA);
         return component == null ? null : component.copyNbt();
@@ -46,6 +48,7 @@ public final class SerpentSoulData {
         return nbt == null ? 0 : Math.max(1, nbt.getInt(SLOTS));
     }
 
+    // Writes all serpent fields in one component update to keep the item atomic.
     public static void set(ItemStack stack, String element, int growth, int control, int slots) {
         NbtComponent.set(DataComponentTypes.CUSTOM_DATA, stack, nbt -> {
             nbt.putString(ELEMENT, element);
