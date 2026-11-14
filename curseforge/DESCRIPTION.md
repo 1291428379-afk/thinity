@@ -13,7 +13,7 @@ Thinity adds a hostile Snake Realm, two custom bosses, a Snake Jade equipment li
 
 Mine **Snake Jade**, craft a **Snake Jade Smithing Template**, and upgrade diamond armor at a Smithing Table.
 
-Build a **3×3 bone-block frame**, place a Snake Bone Block in the center, and activate it with Snake Jade or Flint and Steel. The portal leads to the Snake Realm: a dimension of floating islands and ancient ruins.
+Build a **3×3 bone-block frame**, place a Snake Bone Block in the center, and activate it with Snake Jade or Flint and Steel. The portal leads to the Snake Realm: a dimension of floating islands and ancient ruins, inhabited by ordinary snakes.
 
 Two bosses await:
 
