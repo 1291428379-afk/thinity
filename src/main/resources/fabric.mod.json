@@ -1,33 +1,35 @@
 {
-	"schemaVersion": 1,
-	"id": "thinity",
-	"version": "${version}",
-	"name": "Thinity",
-	"description": "Thinity - a snake-themed Fabric mod for Minecraft 1.21.1",
-	"authors": ["1291428379-afk"],
-	"license": "MIT",
-	"icon": "assets/thinity/icon.png",
-	"environment": "*",
-	"accessWidener": "thinity.accesswidener",
-	"mixins": [
-		{
-			"config": "thinity.client.mixins.json",
-			"environment": "client"
-		}
-	],
-	"entrypoints": {
-		"main": [
-			"com.thinity.Thinity"
-		],
-		"client": [
-			"com.thinity.ThinityClient"
-		]
-	},
-	"depends": {
-		"fabricloader": ">=0.16.0",
-		"minecraft": "~1.21.1",
-		"java": ">=21",
-		"fabric-api": "*",
-		"geckolib": ">=4.0.0"
-	}
+  "schemaVersion": 1,
+  "id": "thinity",
+  "version": "${version}",
+  "name": "Thinity",
+  "description": "Thinity - a snake-themed Fabric mod for Minecraft 1.21.1",
+  "authors": [
+    "1291428379-afk"
+  ],
+  "license": "GPL-3.0-only",
+  "icon": "assets/thinity/icon.png",
+  "environment": "*",
+  "accessWidener": "thinity.accesswidener",
+  "mixins": [
+    {
+      "config": "thinity.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "entrypoints": {
+    "main": [
+      "com.thinity.Thinity"
+    ],
+    "client": [
+      "com.thinity.ThinityClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "geckolib": ">=4.0.0"
+  }
 }
