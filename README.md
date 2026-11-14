@@ -103,4 +103,6 @@ The remapped jar is written to `build/libs/`.
 
 ## License
 
-MIT
+- Source code: **MIT** (see `LICENSE`)
+- Original art/model/sound assets: **All Rights Reserved** (see `ASSETS_LICENSE.md`)
+- Third-party notices: see `THIRD_PARTY.md`
