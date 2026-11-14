@@ -1,5 +1,6 @@
 package com.thinity.entity;
 
+import com.thinity.registry.ModSounds;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
@@ -49,5 +50,10 @@ public class SnakeEntity extends AnimalEntity implements GeoEntity {
     @Override
     public PassiveEntity createChild(ServerWorld world, PassiveEntity parent) {
         return null;
+    }
+
+    @Override
+    public net.minecraft.sound.SoundEvent getAmbientSound() {
+        return ModSounds.SNAKE_HISS;
     }
 }

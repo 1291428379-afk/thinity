@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "thinity:snake_jade_chestplate"
+    },
+    "title": {
+      "translate": "advancement.thinity.armor.title"
+    },
+    "description": {
+      "translate": "advancement.thinity.armor.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_armor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "thinity:snake_jade_helmet",
+              "thinity:snake_jade_chestplate",
+              "thinity:snake_jade_leggings",
+              "thinity:snake_jade_boots"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "thinity:template"
+}

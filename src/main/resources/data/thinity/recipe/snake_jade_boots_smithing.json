@@ -4,12 +4,13 @@
     "item": "thinity:snake_jade_smithing_template"
   },
   "base": {
-    "item": "minecraft:diamond_helmet"
+    "item": "minecraft:diamond_boots"
   },
   "addition": {
     "item": "thinity:snake_jade"
   },
   "result": {
-    "item": "thinity:snake_jade_helmet"
+    "id": "thinity:snake_jade_boots",
+    "count": 1
   }
 }

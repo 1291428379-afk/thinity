@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "id": "thinity:snake_jade_smithing_template"
+    },
+    "title": {
+      "translate": "advancement.thinity.template.title"
+    },
+    "description": {
+      "translate": "advancement.thinity.template.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_template": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "thinity:snake_jade_smithing_template"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "thinity:root",
+  "rewards": {
+    "recipes": [
+      "thinity:snake_jade_helmet_smithing",
+      "thinity:snake_jade_chestplate_smithing",
+      "thinity:snake_jade_leggings_smithing",
+      "thinity:snake_jade_boots_smithing"
+    ]
+  }
+}

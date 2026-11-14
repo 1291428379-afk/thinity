@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "thinity:snake_jade"
+    },
+    "title": {
+      "translate": "advancement.thinity.root.title"
+    },
+    "description": {
+      "translate": "advancement.thinity.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_jade": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "thinity:snake_jade"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "thinity:snake_jade_smithing_template"
+    ]
+  }
+}

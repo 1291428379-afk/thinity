@@ -26,5 +26,18 @@
   "item.thinity.snake_jade_smithing_template.applies_to": "钻石盔甲",
   "item.thinity.snake_jade_smithing_template.ingredients": "蛇玉",
   "item.thinity.snake_jade_smithing_template.base_slot_description": "放入钻石头盔、胸甲、护腿或靴子",
-  "item.thinity.snake_jade_smithing_template.additions_slot_description": "放入蛇玉"
+  "item.thinity.snake_jade_smithing_template.additions_slot_description": "放入蛇玉",
+  "advancement.thinity.root.title": "蛇界",
+  "advancement.thinity.root.description": "找到蛇玉，获得蛇神力量的钥匙",
+  "advancement.thinity.template.title": "蛇匠",
+  "advancement.thinity.template.description": "制作蛇玉锻造模板",
+  "advancement.thinity.armor.title": "披玉者",
+  "advancement.thinity.armor.description": "穿戴一整套蛇玉护甲",
+  "advancement.thinity.portal.title": "踏入蛇界",
+  "advancement.thinity.portal.description": "进入蛇界维度",
+  "advancement.thinity.boss.title": "弑蛇者",
+  "advancement.thinity.boss.description": "击败烈焰蛇王",
+  "subtitles.entity.thinity.snake.hiss": "蛇嘶声",
+  "subtitles.entity.thinity.king_cobra.roar": "眼镜王蛇咆哮",
+  "subtitles.entity.thinity.blaze_serpent_king.roar": "烈焰蛇王咆哮"
 }

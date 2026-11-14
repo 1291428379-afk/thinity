@@ -4,6 +4,7 @@ import com.thinity.entity.goal.SerpentMeleeAttackGoal;
 import com.thinity.entity.goal.SerpentRangedAttackGoal;
 import com.thinity.network.BoneBox;
 import com.thinity.registry.ModEntities;
+import com.thinity.registry.ModSounds;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
@@ -682,5 +683,10 @@ public class BlazeSerpentKingEntity extends HostileEntity implements GeoEntity {
     @Override
     public double getTick(Object object) {
         return age;
+    }
+
+    @Override
+    public net.minecraft.sound.SoundEvent getAmbientSound() {
+        return ModSounds.BLAZE_SERPENT_ROAR;
     }
 }

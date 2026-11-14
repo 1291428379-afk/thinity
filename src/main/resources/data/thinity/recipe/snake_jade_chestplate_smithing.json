@@ -10,6 +10,7 @@
     "item": "thinity:snake_jade"
   },
   "result": {
-    "item": "thinity:snake_jade_chestplate"
+    "id": "thinity:snake_jade_chestplate",
+    "count": 1
   }
 }

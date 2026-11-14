@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "thinity:snake_portal"
+    },
+    "title": {
+      "translate": "advancement.thinity.portal.title"
+    },
+    "description": {
+      "translate": "advancement.thinity.portal.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "entered": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "from": "minecraft:overworld",
+        "to": "thinity:snake_dimension"
+      }
+    }
+  },
+  "parent": "thinity:root"
+}

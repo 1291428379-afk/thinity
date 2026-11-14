@@ -26,5 +26,18 @@
   "item.thinity.snake_jade_smithing_template.applies_to": "Diamond armor",
   "item.thinity.snake_jade_smithing_template.ingredients": "Snake Jade",
   "item.thinity.snake_jade_smithing_template.base_slot_description": "Add diamond helmet, chestplate, leggings, or boots",
-  "item.thinity.snake_jade_smithing_template.additions_slot_description": "Add Snake Jade"
+  "item.thinity.snake_jade_smithing_template.additions_slot_description": "Add Snake Jade",
+  "advancement.thinity.root.title": "Snake Realm",
+  "advancement.thinity.root.description": "Find Snake Jade, the key to the serpent's power",
+  "advancement.thinity.template.title": "Serpent Smith",
+  "advancement.thinity.template.description": "Craft a Snake Jade Smithing Template",
+  "advancement.thinity.armor.title": "Jade Clad",
+  "advancement.thinity.armor.description": "Wear a full set of Snake Jade armor",
+  "advancement.thinity.portal.title": "Into the Snake Realm",
+  "advancement.thinity.portal.description": "Enter the snake dimension",
+  "advancement.thinity.boss.title": "Serpent Slayer",
+  "advancement.thinity.boss.description": "Defeat the Blaze Serpent King",
+  "subtitles.entity.thinity.snake.hiss": "Snake hisses",
+  "subtitles.entity.thinity.king_cobra.roar": "King Cobra roars",
+  "subtitles.entity.thinity.blaze_serpent_king.roar": "Blaze Serpent King roars"
 }

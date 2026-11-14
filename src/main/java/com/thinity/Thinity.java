@@ -8,6 +8,7 @@ import com.thinity.item.ModItemGroups;
 import com.thinity.item.ModItems;
 import com.thinity.network.ModNetworking;
 import com.thinity.registry.ModDimensions;
+import com.thinity.registry.ModSounds;
 import com.thinity.registry.ModEntities;
 import com.thinity.worldgen.ModWorldGeneration;
 import net.fabricmc.api.ModInitializer;
@@ -22,6 +23,7 @@ public class Thinity implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        ModSounds.register();
         ModEntities.register();
         ModBlocks.registerModBlocks();
         ModItems.registerAll();

@@ -1,0 +1,20 @@
+{
+  "entity.snake.hiss": {
+    "subtitle": "subtitles.entity.thinity.snake.hiss",
+    "sounds": [
+      { "name": "thinity:snake_hiss" }
+    ]
+  },
+  "entity.king_cobra.roar": {
+    "subtitle": "subtitles.entity.thinity.king_cobra.roar",
+    "sounds": [
+      { "name": "thinity:king_cobra_roar" }
+    ]
+  },
+  "entity.blaze_serpent_king.roar": {
+    "subtitle": "subtitles.entity.thinity.blaze_serpent_king.roar",
+    "sounds": [
+      { "name": "thinity:blaze_serpent_roar" }
+    ]
+  }
+}

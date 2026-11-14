@@ -1,6 +1,7 @@
 package com.thinity.entity;
 
 import com.thinity.registry.ModEntities;
+import com.thinity.registry.ModSounds;
 import com.thinity.entity.goal.KingCobraAttackGoal;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
@@ -439,7 +440,7 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.ENTITY_SPIDER_AMBIENT;
+        return ModSounds.KING_COBRA_ROAR;
     }
 
     @Override
@@ -451,4 +452,5 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
     protected SoundEvent getDeathSound() {
         return SoundEvents.ENTITY_SPIDER_DEATH;
     }
+
 }
