@@ -155,10 +155,12 @@ public class SnakePortalBlock extends Block {
         return targetPos;
     }
 
+    // Only warm a small area around the destination. Loading an 8-chunk radius
+    // synchronously generated 289 chunks and froze the server for several seconds.
     private void preloadChunks(ServerWorld world, BlockPos pos) {
         int centerX = pos.getX() >> 4;
         int centerZ = pos.getZ() >> 4;
-        int radius = 8;
+        int radius = 2;
 
         for (int dx = -radius; dx <= radius; dx++) {
             for (int dz = -radius; dz <= radius; dz++) {
