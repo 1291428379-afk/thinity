@@ -63,5 +63,11 @@
   "key.thinity.skill_2": "Cast Skill 2",
   "key.thinity.skill_3": "Cast Skill 3",
   "category.thinity": "Thinity",
-  "message.thinity.skill.cast": "Cast serpent skill %s"
+  "message.thinity.skill.cast": "Cast serpent skill %s",
+  "subtitles.entity.thinity.snake.bite": "Snake bites",
+  "subtitles.entity.thinity.snake.poison_spray": "Poison sprays",
+  "subtitles.entity.thinity.snake_phantom.cast": "Phantom serpent casts",
+  "subtitles.block.thinity.snake_portal.open": "Snake portal opens",
+  "subtitles.block.thinity.snake_portal.travel": "Snake portal travels",
+  "subtitles.entity.thinity.snake_boss.death": "Serpent boss dies"
 }

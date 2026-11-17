@@ -73,16 +73,16 @@ public final class SerpentSkillManager {
                                       SnakePhantomEntity phantom, String element, int slot) {
         BlockPos pos = phantom == null ? player.getBlockPos() : phantom.getBlockPos();
         if (slot >= 2) {
-            world.playSound(null, pos, SoundEvents.BLOCK_BEACON_ACTIVATE, SoundCategory.PLAYERS, 0.7F, 1.15F);
+            world.playSound(null, pos, SoundEvents.BLOCK_BEACON_ACTIVATE, SoundCategory.PLAYERS, 0.6F, 1.15F);
+            world.playSound(null, pos, ModSounds.PORTAL_OPEN, SoundCategory.PLAYERS, 0.55F, 1.2F);
         } else if ("blaze".equals(element)) {
-            world.playSound(null, pos, SoundEvents.ENTITY_BLAZE_SHOOT, SoundCategory.PLAYERS, 1.0F, 0.85F);
+            world.playSound(null, pos, ModSounds.BLAZE_SERPENT_ROAR, SoundCategory.PLAYERS, 0.8F, 1.0F);
         } else {
             world.playSound(null, pos, ModSounds.SNAKE_HISS, SoundCategory.PLAYERS, 1.0F, 0.8F);
-            world.playSound(null, pos, SoundEvents.ENTITY_PLAYER_ATTACK_CRIT, SoundCategory.PLAYERS, 0.35F, 0.7F);
+            world.playSound(null, pos, ModSounds.SNAKE_BITE, SoundCategory.PLAYERS, 0.45F, 0.8F);
         }
         if (phantom != null) {
-            world.playSound(null, pos, SoundEvents.ENTITY_ILLUSIONER_CAST_SPELL,
-                    SoundCategory.PLAYERS, 0.45F, 1.35F);
+            world.playSound(null, pos, ModSounds.PHANTOM_CAST, SoundCategory.PLAYERS, 0.7F, 1.1F);
         }
     }
 

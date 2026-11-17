@@ -63,5 +63,11 @@
   "key.thinity.skill_2": "释放技能 2",
   "key.thinity.skill_3": "释放技能 3",
   "category.thinity": "蛇界",
-  "message.thinity.skill.cast": "释放蛇灵技能 %s"
+  "message.thinity.skill.cast": "释放蛇灵技能 %s",
+  "subtitles.entity.thinity.snake.bite": "蛇咬合",
+  "subtitles.entity.thinity.snake.poison_spray": "毒液喷射",
+  "subtitles.entity.thinity.snake_phantom.cast": "蛇虚影施法",
+  "subtitles.block.thinity.snake_portal.open": "蛇界传送门开启",
+  "subtitles.block.thinity.snake_portal.travel": "蛇界传送门传送",
+  "subtitles.entity.thinity.snake_boss.death": "蛇王死亡"
 }
