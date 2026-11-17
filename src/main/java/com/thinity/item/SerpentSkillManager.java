@@ -5,6 +5,7 @@ import com.thinity.entity.BlazeSerpentKingEntity;
 import com.thinity.entity.KingCobraEntity;
 import com.thinity.entity.SnakePhantomEntity;
 import com.thinity.registry.ModEntities;
+import com.thinity.registry.ModSounds;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
@@ -13,6 +14,9 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvents;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
@@ -44,6 +48,7 @@ public final class SerpentSkillManager {
 
         // Slot 1 is the element attack; slots 2/3 are the domain and its upgraded form.
         SnakePhantomEntity phantom = spawnPhantom(world, player, element, slot);
+        playCastSound(world, player, phantom, element, slot);
         if (slot >= 2) {
             SerpentDomain.apply(world, player, slot == 3 ? 2 : 1);
         } else {
@@ -62,6 +67,23 @@ public final class SerpentSkillManager {
             SerpentSoulData.update(chest, growth, control, slots);
         }
         player.getItemCooldownManager().set(ModItems.SNAKE_JADE_CHESTPLATE, 20);
+    }
+
+    private static void playCastSound(ServerWorld world, ServerPlayerEntity player,
+                                      SnakePhantomEntity phantom, String element, int slot) {
+        BlockPos pos = phantom == null ? player.getBlockPos() : phantom.getBlockPos();
+        if (slot >= 2) {
+            world.playSound(null, pos, SoundEvents.BLOCK_BEACON_ACTIVATE, SoundCategory.PLAYERS, 0.7F, 1.15F);
+        } else if ("blaze".equals(element)) {
+            world.playSound(null, pos, SoundEvents.ENTITY_BLAZE_SHOOT, SoundCategory.PLAYERS, 1.0F, 0.85F);
+        } else {
+            world.playSound(null, pos, ModSounds.SNAKE_HISS, SoundCategory.PLAYERS, 1.0F, 0.8F);
+            world.playSound(null, pos, SoundEvents.ENTITY_PLAYER_ATTACK_CRIT, SoundCategory.PLAYERS, 0.35F, 0.7F);
+        }
+        if (phantom != null) {
+            world.playSound(null, pos, SoundEvents.ENTITY_ILLUSIONER_CAST_SPELL,
+                    SoundCategory.PLAYERS, 0.45F, 1.35F);
+        }
     }
 
     private static void castBasic(ServerWorld world, ServerPlayerEntity player, String element,
@@ -122,6 +144,8 @@ public final class SerpentSkillManager {
     }
 
     private static void spawnBerserk(ServerWorld world, ServerPlayerEntity player, String element) {
+        world.playSound(null, player.getBlockPos(), SoundEvents.ENTITY_ENDER_DRAGON_GROWL,
+                SoundCategory.HOSTILE, 1.0F, 0.7F);
         if ("blaze".equals(element)) {
             BlazeSerpentKingEntity boss = ModEntities.BLAZE_SERPENT_KING.create(world);
             if (boss != null) {
