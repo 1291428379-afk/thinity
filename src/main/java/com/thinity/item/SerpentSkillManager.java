@@ -110,11 +110,11 @@ public final class SerpentSkillManager {
 
         SnakePhantomEntity phantom = ModEntities.SNAKE_PHANTOM.create(world);
         if (phantom == null) return null;
-        Vec3d back = player.getRotationVec(1.0F).normalize().multiply(-2.0D);
+        Vec3d back = player.getRotationVec(1.0F).normalize().multiply(-2.8D);
         phantom.setElement(element);
         phantom.setAnimation("blaze".equals(element) ? "attack" : (slot >= 2 ? "attack1" : "attack2"));
         // Face the same way as the player so the boss casts toward the aim direction.
-        phantom.refreshPositionAndAngles(player.getX() + back.x, player.getY() + 0.2D, player.getZ() + back.z,
+        phantom.refreshPositionAndAngles(player.getX() + back.x, player.getY() + 1.8D, player.getZ() + back.z,
                 player.getYaw(), 0.0F);
         phantom.setLifetime("blaze".equals(element) ? 40 : (slot >= 2 ? 25 : 30));
         world.spawnEntity(phantom);
@@ -139,3 +139,4 @@ public final class SerpentSkillManager {
         }
     }
 }
+
