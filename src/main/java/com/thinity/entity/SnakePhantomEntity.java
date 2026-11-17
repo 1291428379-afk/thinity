@@ -3,6 +3,8 @@ package com.thinity.entity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.nbt.NbtCompound;
+import net.minecraft.particle.ParticleTypes;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.entity.data.DataTracker;
 import net.minecraft.world.World;
 import software.bernie.geckolib.animatable.GeoEntity;
@@ -42,6 +44,20 @@ public class SnakePhantomEntity extends Entity implements GeoEntity {
         super.tick();
         if (!this.getWorld().isClient && this.age > 50) {
             this.discard();
+            return;
+        }
+        if (!this.getWorld().isClient && this.getWorld() instanceof ServerWorld serverWorld && this.age <= 40) {
+            // A rising green coil makes the phantom readable even at a distance.
+            double progress = this.age / 40.0D;
+            for (int i = 0; i < 8; i++) {
+                double t = i / 7.0D;
+                double radius = 0.55D * (1.0D - t * 0.45D);
+                double angle = t * Math.PI * 3.0D - progress * Math.PI * 2.0D;
+                double x = this.getX() + Math.cos(angle) * radius;
+                double z = this.getZ() + Math.sin(angle) * radius;
+                double y = this.getY() + t * 1.6D;
+                serverWorld.spawnParticles(ParticleTypes.HAPPY_VILLAGER, x, y, z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+            }
         }
     }
 

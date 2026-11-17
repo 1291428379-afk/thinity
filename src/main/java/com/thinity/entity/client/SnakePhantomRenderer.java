@@ -14,7 +14,7 @@ public class SnakePhantomRenderer extends GeoEntityRenderer<SnakePhantomEntity> 
     @Override
     public void render(SnakePhantomEntity entity, float entityYaw, float partialTick,
                        MatrixStack poseStack, VertexConsumerProvider bufferSource, int packedLight) {
-        poseStack.scale(0.6F, 0.6F, 0.6F);
+        poseStack.scale(0.8F, 0.8F, 0.8F);
         super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
     }
 }

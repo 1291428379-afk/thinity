@@ -103,7 +103,7 @@ public final class SerpentSkillManager {
         if (phantom == null) return;
         Vec3d back = player.getRotationVec(1.0F).normalize().multiply(-2.0D);
         phantom.refreshPositionAndAngles(player.getX() + back.x, player.getY() + 0.2D, player.getZ() + back.z,
-                player.getYaw() + 180.0F, 0.0F);
+                player.getYaw() + 90.0F, 0.0F);
         world.spawnEntity(phantom);
     }
 
