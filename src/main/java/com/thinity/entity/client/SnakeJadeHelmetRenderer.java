@@ -4,6 +4,7 @@ import com.thinity.item.SnakeJadeHelmetItem;
 import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.util.math.RotationAxis;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
 
@@ -16,6 +17,8 @@ public class SnakeJadeHelmetRenderer extends GeoArmorRenderer<SnakeJadeHelmetIte
     private static final float SCALE_X = 0.9F;
     private static final float SCALE_Y = 0.6F;
     private static final float SCALE_Z = 0.6F;
+    // Positive yaw turns the helmet toward the player's right in model space.
+    private static final float YAW_DEGREES = 22.5F;
 
     public SnakeJadeHelmetRenderer() {
         super(new SnakeJadeHelmetModel());
@@ -26,6 +29,7 @@ public class SnakeJadeHelmetRenderer extends GeoArmorRenderer<SnakeJadeHelmetIte
                           VertexConsumerProvider bufferSource, VertexConsumer buffer,
                           boolean isReRender, float partialTick, int packedLight, int packedOverlay, int colour) {
         matrices.translate(OFFSET_X, OFFSET_Y, OFFSET_Z);
+        matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(YAW_DEGREES));
         matrices.scale(SCALE_X, SCALE_Y, SCALE_Z);
         super.preRender(matrices, animatable, model, bufferSource, buffer, isReRender,
                 partialTick, packedLight, packedOverlay, colour);
