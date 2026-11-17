@@ -79,8 +79,8 @@ public class SnakePhantomEntity extends Entity implements GeoEntity {
                 && this.age <= this.lifetime) {
             // A rising green coil makes the phantom readable even at a distance.
             double progress = this.age / 40.0D;
-            for (int i = 0; i < 8; i++) {
-                double t = i / 7.0D;
+            for (int i = 0; i < 4; i++) {
+                double t = i / 3.0D;
                 double radius = 0.55D * (1.0D - t * 0.45D);
                 double angle = t * Math.PI * 3.0D - progress * Math.PI * 2.0D;
                 double x = this.getX() + Math.cos(angle) * radius;
