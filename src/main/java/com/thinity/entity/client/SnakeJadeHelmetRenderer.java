@@ -18,7 +18,7 @@ public class SnakeJadeHelmetRenderer extends GeoArmorRenderer<SnakeJadeHelmetIte
     private static final float SCALE_Y = 0.6F;
     private static final float SCALE_Z = 0.6F;
     // Positive yaw turns the helmet toward the player's right in model space.
-    private static final float YAW_DEGREES = 22.5F;
+    private static final float YAW_DEGREES = 50.0F;
 
     public SnakeJadeHelmetRenderer() {
         super(new SnakeJadeHelmetModel());
