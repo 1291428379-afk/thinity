@@ -6,8 +6,6 @@ import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.math.RotationAxis;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
-import software.bernie.geckolib.cache.object.GeoBone;
-import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
 
 public class SnakeJadeHelmetRenderer extends GeoArmorRenderer<SnakeJadeHelmetItem> {
@@ -24,12 +22,6 @@ public class SnakeJadeHelmetRenderer extends GeoArmorRenderer<SnakeJadeHelmetIte
 
     public SnakeJadeHelmetRenderer() {
         super(new SnakeJadeHelmetModel());
-    }
-
-    // GeckoLib expects the armor head bone to be called "armorHead"; this model uses "head".
-    @Override
-    public GeoBone getHeadBone(GeoModel<SnakeJadeHelmetItem> model) {
-        return model.getBone("head").orElse(null);
     }
 
     @Override
