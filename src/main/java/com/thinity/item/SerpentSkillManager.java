@@ -5,6 +5,7 @@ import com.thinity.entity.BlazeSerpentKingEntity;
 import com.thinity.entity.KingCobraEntity;
 import com.thinity.entity.SnakePhantomEntity;
 import com.thinity.registry.ModEntities;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
@@ -42,11 +43,11 @@ public final class SerpentSkillManager {
         if (slot < 1 || slot > slots || control <= 0) return;
 
         // Slot 1 is the element attack; slots 2/3 are the domain and its upgraded form.
-        spawnPhantom(world, player, element, slot);
+        SnakePhantomEntity phantom = spawnPhantom(world, player, element, slot);
         if (slot >= 2) {
             SerpentDomain.apply(world, player, slot == 3 ? 2 : 1);
         } else {
-            castBasic(world, player, element);
+            castBasic(world, player, element, phantom);
         }
 
         player.sendMessage(Text.translatable("message.thinity.skill.cast", slot), true);
@@ -63,50 +64,61 @@ public final class SerpentSkillManager {
         player.getItemCooldownManager().set(ModItems.SNAKE_JADE_CHESTPLATE, 20);
     }
 
-    private static void castBasic(ServerWorld world, ServerPlayerEntity player, String element) {
-        Box area = player.getBoundingBox().expand(5.0D);
-        switch (element) {
-            case "blaze" -> {
-                for (LivingEntity entity : world.getEntitiesByClass(LivingEntity.class, area,
-                        e -> e != player && e.isAlive())) {
-                    entity.setOnFireFor(4);
-                    entity.damage(player.getDamageSources().playerAttack(player), 4.0F);
-                }
-                for (int i = 0; i < 40; i++) {
-                    world.spawnParticles(ParticleTypes.FLAME,
-                            player.getX(), player.getY() + 1.0D, player.getZ(),
-                            1, 3.0D, 1.0D, 3.0D, 0.02D);
-                }
-            }
-            case "king_cobra", "pharaoh", "jormungandr" -> {
-                for (LivingEntity entity : world.getEntitiesByClass(LivingEntity.class, area,
-                        e -> e != player && e.isAlive())) {
-                    entity.addStatusEffect(new StatusEffectInstance(ModEffects.getSnakePoisonEntry(), 160, 0));
-                    entity.addStatusEffect(new StatusEffectInstance(StatusEffects.POISON, 120, 1));
-                    entity.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 120, 1));
-                    if ("pharaoh".equals(element)) {
-                        entity.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS, 100, 0));
-                    }
-                }
-                for (int i = 0; i < 40; i++) {
-                    world.spawnParticles(ParticleTypes.WITCH,
-                            player.getX(), player.getY() + 1.0D, player.getZ(),
-                            1, 3.0D, 1.0D, 3.0D, 0.02D);
+    private static void castBasic(ServerWorld world, ServerPlayerEntity player, String element,
+                                  SnakePhantomEntity phantom) {
+        // The skill originates from the phantom behind the player, not from the player's feet.
+        Vec3d origin = phantom == null
+                ? player.getPos().add(0.0D, 1.0D, 0.0D)
+                : phantom.getPos().add(0.0D, 1.0D, 0.0D);
+        Vec3d direction = player.getRotationVec(1.0F).normalize();
+        Box area = player.getBoundingBox().expand(12.0D);
+
+        for (LivingEntity entity : world.getEntitiesByClass(LivingEntity.class, area,
+                e -> e != player && e.isAlive())) {
+            Vec3d center = entity.getPos().add(0.0D, entity.getHeight() * 0.5D, 0.0D);
+            Vec3d toEntity = center.subtract(origin);
+            double distance = toEntity.length();
+            if (distance < 0.1D || distance > 12.0D) continue;
+            // Only hit targets inside the forward cone (about 55 degrees).
+            if (toEntity.normalize().dotProduct(direction) < 0.55D) continue;
+
+            if ("blaze".equals(element)) {
+                entity.setOnFireFor(4);
+                entity.damage(player.getDamageSources().playerAttack(player), 4.0F);
+            } else {
+                entity.addStatusEffect(new StatusEffectInstance(ModEffects.getSnakePoisonEntry(), 160, 0));
+                entity.addStatusEffect(new StatusEffectInstance(StatusEffects.POISON, 120, 1));
+                entity.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 120, 1));
+                if ("pharaoh".equals(element)) {
+                    entity.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS, 100, 0));
                 }
             }
-            default -> SerpentDomain.apply(world, player, 1);
+        }
+
+        var particle = "blaze".equals(element) ? ParticleTypes.FLAME : ParticleTypes.WITCH;
+        for (int i = 0; i < 24; i++) {
+            Vec3d point = origin.add(direction.multiply(i * 0.5D));
+            world.spawnParticles(particle, point.x, point.y, point.z, 2, 0.12D, 0.12D, 0.12D, 0.01D);
         }
     }
 
-    private static void spawnPhantom(ServerWorld world, ServerPlayerEntity player, String element, int slot) {
+    private static SnakePhantomEntity spawnPhantom(ServerWorld world, ServerPlayerEntity player,
+                                                   String element, int slot) {
+        // One boss shadow at a time: a new cast replaces the previous one.
+        world.getEntitiesByType(ModEntities.SNAKE_PHANTOM, player.getBoundingBox().expand(8.0D),
+                Entity::isAlive).forEach(Entity::discard);
+
         SnakePhantomEntity phantom = ModEntities.SNAKE_PHANTOM.create(world);
-        if (phantom == null) return;
+        if (phantom == null) return null;
         Vec3d back = player.getRotationVec(1.0F).normalize().multiply(-2.0D);
         phantom.setElement(element);
         phantom.setAnimation("blaze".equals(element) ? "attack" : (slot >= 2 ? "attack1" : "attack2"));
+        // Face the same way as the player so the boss casts toward the aim direction.
         phantom.refreshPositionAndAngles(player.getX() + back.x, player.getY() + 0.2D, player.getZ() + back.z,
-                player.getYaw() + 90.0F, 0.0F);
+                player.getYaw(), 0.0F);
+        phantom.setLifetime("blaze".equals(element) ? 40 : (slot >= 2 ? 25 : 30));
         world.spawnEntity(phantom);
+        return phantom;
     }
 
     private static void spawnBerserk(ServerWorld world, ServerPlayerEntity player, String element) {

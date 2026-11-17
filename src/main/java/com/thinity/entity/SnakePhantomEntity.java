@@ -24,6 +24,7 @@ public class SnakePhantomEntity extends Entity implements GeoEntity {
     private static final TrackedData<String> ANIMATION = DataTracker.registerData(
             SnakePhantomEntity.class, TrackedDataHandlerRegistry.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+    private int lifetime = 40;
 
     public SnakePhantomEntity(EntityType<?> type, World world) {
         super(type, world);
@@ -43,6 +44,10 @@ public class SnakePhantomEntity extends Entity implements GeoEntity {
 
     public void setElement(String element) {
         this.dataTracker.set(ELEMENT, element == null ? "" : element);
+    }
+
+    public void setLifetime(int lifetime) {
+        this.lifetime = Math.max(1, lifetime);
     }
 
     public String getAnimationName() {
@@ -66,11 +71,12 @@ public class SnakePhantomEntity extends Entity implements GeoEntity {
     @Override
     public void tick() {
         super.tick();
-        if (!this.getWorld().isClient && this.age > 50) {
+        if (!this.getWorld().isClient && this.age > this.lifetime) {
             this.discard();
             return;
         }
-        if (!this.getWorld().isClient && this.getWorld() instanceof ServerWorld serverWorld && this.age <= 40) {
+        if (!this.getWorld().isClient && this.getWorld() instanceof ServerWorld serverWorld
+                && this.age <= this.lifetime) {
             // A rising green coil makes the phantom readable even at a distance.
             double progress = this.age / 40.0D;
             for (int i = 0; i < 8; i++) {
