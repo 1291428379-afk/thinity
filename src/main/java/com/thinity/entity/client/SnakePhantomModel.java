@@ -20,11 +20,12 @@ public class SnakePhantomModel extends GeoModel<SnakePhantomEntity> {
     @Override
     public Identifier getTextureResource(SnakePhantomEntity animatable) {
         return Identifier.of(Thinity.MOD_ID, isBlaze(animatable)
-                ? "textures/entity/blaze_serpent_king.png" : "textures/entity/king_cobra.png");
+                ? "textures/entity/blaze_serpent_king_phantom.png" : "textures/entity/king_cobra_phantom.png");
     }
 
     @Override
     public Identifier getAnimationResource(SnakePhantomEntity animatable) {
-        return Identifier.of(Thinity.MOD_ID, "animations/snake_phantom.animation.json");
+        return Identifier.of(Thinity.MOD_ID, isBlaze(animatable)
+                ? "animations/blaze_serpent_king.animation.json" : "animations/king_cobra.animation.json");
     }
 }

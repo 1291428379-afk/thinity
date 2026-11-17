@@ -19,8 +19,9 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 /** Short-lived cosmetic snake shadow shown behind the player when a skill is cast. */
 public class SnakePhantomEntity extends Entity implements GeoEntity {
 
-    private static final RawAnimation CAST = RawAnimation.begin().thenPlay("cast");
     private static final TrackedData<String> ELEMENT = DataTracker.registerData(
+            SnakePhantomEntity.class, TrackedDataHandlerRegistry.STRING);
+    private static final TrackedData<String> ANIMATION = DataTracker.registerData(
             SnakePhantomEntity.class, TrackedDataHandlerRegistry.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
@@ -33,6 +34,7 @@ public class SnakePhantomEntity extends Entity implements GeoEntity {
     @Override
     protected void initDataTracker(DataTracker.Builder builder) {
         builder.add(ELEMENT, "");
+        builder.add(ANIMATION, "idle");
     }
 
     public String getElement() {
@@ -41,6 +43,15 @@ public class SnakePhantomEntity extends Entity implements GeoEntity {
 
     public void setElement(String element) {
         this.dataTracker.set(ELEMENT, element == null ? "" : element);
+    }
+
+    public String getAnimationName() {
+        String animation = this.dataTracker.get(ANIMATION);
+        return animation == null || animation.isEmpty() ? "idle" : animation;
+    }
+
+    public void setAnimation(String animation) {
+        this.dataTracker.set(ANIMATION, animation == null || animation.isEmpty() ? "idle" : animation);
     }
 
     @Override
@@ -83,7 +94,8 @@ public class SnakePhantomEntity extends Entity implements GeoEntity {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "phantom", 2, state -> state.setAndContinue(CAST)));
+        controllers.add(new AnimationController<>(this, "phantom", 2,
+                state -> state.setAndContinue(RawAnimation.begin().thenPlay(getAnimationName()))));
     }
 
     @Override
