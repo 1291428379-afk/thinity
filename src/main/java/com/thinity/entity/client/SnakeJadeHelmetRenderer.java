@@ -12,8 +12,8 @@ public class SnakeJadeHelmetRenderer extends GeoArmorRenderer<SnakeJadeHelmetIte
     // Change these six values to tune the helmet without touching the render code.
     private static final float OFFSET_X = 0.0F;
     private static final float OFFSET_Y = -0.85F;
-    private static final float OFFSET_Z = 0.0F;
-    private static final float SCALE_X = 0.6F;
+    private static final float OFFSET_Z = -0.5F;
+    private static final float SCALE_X = 0.9F;
     private static final float SCALE_Y = 0.6F;
     private static final float SCALE_Z = 0.6F;
 
