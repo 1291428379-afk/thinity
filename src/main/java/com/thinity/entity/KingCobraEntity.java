@@ -457,7 +457,7 @@ public class KingCobraEntity extends HostileEntity implements GeoEntity {
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.ENTITY_SPIDER_DEATH;
+        return ModSounds.BOSS_DEATH;
     }
 
 }

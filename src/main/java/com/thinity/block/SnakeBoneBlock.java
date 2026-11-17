@@ -14,6 +14,7 @@ import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import com.thinity.item.ModItems;
+import com.thinity.registry.ModSounds;
 
 /**
  * Snake bone block. The skeletal decoration block used in snake ruins.
@@ -87,8 +88,8 @@ public class SnakeBoneBlock extends Block {
                 world.setBlockState(portalPos2, ModBlocks.SNAKE_PORTAL.getDefaultState());
             }
 
-            world.playSound(null, pos, SoundEvents.BLOCK_PORTAL_TRIGGER,
-                    SoundCategory.BLOCKS, 1.0f, 0.5f);
+            world.playSound(null, pos, ModSounds.PORTAL_OPEN,
+                    SoundCategory.BLOCKS, 1.0f, 0.7f);
         }
     }
 }

@@ -728,4 +728,9 @@ public class BlazeSerpentKingEntity extends HostileEntity implements GeoEntity {
     public net.minecraft.sound.SoundEvent getAmbientSound() {
         return ModSounds.BLAZE_SERPENT_ROAR;
     }
+
+    @Override
+    protected net.minecraft.sound.SoundEvent getDeathSound() {
+        return ModSounds.BOSS_DEATH;
+    }
 }

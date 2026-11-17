@@ -25,6 +25,7 @@ import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import com.thinity.registry.ModDimensions;
+import com.thinity.registry.ModSounds;
 
 /**
  * Snake portal. Non-solid, luminous block that teleports entities to a linked portal.
@@ -104,6 +105,8 @@ public class SnakePortalBlock extends Block {
                         BlockPos targetPos = findValidPos(targetWorld, pos);
 
                         preloadChunks(targetWorld, targetPos);
+                        world.playSound(null, pos, ModSounds.PORTAL_TRAVEL,
+                                SoundCategory.BLOCKS, 1.0F, 1.0F);
 
                         entity.teleport(
                                 targetWorld,

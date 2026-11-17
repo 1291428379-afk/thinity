@@ -2,19 +2,73 @@
   "entity.snake.hiss": {
     "subtitle": "subtitles.entity.thinity.snake.hiss",
     "sounds": [
-      { "name": "thinity:snake_hiss" }
+      {
+        "name": "thinity:snake_hiss"
+      }
     ]
   },
   "entity.king_cobra.roar": {
     "subtitle": "subtitles.entity.thinity.king_cobra.roar",
     "sounds": [
-      { "name": "thinity:king_cobra_roar" }
+      {
+        "name": "thinity:king_cobra_roar"
+      }
     ]
   },
   "entity.blaze_serpent_king.roar": {
     "subtitle": "subtitles.entity.thinity.blaze_serpent_king.roar",
     "sounds": [
-      { "name": "thinity:blaze_serpent_roar" }
+      {
+        "name": "thinity:blaze_serpent_roar"
+      }
+    ]
+  },
+  "entity.snake.bite": {
+    "subtitle": "subtitles.entity.thinity.snake.bite",
+    "sounds": [
+      {
+        "name": "thinity:snake_bite"
+      }
+    ]
+  },
+  "entity.snake.poison_spray": {
+    "subtitle": "subtitles.entity.thinity.snake.poison_spray",
+    "sounds": [
+      {
+        "name": "thinity:poison_spray"
+      }
+    ]
+  },
+  "entity.snake_phantom.cast": {
+    "subtitle": "subtitles.entity.thinity.snake_phantom.cast",
+    "sounds": [
+      {
+        "name": "thinity:phantom_cast"
+      }
+    ]
+  },
+  "block.snake_portal.open": {
+    "subtitle": "subtitles.block.thinity.snake_portal.open",
+    "sounds": [
+      {
+        "name": "thinity:portal_open"
+      }
+    ]
+  },
+  "block.snake_portal.travel": {
+    "subtitle": "subtitles.block.thinity.snake_portal.travel",
+    "sounds": [
+      {
+        "name": "thinity:portal_travel"
+      }
+    ]
+  },
+  "entity.snake_boss.death": {
+    "subtitle": "subtitles.entity.thinity.snake_boss.death",
+    "sounds": [
+      {
+        "name": "thinity:boss_death"
+      }
     ]
   }
 }
