@@ -9,12 +9,12 @@ public class SnakePhantomModel extends GeoModel<SnakePhantomEntity> {
 
     @Override
     public Identifier getModelResource(SnakePhantomEntity animatable) {
-        return Identifier.of(Thinity.MOD_ID, "geo/king_cobra.geo.json");
+        return Identifier.of(Thinity.MOD_ID, "geo/snake.geo.json");
     }
 
     @Override
     public Identifier getTextureResource(SnakePhantomEntity animatable) {
-        return Identifier.of(Thinity.MOD_ID, "textures/entity/king_cobra.png");
+        return Identifier.of(Thinity.MOD_ID, "textures/entity/snake.png");
     }
 
     @Override
