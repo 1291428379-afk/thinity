@@ -6,6 +6,8 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.entity.data.DataTracker;
+import net.minecraft.entity.data.TrackedData;
+import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.world.World;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
@@ -18,6 +20,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 public class SnakePhantomEntity extends Entity implements GeoEntity {
 
     private static final RawAnimation CAST = RawAnimation.begin().thenPlay("cast");
+    private static final TrackedData<String> ELEMENT = DataTracker.registerData(
+            SnakePhantomEntity.class, TrackedDataHandlerRegistry.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
     public SnakePhantomEntity(EntityType<?> type, World world) {
@@ -28,6 +32,15 @@ public class SnakePhantomEntity extends Entity implements GeoEntity {
 
     @Override
     protected void initDataTracker(DataTracker.Builder builder) {
+        builder.add(ELEMENT, "");
+    }
+
+    public String getElement() {
+        return this.dataTracker.get(ELEMENT);
+    }
+
+    public void setElement(String element) {
+        this.dataTracker.set(ELEMENT, element == null ? "" : element);
     }
 
     @Override
@@ -56,7 +69,9 @@ public class SnakePhantomEntity extends Entity implements GeoEntity {
                 double x = this.getX() + Math.cos(angle) * radius;
                 double z = this.getZ() + Math.sin(angle) * radius;
                 double y = this.getY() + t * 1.6D;
-                serverWorld.spawnParticles(ParticleTypes.HAPPY_VILLAGER, x, y, z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+                serverWorld.spawnParticles("blaze".equals(getElement())
+                                ? ParticleTypes.FLAME : ParticleTypes.WITCH,
+                        x, y, z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
             }
         }
     }
@@ -76,3 +91,4 @@ public class SnakePhantomEntity extends Entity implements GeoEntity {
         return cache;
     }
 }
+

@@ -42,7 +42,7 @@ public final class SerpentSkillManager {
         if (slot < 1 || slot > slots || control <= 0) return;
 
         // Slot 1 is the element attack; slots 2/3 are the domain and its upgraded form.
-        spawnPhantom(world, player);
+        spawnPhantom(world, player, element);
         if (slot >= 2) {
             SerpentDomain.apply(world, player, slot == 3 ? 2 : 1);
         } else {
@@ -98,10 +98,11 @@ public final class SerpentSkillManager {
         }
     }
 
-    private static void spawnPhantom(ServerWorld world, ServerPlayerEntity player) {
+    private static void spawnPhantom(ServerWorld world, ServerPlayerEntity player, String element) {
         SnakePhantomEntity phantom = ModEntities.SNAKE_PHANTOM.create(world);
         if (phantom == null) return;
         Vec3d back = player.getRotationVec(1.0F).normalize().multiply(-2.0D);
+        phantom.setElement(element);
         phantom.refreshPositionAndAngles(player.getX() + back.x, player.getY() + 0.2D, player.getZ() + back.z,
                 player.getYaw() + 90.0F, 0.0F);
         world.spawnEntity(phantom);
