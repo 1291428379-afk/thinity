@@ -16,7 +16,7 @@
       },
       "bones": [
         {
-          "name": "head",
+          "name": "armorHead",
           "pivot": [
             0,
             0,
