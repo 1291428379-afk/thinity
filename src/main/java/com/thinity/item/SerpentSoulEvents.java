@@ -1,6 +1,7 @@
 package com.thinity.item;
 
 import com.thinity.entity.BlazeSerpentHatchlingEntity;
+import com.thinity.entity.JormungandrHatchlingEntity;
 import com.thinity.entity.KingCobraHatchlingEntity;
 import com.thinity.entity.PharaohSerpentHatchlingEntity;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
@@ -45,6 +46,7 @@ public final class SerpentSoulEvents {
         if (entity instanceof KingCobraHatchlingEntity) element = "king_cobra";
         else if (entity instanceof BlazeSerpentHatchlingEntity) element = "blaze";
         else if (entity instanceof PharaohSerpentHatchlingEntity) element = "pharaoh";
+        else if (entity instanceof JormungandrHatchlingEntity) element = "jormungandr";
         if (element == null) return false;
 
         SerpentSoulData.set(chest, element, 0, 20, 1);

@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "thinity:jormungandr_egg"
+    },
+    "title": {
+      "translate": "advancement.thinity.end.title"
+    },
+    "description": {
+      "translate": "advancement.thinity.end.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "killed": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "thinity:jormungandr"
+        }
+      }
+    }
+  },
+  "parent": "thinity:boss"
+}

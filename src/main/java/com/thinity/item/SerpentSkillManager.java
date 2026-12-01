@@ -2,6 +2,7 @@ package com.thinity.item;
 
 import com.thinity.effect.ModEffects;
 import com.thinity.entity.BlazeSerpentKingEntity;
+import com.thinity.entity.JormungandrEntity;
 import com.thinity.entity.KingCobraEntity;
 import com.thinity.entity.PharaohSerpentEntity;
 import com.thinity.entity.SnakePhantomEntity;
@@ -156,6 +157,13 @@ public final class SerpentSkillManager {
             }
         } else if ("pharaoh".equals(element)) {
             PharaohSerpentEntity boss = ModEntities.PHARAOH_SERPENT.create(world);
+            if (boss != null) {
+                boss.refreshPositionAndAngles(player.getX(), player.getY(), player.getZ(), player.getYaw(), 0.0F);
+                boss.setTarget(player);
+                world.spawnEntity(boss);
+            }
+        } else if ("jormungandr".equals(element)) {
+            JormungandrEntity boss = ModEntities.JORMUNGANDR.create(world);
             if (boss != null) {
                 boss.refreshPositionAndAngles(player.getX(), player.getY(), player.getZ(), player.getYaw(), 0.0F);
                 boss.setTarget(player);

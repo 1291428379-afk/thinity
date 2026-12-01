@@ -7,6 +7,8 @@ import com.thinity.entity.SnakePhantomEntity;
 import com.thinity.entity.BlazeSerpentKingEntity;
 import com.thinity.entity.BossHatchlingEntity;
 import com.thinity.entity.BlazeSerpentHatchlingEntity;
+import com.thinity.entity.JormungandrEntity;
+import com.thinity.entity.JormungandrHatchlingEntity;
 import com.thinity.entity.KingCobraEntity;
 import com.thinity.entity.KingCobraHatchlingEntity;
 import com.thinity.entity.PharaohSerpentEntity;
@@ -88,6 +90,22 @@ public class ModEntities {
                     .build()
     );
 
+    public static final EntityType<JormungandrEntity> JORMUNGANDR = Registry.register(
+            Registries.ENTITY_TYPE,
+            Identifier.of(Thinity.MOD_ID, "jormungandr"),
+            EntityType.Builder.create(JormungandrEntity::new, SpawnGroup.MONSTER)
+                    .dimensions(4.0F, 5.0F)
+                    .build()
+    );
+
+    public static final EntityType<JormungandrHatchlingEntity> JORMUNGANDR_HATCHLING = Registry.register(
+            Registries.ENTITY_TYPE,
+            Identifier.of(Thinity.MOD_ID, "jormungandr_hatchling"),
+            EntityType.Builder.create(JormungandrHatchlingEntity::new, SpawnGroup.CREATURE)
+                    .dimensions(1.0F, 0.9F)
+                    .build()
+    );
+
     public static final EntityType<SnakePhantomEntity> SNAKE_PHANTOM = Registry.register(
             Registries.ENTITY_TYPE,
             Identifier.of(Thinity.MOD_ID, "snake_phantom"),
@@ -114,5 +132,7 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(PHARAOH_SERPENT, PharaohSerpentEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(PHARAOH_SERPENT_MINION, PharaohSerpentMinionEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(PHARAOH_SERPENT_HATCHLING, BossHatchlingEntity.createHatchlingAttributes());
+        FabricDefaultAttributeRegistry.register(JORMUNGANDR, JormungandrEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(JORMUNGANDR_HATCHLING, BossHatchlingEntity.createHatchlingAttributes());
     }
 }

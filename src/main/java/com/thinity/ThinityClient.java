@@ -9,6 +9,8 @@ import com.thinity.entity.client.KingCobraRenderer;
 import com.thinity.entity.client.PlaceholderBlockRenderer;
 import com.thinity.entity.client.SnakeRenderer;
 import com.thinity.entity.client.SnakePhantomRenderer;
+import com.thinity.entity.JormungandrEntity;
+import com.thinity.entity.JormungandrHatchlingEntity;
 import com.thinity.entity.PharaohSerpentEntity;
 import com.thinity.entity.PharaohSerpentHatchlingEntity;
 import com.thinity.entity.PharaohSerpentMinionEntity;
@@ -93,6 +95,14 @@ public class ThinityClient implements ClientModInitializer {
                         context, Blocks.OBSIDIAN.getDefaultState(), 1.0F));
         EntityRendererRegistry.register(ModEntities.PHARAOH_SERPENT_HATCHLING,
                 context -> new PlaceholderBlockRenderer<PharaohSerpentHatchlingEntity>(
+                        context, Blocks.OBSIDIAN.getDefaultState(), 0.8F));
+
+        // Jörmungandr placeholder: plain obsidian, distinct from the Pharaoh's crying obsidian.
+        EntityRendererRegistry.register(ModEntities.JORMUNGANDR,
+                context -> new PlaceholderBlockRenderer<JormungandrEntity>(
+                        context, Blocks.OBSIDIAN.getDefaultState(), 5.0F));
+        EntityRendererRegistry.register(ModEntities.JORMUNGANDR_HATCHLING,
+                context -> new PlaceholderBlockRenderer<JormungandrHatchlingEntity>(
                         context, Blocks.OBSIDIAN.getDefaultState(), 0.8F));
 
         // The crown is a player feature renderer, not a GeckoLib armor layer.

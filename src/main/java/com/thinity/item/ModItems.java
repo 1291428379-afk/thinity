@@ -34,13 +34,17 @@ public class ModItems {
     public static SnakeEggItem KING_COBRA_EGG;
     public static SnakeEggItem BLAZE_SERPENT_EGG;
     public static SnakeEggItem PHARAOH_SERPENT_EGG;
+    public static SnakeEggItem JORMUNGANDR_EGG;
     public static SpawnEggItem BLAZE_SERPENT_KING_SPAWN_EGG;
     public static SpawnEggItem KING_COBRA_SPAWN_EGG;
     public static SpawnEggItem PHARAOH_SERPENT_SPAWN_EGG;
+    public static SpawnEggItem JORMUNGANDR_SPAWN_EGG;
     public static SpawnEggItem KING_COBRA_HATCHLING_SPAWN_EGG;
     public static SpawnEggItem BLAZE_SERPENT_HATCHLING_SPAWN_EGG;
     public static SpawnEggItem PHARAOH_SERPENT_HATCHLING_SPAWN_EGG;
+    public static SpawnEggItem JORMUNGANDR_HATCHLING_SPAWN_EGG;
     public static Item PHARAOH_GOLDEN_CROWN;
+    public static Item WORLD_SERPENT_SCALE;
 
     public static void registerAll() {
 
@@ -115,8 +119,14 @@ public class ModItems {
         PHARAOH_SERPENT_EGG = register("pharaoh_serpent_egg",
                 new SnakeEggItem(ModEntities.PHARAOH_SERPENT_HATCHLING, new Item.Settings()));
 
-        // Altar trophy; four boss trophies will unlock the Quetzalcoatl ritual later.
+        JORMUNGANDR_EGG = register("jormungandr_egg",
+                new SnakeEggItem(ModEntities.JORMUNGANDR_HATCHLING, new Item.Settings()));
+
+        // Altar trophies; four boss trophies will unlock the Quetzalcoatl ritual later.
         PHARAOH_GOLDEN_CROWN = register("pharaoh_golden_crown",
+                new Item(new Item.Settings()));
+
+        WORLD_SERPENT_SCALE = register("world_serpent_scale",
                 new Item(new Item.Settings()));
 
         GROWTH_STONE = register("growth_stone",
@@ -146,6 +156,14 @@ public class ModItems {
                 new SpawnEggItem(ModEntities.PHARAOH_SERPENT_HATCHLING, 0xFF2A1A4A, 0xFFB8860B,
                         new Item.Settings()));
 
+        JORMUNGANDR_SPAWN_EGG = register("jormungandr_spawn_egg",
+                new SpawnEggItem(ModEntities.JORMUNGANDR, 0xFF120A1E, 0xFF5B2C8C,
+                        new Item.Settings()));
+
+        JORMUNGANDR_HATCHLING_SPAWN_EGG = register("jormungandr_hatchling_spawn_egg",
+                new SpawnEggItem(ModEntities.JORMUNGANDR_HATCHLING, 0xFF120A1E, 0xFF7A4BB5,
+                        new Item.Settings()));
+
         KING_COBRA_HATCHLING_SPAWN_EGG = register("king_cobra_hatchling_spawn_egg",
                 new SpawnEggItem(ModEntities.KING_COBRA_HATCHLING, 0xFFFFFFFF, 0xFFFFFFFF,
                         new Item.Settings()));
@@ -160,6 +178,7 @@ public class ModItems {
             entries.add(GROWTH_STONE);
             entries.add(DELAY_STONE);
             entries.add(PHARAOH_GOLDEN_CROWN);
+            entries.add(WORLD_SERPENT_SCALE);
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entries -> {
@@ -178,13 +197,16 @@ public class ModItems {
             entries.add(KING_COBRA_EGG);
             entries.add(BLAZE_SERPENT_EGG);
             entries.add(PHARAOH_SERPENT_EGG);
+            entries.add(JORMUNGANDR_EGG);
             entries.add(SNAKE_SPAWN_EGG);
             entries.add(BLAZE_SERPENT_KING_SPAWN_EGG);
             entries.add(KING_COBRA_SPAWN_EGG);
             entries.add(PHARAOH_SERPENT_SPAWN_EGG);
+            entries.add(JORMUNGANDR_SPAWN_EGG);
             entries.add(KING_COBRA_HATCHLING_SPAWN_EGG);
             entries.add(BLAZE_SERPENT_HATCHLING_SPAWN_EGG);
             entries.add(PHARAOH_SERPENT_HATCHLING_SPAWN_EGG);
+            entries.add(JORMUNGANDR_HATCHLING_SPAWN_EGG);
         });
 
     }

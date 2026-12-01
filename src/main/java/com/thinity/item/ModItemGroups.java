@@ -37,6 +37,8 @@ public class ModItemGroups {
                             entries.add(ModItems.SNAKE_JADE_BOOTS);
                             entries.add(ModItems.PHARAOH_SERPENT_EGG);
                             entries.add(ModItems.PHARAOH_GOLDEN_CROWN);
+                            entries.add(ModItems.JORMUNGANDR_EGG);
+                            entries.add(ModItems.WORLD_SERPENT_SCALE);
                         })
                         .build());
 
