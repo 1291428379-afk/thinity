@@ -79,9 +79,10 @@ public class ModItems {
                         )
                 ));
 
-        // Four-piece set; a full set removes poison.
+        // Four-piece set; a full set removes poison. The helmet uses the plain
+        // snake jade armor layer; the 3D helmet renderer lives on the helmet-3d branch.
         SNAKE_JADE_HELMET = register("snake_jade_helmet",
-                new SnakeJadeHelmetItem(ModArmorMaterials.SNAKE_JADE,
+                new SnakeJadeArmorItem(ModArmorMaterials.SNAKE_JADE,
                         ArmorItem.Type.HELMET, new Item.Settings()));
 
         SNAKE_JADE_CHESTPLATE = register("snake_jade_chestplate",
