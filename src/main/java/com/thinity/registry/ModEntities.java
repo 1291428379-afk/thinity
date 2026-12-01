@@ -9,6 +9,9 @@ import com.thinity.entity.BossHatchlingEntity;
 import com.thinity.entity.BlazeSerpentHatchlingEntity;
 import com.thinity.entity.KingCobraEntity;
 import com.thinity.entity.KingCobraHatchlingEntity;
+import com.thinity.entity.PharaohSerpentEntity;
+import com.thinity.entity.PharaohSerpentHatchlingEntity;
+import com.thinity.entity.PharaohSerpentMinionEntity;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
@@ -53,6 +56,30 @@ public class ModEntities {
                     .build()
     );
 
+    public static final EntityType<PharaohSerpentEntity> PHARAOH_SERPENT = Registry.register(
+            Registries.ENTITY_TYPE,
+            Identifier.of(Thinity.MOD_ID, "pharaoh_serpent"),
+            EntityType.Builder.create(PharaohSerpentEntity::new, SpawnGroup.MONSTER)
+                    .dimensions(3.0F, 4.0F)
+                    .build()
+    );
+
+    public static final EntityType<PharaohSerpentMinionEntity> PHARAOH_SERPENT_MINION = Registry.register(
+            Registries.ENTITY_TYPE,
+            Identifier.of(Thinity.MOD_ID, "pharaoh_serpent_minion"),
+            EntityType.Builder.create(PharaohSerpentMinionEntity::new, SpawnGroup.MONSTER)
+                    .dimensions(1.0F, 1.0F)
+                    .build()
+    );
+
+    public static final EntityType<PharaohSerpentHatchlingEntity> PHARAOH_SERPENT_HATCHLING = Registry.register(
+            Registries.ENTITY_TYPE,
+            Identifier.of(Thinity.MOD_ID, "pharaoh_serpent_hatchling"),
+            EntityType.Builder.create(PharaohSerpentHatchlingEntity::new, SpawnGroup.CREATURE)
+                    .dimensions(1.0F, 0.9F)
+                    .build()
+    );
+
     public static final EntityType<BlazeSerpentHatchlingEntity> BLAZE_SERPENT_HATCHLING = Registry.register(
             Registries.ENTITY_TYPE,
             Identifier.of(Thinity.MOD_ID, "blaze_serpent_hatchling"),
@@ -84,5 +111,8 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(KING_COBRA, KingCobraEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(KING_COBRA_HATCHLING, BossHatchlingEntity.createHatchlingAttributes());
         FabricDefaultAttributeRegistry.register(BLAZE_SERPENT_HATCHLING, BossHatchlingEntity.createHatchlingAttributes());
+        FabricDefaultAttributeRegistry.register(PHARAOH_SERPENT, PharaohSerpentEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(PHARAOH_SERPENT_MINION, PharaohSerpentMinionEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(PHARAOH_SERPENT_HATCHLING, BossHatchlingEntity.createHatchlingAttributes());
     }
 }

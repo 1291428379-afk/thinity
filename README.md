@@ -4,7 +4,7 @@ Fabric mod for Minecraft 1.21.1 with a snake-themed dimension, bosses, armor and
 
 ## Version
 
-**Alpha 0.1** — technical alpha.
+**Alpha 0.1** — technical alpha. Beta work is in progress on `main`.
 
 This is not a complete 5-boss release. See **Known Issues** below before playing.
 
@@ -33,6 +33,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 - Snake portal (3x3 bone-block frame, activated with Snake Jade or Flint and Steel)
 - King Cobra boss (swamp temple)
 - Blaze Serpent King boss (Nether ruins)
+- Pharaoh Serpent boss (desert pyramid), with tomb serpent summons and a weakening roar
 - Boss loot tables, snake eggs and hatchlings
 - Captured-serpent chestplate:
   - sneak + right-click a baby snake to absorb it
@@ -84,8 +85,9 @@ These commands are for testing and may be changed later:
 
 ## Known Issues / Not Finished
 
-- Only **2 bosses** are implemented. Pharaoh Serpent, Jörmungandr and Quetzalcoatl are not in this build.
-- The 3D Snake Helmet is not finished; the helmet currently uses the vanilla green armor layer.
+- Only **3 of 5 bosses** are implemented. Jörmungandr and Quetzalcoatl are not in this build.
+- The Pharaoh Serpent uses a black-purple block placeholder until its geo, animation and texture are supplied.
+- The 3D Snake Helmet is unfinished and lives on the `helmet-3d` branch; the Beta mainline renders the helmet with the vanilla snake jade armor layer.
 - The final Quetzalcoatl altar and its lightning ritual are not implemented.
 - Boss combat has not had a full survival balance pass.
 - The complete survival loop (mining -> template -> smithing -> portal -> boss) still needs a full manual test.

@@ -2,6 +2,7 @@ package com.thinity.item;
 
 import com.thinity.entity.BlazeSerpentHatchlingEntity;
 import com.thinity.entity.KingCobraHatchlingEntity;
+import com.thinity.entity.PharaohSerpentHatchlingEntity;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EquipmentSlot;
@@ -39,10 +40,11 @@ public final class SerpentSoulEvents {
             return false;
         }
 
-        // Only the two implemented hatchlings can be captured for now.
+        // Only the implemented boss hatchlings can be captured.
         String element = null;
         if (entity instanceof KingCobraHatchlingEntity) element = "king_cobra";
         else if (entity instanceof BlazeSerpentHatchlingEntity) element = "blaze";
+        else if (entity instanceof PharaohSerpentHatchlingEntity) element = "pharaoh";
         if (element == null) return false;
 
         SerpentSoulData.set(chest, element, 0, 20, 1);

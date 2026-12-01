@@ -3,6 +3,7 @@ package com.thinity.item;
 import com.thinity.effect.ModEffects;
 import com.thinity.entity.BlazeSerpentKingEntity;
 import com.thinity.entity.KingCobraEntity;
+import com.thinity.entity.PharaohSerpentEntity;
 import com.thinity.entity.SnakePhantomEntity;
 import com.thinity.registry.ModEntities;
 import com.thinity.registry.ModSounds;
@@ -148,6 +149,13 @@ public final class SerpentSkillManager {
                 SoundCategory.HOSTILE, 1.0F, 0.7F);
         if ("blaze".equals(element)) {
             BlazeSerpentKingEntity boss = ModEntities.BLAZE_SERPENT_KING.create(world);
+            if (boss != null) {
+                boss.refreshPositionAndAngles(player.getX(), player.getY(), player.getZ(), player.getYaw(), 0.0F);
+                boss.setTarget(player);
+                world.spawnEntity(boss);
+            }
+        } else if ("pharaoh".equals(element)) {
+            PharaohSerpentEntity boss = ModEntities.PHARAOH_SERPENT.create(world);
             if (boss != null) {
                 boss.refreshPositionAndAngles(player.getX(), player.getY(), player.getZ(), player.getYaw(), 0.0F);
                 boss.setTarget(player);

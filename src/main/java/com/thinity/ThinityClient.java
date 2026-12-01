@@ -6,8 +6,12 @@ import com.thinity.entity.client.BoneHitboxRenderer;
 import com.thinity.entity.client.CrownHelmetFeatureRenderer;
 import com.thinity.entity.client.KingCobraHatchlingRenderer;
 import com.thinity.entity.client.KingCobraRenderer;
+import com.thinity.entity.client.PlaceholderBlockRenderer;
 import com.thinity.entity.client.SnakeRenderer;
 import com.thinity.entity.client.SnakePhantomRenderer;
+import com.thinity.entity.PharaohSerpentEntity;
+import com.thinity.entity.PharaohSerpentHatchlingEntity;
+import com.thinity.entity.PharaohSerpentMinionEntity;
 import com.thinity.network.SerpentSkillPayload;
 import com.thinity.client.SerpentHud;
 import com.thinity.registry.ModEntities;
@@ -18,6 +22,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.block.Blocks;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
@@ -77,6 +82,18 @@ public class ThinityClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.KING_COBRA_HATCHLING, KingCobraHatchlingRenderer::new);
         EntityRendererRegistry.register(ModEntities.BLAZE_SERPENT_HATCHLING, BlazeSerpentHatchlingRenderer::new);
         EntityRendererRegistry.register(ModEntities.BONE_HITBOX, BoneHitboxRenderer::new);
+
+        // Placeholder art: the Pharaoh line renders as black-purple blocks until the
+        // dedicated geo/texture assets are supplied. Boss logic is unaffected.
+        EntityRendererRegistry.register(ModEntities.PHARAOH_SERPENT,
+                context -> new PlaceholderBlockRenderer<PharaohSerpentEntity>(
+                        context, Blocks.CRYING_OBSIDIAN.getDefaultState(), 4.0F));
+        EntityRendererRegistry.register(ModEntities.PHARAOH_SERPENT_MINION,
+                context -> new PlaceholderBlockRenderer<PharaohSerpentMinionEntity>(
+                        context, Blocks.OBSIDIAN.getDefaultState(), 1.0F));
+        EntityRendererRegistry.register(ModEntities.PHARAOH_SERPENT_HATCHLING,
+                context -> new PlaceholderBlockRenderer<PharaohSerpentHatchlingEntity>(
+                        context, Blocks.OBSIDIAN.getDefaultState(), 0.8F));
 
         // The crown is a player feature renderer, not a GeckoLib armor layer.
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {

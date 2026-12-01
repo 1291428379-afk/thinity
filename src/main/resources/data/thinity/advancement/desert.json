@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "thinity:pharaoh_serpent_egg"
+    },
+    "title": {
+      "translate": "advancement.thinity.desert.title"
+    },
+    "description": {
+      "translate": "advancement.thinity.desert.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "killed": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "thinity:pharaoh_serpent"
+        }
+      }
+    }
+  },
+  "parent": "thinity:armor"
+}

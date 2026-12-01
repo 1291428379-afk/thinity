@@ -35,6 +35,8 @@ public class ModItemGroups {
                             entries.add(ModItems.SNAKE_JADE_CHESTPLATE);
                             entries.add(ModItems.SNAKE_JADE_LEGGINGS);
                             entries.add(ModItems.SNAKE_JADE_BOOTS);
+                            entries.add(ModItems.PHARAOH_SERPENT_EGG);
+                            entries.add(ModItems.PHARAOH_GOLDEN_CROWN);
                         })
                         .build());
 
