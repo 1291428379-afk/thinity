@@ -1,9 +1,11 @@
 package com.thinity.entity;
 
+import com.thinity.block.JormungandrAltarBlockEntity;
 import com.thinity.entity.goal.JormungandrAttackGoal;
 import com.thinity.registry.ModSounds;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ai.goal.ActiveTargetGoal;
 import net.minecraft.entity.ai.goal.LookAroundGoal;
@@ -19,6 +21,9 @@ import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.nbt.NbtCompound;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -86,6 +91,9 @@ public class JormungandrEntity extends HostileEntity {
     // Safety net for the placeholder arena: if the boss charges into the void it
     // returns to where it was first ticked instead of falling out of the world.
     private BlockPos homePos;
+
+    // Set when the boss is awakened through the altar; used to return the Dragon Egg.
+    private BlockPos altarPos;
 
     public JormungandrEntity(EntityType<? extends HostileEntity> entityType, World world) {
         super(entityType, world);
@@ -432,9 +440,44 @@ public class JormungandrEntity extends HostileEntity {
         return super.tryAttack(target);
     }
 
+    public void setAnchor(BlockPos pos) {
+        this.altarPos = pos == null ? null : pos.toImmutable();
+    }
+
+    @Override
+    public void writeCustomDataToNbt(NbtCompound nbt) {
+        super.writeCustomDataToNbt(nbt);
+        if (this.altarPos != null) {
+            nbt.putLong("AltarPos", this.altarPos.asLong());
+        }
+    }
+
+    @Override
+    public void readCustomDataFromNbt(NbtCompound nbt) {
+        super.readCustomDataFromNbt(nbt);
+        if (nbt.contains("AltarPos")) {
+            this.altarPos = BlockPos.fromLong(nbt.getLong("AltarPos"));
+        }
+    }
+
     @Override
     public void onDeath(DamageSource source) {
         this.voidZones.clear();
+
+        // Bosses awakened through the altar return the consumed Dragon Egg.
+        if (!this.getWorld().isClient && this.altarPos != null) {
+            if (this.getWorld() instanceof ServerWorld server
+                    && server.getBlockEntity(this.altarPos) instanceof JormungandrAltarBlockEntity altar) {
+                altar.onBossDefeated(server);
+            } else if (this.getWorld() instanceof ServerWorld server) {
+                ItemEntity egg = new ItemEntity(server, this.getX(), this.getY(), this.getZ(),
+                        new ItemStack(Items.DRAGON_EGG));
+                egg.setNeverDespawn();
+                server.spawnEntity(egg);
+            }
+            this.altarPos = null;
+        }
+
         super.onDeath(source);
     }
 

@@ -28,6 +28,8 @@ public class ModBlocks {
     public static Block SNAKE_GRASS_BLOCK;
     // Silk-touch-only ore; see SnakeJadeOreBlock.
     public static Block SNAKE_JADE_ORE;
+    // End ruin activation altar; unbreakable and placed by the structure anchor.
+    public static Block JORMUNGANDR_ALTAR;
 
     public static void registerModBlocks() {
 
@@ -65,6 +67,15 @@ public class ModBlocks {
                         .mapColor(MapColor.GREEN)
                         .requiresTool()
                         .strength(3.0f, 3.0f)
+                        .sounds(BlockSoundGroup.STONE)
+                )
+        );
+
+        JORMUNGANDR_ALTAR = registerBlock("jormungandr_altar",
+                new JormungandrAltarBlock(AbstractBlock.Settings.create()
+                        .mapColor(MapColor.PURPLE)
+                        .strength(-1.0F, 3600000.0F)
+                        .luminance(state -> state.get(JormungandrAltarBlock.ACTIVE) ? 12 : 5)
                         .sounds(BlockSoundGroup.STONE)
                 )
         );

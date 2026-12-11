@@ -34,7 +34,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 - King Cobra boss (swamp temple)
 - Blaze Serpent King boss (Nether ruins)
 - Pharaoh Serpent boss (desert pyramid), with tomb serpent summons and a weakening roar
-- Jörmungandr boss (End ruins), with devour pull, charge and lingering void zones
+- Jörmungandr boss (End ruins), awakened by using a Dragon Egg on the ruin altar; the egg is returned on defeat
 - Boss loot tables, snake eggs and hatchlings
 - Reward ruins in the End, Nether and jungle with custom loot chests
 - Captured-serpent chestplate:
@@ -89,7 +89,7 @@ These commands are for testing and may be changed later:
 
 - Only **4 of 5 bosses** are implemented. Quetzalcoatl is not in this build.
 - The Pharaoh Serpent uses a black-purple block placeholder until its geo, animation and texture are supplied.
-- Jörmungandr uses a black obsidian block placeholder; its dedicated model and texture are still needed. The End ruin structure is in place and spawns the boss once from a floor anchor.
+- Jörmungandr uses a black obsidian block placeholder; its dedicated model and texture are still needed. The End ruin structure is in place; its altar awakens the boss with a Dragon Egg and returns it on defeat.
 - The 3D Snake Helmet is unfinished and lives on the `helmet-3d` branch; the Beta mainline renders the helmet with the vanilla snake jade armor layer.
 - The final Quetzalcoatl altar and its lightning ritual are not implemented.
 - Boss combat has not had a full survival balance pass.

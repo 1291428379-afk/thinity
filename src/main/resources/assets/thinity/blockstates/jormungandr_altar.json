@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "thinity:block/jormungandr_altar"
+    },
+    "active=true": {
+      "model": "thinity:block/jormungandr_altar_active"
+    }
+  }
+}
