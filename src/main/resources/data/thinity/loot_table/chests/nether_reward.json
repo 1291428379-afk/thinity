@@ -2,123 +2,52 @@
   "type": "minecraft:chest",
   "pools": [
     {
-      "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.8
-        }
-      ],
+      "rolls": 20,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "thinity:growth_stone",
-          "weight": 1
+          "name": "minecraft:diamond",
+          "weight": 85
         },
-        {
-          "type": "minecraft:item",
-          "name": "thinity:delay_stone",
-          "weight": 1
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "thinity:snake_jade",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 3,
-                "max": 6
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "rolls": 2,
-      "entries": [
         {
           "type": "minecraft:item",
           "name": "minecraft:gold_ingot",
-          "weight": 4,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 3,
-                "max": 6
-              }
-            }
-          ]
+          "weight": 85
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:magma_cream",
-          "weight": 3,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              }
-            }
-          ]
+          "name": "minecraft:iron_ingot",
+          "weight": 85
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:blaze_powder",
-          "weight": 3,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              }
-            }
-          ]
+          "name": "minecraft:golden_apple",
+          "weight": 85
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_carrot",
+          "weight": 85
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:ancient_debris",
-          "weight": 1
+          "weight": 65
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.15
-        }
-      ],
-      "entries": [
+          "name": "minecraft:netherite_upgrade_smithing_template",
+          "weight": 65
+        },
         {
           "type": "minecraft:item",
           "name": "minecraft:netherite_scrap",
-          "weight": 1
+          "weight": 65
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_ingot",
+          "weight": 65
         }
       ]
     }
