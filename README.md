@@ -36,6 +36,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 - Pharaoh Serpent boss (desert pyramid), with tomb serpent summons and a weakening roar
 - Jörmungandr boss (End ruins), with devour pull, charge and lingering void zones
 - Boss loot tables, snake eggs and hatchlings
+- Reward ruins in the End, Nether and jungle with custom loot chests
 - Captured-serpent chestplate:
   - sneak + right-click a baby snake to absorb it
   - HUD with element, control and skill slots
@@ -92,6 +93,7 @@ These commands are for testing and may be changed later:
 - The 3D Snake Helmet is unfinished and lives on the `helmet-3d` branch; the Beta mainline renders the helmet with the vanilla snake jade armor layer.
 - The final Quetzalcoatl altar and its lightning ritual are not implemented.
 - Boss combat has not had a full survival balance pass.
+- Reward ruin loot tables are a first pass and have not been survival-tested.
 - The complete survival loop (mining -> template -> smithing -> portal -> boss) still needs a full manual test.
 - Sounds are synthesized placeholders, not final audio.
 - Some art and textures are prototype quality.
