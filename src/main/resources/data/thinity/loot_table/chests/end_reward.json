@@ -6,27 +6,33 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:gold_ingot"
+          "name": "minecraft:gold_ingot",
+          "weight": 90
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:diamond"
+          "name": "minecraft:diamond",
+          "weight": 90
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:experience_bottle"
+          "name": "minecraft:experience_bottle",
+          "weight": 90
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:emerald"
+          "name": "minecraft:emerald",
+          "weight": 90
         },
         {
           "type": "minecraft:item",
-          "name": "thinity:snake_jade_smithing_template"
+          "name": "thinity:snake_jade_smithing_template",
+          "weight": 70
         },
         {
           "type": "minecraft:item",
-          "name": "thinity:snake_jade"
+          "name": "thinity:snake_jade",
+          "weight": 70
         }
       ]
     }
