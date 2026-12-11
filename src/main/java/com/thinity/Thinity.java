@@ -3,6 +3,7 @@ package com.thinity;
 import com.thinity.block.ModBlocks;
 import com.thinity.effect.ModEffects;
 import com.thinity.event.CrownHelmetEvents;
+import com.thinity.event.JormungandrSpawnEvents;
 import com.thinity.event.LightningEvents;
 import com.thinity.item.ModItemGroups;
 import com.thinity.item.ModItems;
@@ -39,5 +40,6 @@ public class Thinity implements ModInitializer {
         ModNetworking.registerCommon();
         LightningEvents.register();
         CrownHelmetEvents.register();
+        JormungandrSpawnEvents.register();
     }
 }
