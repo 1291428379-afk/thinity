@@ -28,7 +28,10 @@ import net.minecraft.world.gen.noise.NoiseConfig;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Chunk generator for the floating-islands dimension. Terrain uses the configured
@@ -50,6 +53,12 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
     // Sparse standalone islands fill the gaps between groups.
     private static final int SCATTER_SPACING_BLOCKS = 6 * 16;
     private static final float SCATTER_CHANCE = 0.7F;
+
+    // Every column used to recompute these layouts (and the islands inside them).
+    // The values only depend on the cell coordinates, so they are safe to cache.
+    private static final int CACHE_LIMIT = 2048;
+    private static final Map<Long, GroupLayout> GROUP_CACHE = new ConcurrentHashMap<>();
+    private static final Map<Long, Optional<Island>> SCATTER_CACHE = new ConcurrentHashMap<>();
 
     public FloatingIslandsChunkGenerator(BiomeSource biomeSource) {
         super(biomeSource);
@@ -230,6 +239,21 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
     }
 
     private static Island scatterIsland(long cellX, long cellZ) {
+        long key = cacheKey(cellX, cellZ);
+        Optional<Island> cached = SCATTER_CACHE.get(key);
+        if (cached != null) {
+            return cached.orElse(null);
+        }
+
+        Island island = scatterIslandUncached(cellX, cellZ);
+        if (SCATTER_CACHE.size() > CACHE_LIMIT) {
+            SCATTER_CACHE.clear();
+        }
+        SCATTER_CACHE.put(key, Optional.ofNullable(island));
+        return island;
+    }
+
+    private static Island scatterIslandUncached(long cellX, long cellZ) {
         Random random = Random.create(
                 cellX * 42317861L
                         ^ cellZ * 7691L
@@ -259,8 +283,27 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
         );
     }
 
+    private static long cacheKey(long cellX, long cellZ) {
+        return (cellX << 32) ^ (cellZ & 0xFFFFFFFFL);
+    }
+
     // Deterministic group layout: one large center plus 6-9 satellites.
     private static GroupLayout layoutFor(long cellX, long cellZ) {
+        long key = cacheKey(cellX, cellZ);
+        GroupLayout cached = GROUP_CACHE.get(key);
+        if (cached != null) {
+            return cached;
+        }
+
+        GroupLayout layout = layoutForUncached(cellX, cellZ);
+        if (GROUP_CACHE.size() > CACHE_LIMIT) {
+            GROUP_CACHE.clear();
+        }
+        GROUP_CACHE.put(key, layout);
+        return layout;
+    }
+
+    private static GroupLayout layoutForUncached(long cellX, long cellZ) {
         Random random = Random.create(
                 cellX * 341873128712L
                         ^ cellZ * 132897987541L
