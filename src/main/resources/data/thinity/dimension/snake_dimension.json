@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:overworld",
+  "type": "thinity:snake_dimension_type",
   "generator": {
     "type": "thinity:floating_islands",
     "biome_source": {

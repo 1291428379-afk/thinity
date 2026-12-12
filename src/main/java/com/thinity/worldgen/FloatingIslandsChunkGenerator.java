@@ -190,7 +190,8 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
     @Override
     public Pool<SpawnSettings.SpawnEntry> getEntitySpawnList(RegistryEntry<Biome> biome, StructureAccessor accessor,
                                                              SpawnGroup group, BlockPos pos) {
-        return Pool.empty();
+        // Delegate to the fixed floating-islands biome so its snake spawner works.
+        return biome.value().getSpawnSettings().getSpawnEntries(group);
     }
 
     public static double[] getGroupCenter(long cellX, long cellZ) {
