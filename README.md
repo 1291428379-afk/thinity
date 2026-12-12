@@ -33,7 +33,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 - Snake portal (3x3 bone-block frame, activated with Snake Jade or Flint and Steel)
 - King Cobra boss (swamp temple)
 - Blaze Serpent King boss (Nether ruins)
-- Pharaoh Serpent boss (desert pyramid), with tomb serpent summons and a weakening roar
+- Pharaoh Serpent boss (desert ruin), with tomb serpent summons and a weakening roar
 - Jörmungandr boss (End ruins), awakened by using a Dragon Egg on the ruin altar; the egg is returned on defeat
 - Boss loot tables, snake eggs and hatchlings
 - Reward ruins in the End, Nether and jungle with custom loot chests

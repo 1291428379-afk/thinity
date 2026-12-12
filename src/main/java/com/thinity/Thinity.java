@@ -5,6 +5,7 @@ import com.thinity.effect.ModEffects;
 import com.thinity.event.CrownHelmetEvents;
 import com.thinity.event.JormungandrSpawnEvents;
 import com.thinity.event.LightningEvents;
+import com.thinity.event.PharaohSpawnEvents;
 import com.thinity.item.ModItemGroups;
 import com.thinity.item.ModItems;
 import com.thinity.item.SerpentSoulEvents;
@@ -43,5 +44,6 @@ public class Thinity implements ModInitializer {
         LightningEvents.register();
         CrownHelmetEvents.register();
         JormungandrSpawnEvents.register();
+        PharaohSpawnEvents.register();
     }
 }
