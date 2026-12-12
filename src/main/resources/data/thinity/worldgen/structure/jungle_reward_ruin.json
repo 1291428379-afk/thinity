@@ -2,7 +2,7 @@
   "type": "minecraft:jigsaw",
   "biomes": "#thinity:has_jungle_reward_ruins",
   "step": "surface_structures",
-  "terrain_adaptation": "beard_thin",
+  "terrain_adaptation": "none",
   "spawn_overrides": {},
   "start_pool": "thinity:jungle_reward_ruin_start",
   "size": 1,
