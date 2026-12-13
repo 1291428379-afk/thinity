@@ -107,5 +107,7 @@
   "item.thinity.water_chestplate": "水之胸甲",
   "item.thinity.water_leggings": "水之护腿",
   "item.thinity.water_boots": "水之靴",
-  "effect.thinity.drowning": "溺水"
+  "effect.thinity.drowning": "溺水",
+  "block.thinity.sea_furnace": "海晶熔炉",
+  "container.thinity.sea_furnace": "海晶熔炉"
 }

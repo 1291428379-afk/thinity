@@ -30,6 +30,8 @@ public class ModBlocks {
     public static Block SNAKE_JADE_ORE;
     // Ocean-only deep ore: generates below y = -20 in ocean biomes.
     public static Block WATER_ORE;
+    // Prismarine furnace that only smelts Water Ore with Water Bucket fuel.
+    public static Block SEA_FURNACE;
     // End ruin activation altar; unbreakable and placed by the structure anchor.
     public static Block JORMUNGANDR_ALTAR;
 
@@ -82,6 +84,15 @@ public class ModBlocks {
                 )
         );
 
+        SEA_FURNACE = registerBlock("sea_furnace",
+                new SeaFurnaceBlock(AbstractBlock.Settings.create()
+                        .mapColor(MapColor.DARK_AQUA)
+                        .requiresTool()
+                        .strength(3.5f, 3.5f)
+                        .sounds(BlockSoundGroup.STONE)
+                )
+        );
+
         JORMUNGANDR_ALTAR = registerBlock("jormungandr_altar",
                 new JormungandrAltarBlock(AbstractBlock.Settings.create()
                         .mapColor(MapColor.PURPLE)
@@ -96,6 +107,7 @@ public class ModBlocks {
             entries.add(SNAKE_GRASS_BLOCK);
             entries.add(SNAKE_JADE_ORE);
             entries.add(WATER_ORE);
+            entries.add(SEA_FURNACE);
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(entries -> {

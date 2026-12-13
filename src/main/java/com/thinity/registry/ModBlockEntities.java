@@ -3,6 +3,7 @@ package com.thinity.registry;
 import com.thinity.Thinity;
 import com.thinity.block.JormungandrAltarBlockEntity;
 import com.thinity.block.ModBlocks;
+import com.thinity.block.SeaFurnaceBlockEntity;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
@@ -16,6 +17,12 @@ public final class ModBlockEntities {
                     Identifier.of(Thinity.MOD_ID, "jormungandr_altar"),
                     BlockEntityType.Builder.create(JormungandrAltarBlockEntity::new,
                             ModBlocks.JORMUNGANDR_ALTAR).build());
+
+    public static final BlockEntityType<SeaFurnaceBlockEntity> SEA_FURNACE =
+            Registry.register(Registries.BLOCK_ENTITY_TYPE,
+                    Identifier.of(Thinity.MOD_ID, "sea_furnace"),
+                    BlockEntityType.Builder.create(SeaFurnaceBlockEntity::new,
+                            ModBlocks.SEA_FURNACE).build());
 
     private ModBlockEntities() {
     }

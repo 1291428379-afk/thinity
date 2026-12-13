@@ -107,5 +107,7 @@
   "item.thinity.water_chestplate": "Water Chestplate",
   "item.thinity.water_leggings": "Water Leggings",
   "item.thinity.water_boots": "Water Boots",
-  "effect.thinity.drowning": "Drowning"
+  "effect.thinity.drowning": "Drowning",
+  "block.thinity.sea_furnace": "Sea Furnace",
+  "container.thinity.sea_furnace": "Sea Furnace"
 }

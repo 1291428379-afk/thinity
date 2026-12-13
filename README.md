@@ -36,7 +36,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 - Pharaoh Serpent boss (desert ruin), with tomb serpent summons and a weakening roar
 - Jörmungandr boss (End ruins), awakened by using a Dragon Egg on the ruin altar; the egg is returned on defeat
 - Boss trophies, loot tables, snake eggs and hatchlings
-- Water Ore (ocean-only, y <= -20), smelted into Water Ingot in a furnace using a Water Bucket as fuel; Water Smithing Template and the Water armor set (smithing upgrade from diamond armor): fire hits are converted into durability loss, splash particles and double damage plus Drowning on the attacker
+- Water Ore (ocean-only, y <= -20), smelted into Water Ingot in a Sea Furnace (crafted from 8 prismarine) using Water Bucket fuel; Water Smithing Template and the Water armor set (smithing upgrade from diamond armor): fire hits are converted into durability loss, splash particles and double damage plus Drowning on the attacker
 - Reward ruins in the End, Nether, jungle and ocean with custom loot chests
 - Captured-serpent chestplate:
   - sneak + right-click a baby snake to absorb it
