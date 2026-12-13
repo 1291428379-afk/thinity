@@ -30,6 +30,15 @@
     },
     {
       "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "thinity:blaze_serpent_reverse_scale"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
       "conditions": [
         {
           "condition": "minecraft:random_chance",

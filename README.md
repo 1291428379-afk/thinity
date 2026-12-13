@@ -35,7 +35,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 - Blaze Serpent King boss (Nether ruins)
 - Pharaoh Serpent boss (desert ruin), with tomb serpent summons and a weakening roar
 - Jörmungandr boss (End ruins), awakened by using a Dragon Egg on the ruin altar; the egg is returned on defeat
-- Boss loot tables, snake eggs and hatchlings
+- Boss trophies, loot tables, snake eggs and hatchlings
 - Reward ruins in the End, Nether and jungle with custom loot chests
 - Captured-serpent chestplate:
   - sneak + right-click a baby snake to absorb it

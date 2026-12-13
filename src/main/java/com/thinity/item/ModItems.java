@@ -45,6 +45,8 @@ public class ModItems {
     public static SpawnEggItem JORMUNGANDR_HATCHLING_SPAWN_EGG;
     public static Item PHARAOH_GOLDEN_CROWN;
     public static Item WORLD_SERPENT_SCALE;
+    public static Item KING_COBRA_VENOM_SAC;
+    public static Item BLAZE_SERPENT_REVERSE_SCALE;
 
     public static void registerAll() {
 
@@ -129,6 +131,12 @@ public class ModItems {
         WORLD_SERPENT_SCALE = register("world_serpent_scale",
                 new Item(new Item.Settings()));
 
+        KING_COBRA_VENOM_SAC = register("king_cobra_venom_sac",
+                new Item(new Item.Settings()));
+
+        BLAZE_SERPENT_REVERSE_SCALE = register("blaze_serpent_reverse_scale",
+                new Item(new Item.Settings()));
+
         GROWTH_STONE = register("growth_stone",
                 new SerpentStoneItem(SerpentStoneItem.Kind.GROWTH, new Item.Settings()));
 
@@ -179,6 +187,8 @@ public class ModItems {
             entries.add(DELAY_STONE);
             entries.add(PHARAOH_GOLDEN_CROWN);
             entries.add(WORLD_SERPENT_SCALE);
+            entries.add(KING_COBRA_VENOM_SAC);
+            entries.add(BLAZE_SERPENT_REVERSE_SCALE);
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entries -> {
