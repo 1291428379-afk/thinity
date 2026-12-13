@@ -131,9 +131,12 @@ public final class SerpentSkillManager {
         }
     }
 
-    // Area skills for the non-Jörmungandr serpents: slot 2 base form, slot 3 upgraded.
+    // Area skills for the non-Jörmungandr serpents: slot 2 base form, slot 3
+    // upgraded. Jörmungandr is handled by SerpentDomain instead.
     private static void castElementArea(ServerWorld world, ServerPlayerEntity player,
                                         String element, int tier) {
+        // tier 1 = slot 2, tier 2 = slot 3. Higher tiers widen the area and
+        // increase duration, amplifier and damage.
         int radius = tier >= 2 ? 8 : 5;
         int duration = tier >= 2 ? 200 : 120;
         int amplifier = tier >= 2 ? 1 : 0;
@@ -143,6 +146,7 @@ public final class SerpentSkillManager {
                 e -> e != player && e.isAlive())) {
             switch (element) {
                 case "king_cobra" -> {
+                    // Sustained poison/slow pressure.
                     entity.addStatusEffect(new StatusEffectInstance(ModEffects.getSnakePoisonEntry(),
                             duration, amplifier));
                     entity.addStatusEffect(new StatusEffectInstance(StatusEffects.POISON,
@@ -152,6 +156,7 @@ public final class SerpentSkillManager {
                     entity.damage(player.getDamageSources().magic(), tier >= 2 ? 3.0F : 1.5F);
                 }
                 case "pharaoh" -> {
+                    // Blindness/weakness/slowness: control rather than burst.
                     entity.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS,
                             duration, 0));
                     entity.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS,
@@ -161,6 +166,7 @@ public final class SerpentSkillManager {
                     entity.damage(player.getDamageSources().magic(), tier >= 2 ? 4.0F : 2.0F);
                 }
                 case "blaze" -> {
+                    // Fire-and-forget burst; no status effects beyond burning.
                     entity.setOnFireFor(tier >= 2 ? 8 : 4);
                     entity.damage(player.getDamageSources().magic(), tier >= 2 ? 7.0F : 4.0F);
                 }
@@ -170,12 +176,15 @@ public final class SerpentSkillManager {
         }
 
         if ("king_cobra".equals(element)) {
+            // Green venom cloud plus a few witch particles for readability.
             spawnAreaParticles(world, player, ParticleTypes.ITEM_SLIME, tier >= 2 ? 90 : 55);
             spawnAreaParticles(world, player, ParticleTypes.WITCH, tier >= 2 ? 45 : 25);
         } else if ("pharaoh".equals(element)) {
+            // Dust/smoke and crit sparks for the sandstorm theme.
             spawnAreaParticles(world, player, ParticleTypes.SMOKE, tier >= 2 ? 90 : 55);
             spawnAreaParticles(world, player, ParticleTypes.CRIT, tier >= 2 ? 35 : 20);
         } else if ("blaze".equals(element)) {
+            // Flame ring with a few lava particles at the centre.
             spawnAreaParticles(world, player, ParticleTypes.FLAME, tier >= 2 ? 110 : 65);
             spawnAreaParticles(world, player, ParticleTypes.LAVA, tier >= 2 ? 35 : 18);
         }
@@ -183,6 +192,8 @@ public final class SerpentSkillManager {
 
     private static void spawnAreaParticles(ServerWorld world, ServerPlayerEntity player,
                                            net.minecraft.particle.ParticleEffect particle, int count) {
+        // Scatter particles in a ring around the caster; the area is centred on
+        // the player, not on the phantom.
         for (int i = 0; i < count; i++) {
             double angle = player.getRandom().nextDouble() * Math.PI * 2.0D;
             double radius = 1.0D + player.getRandom().nextDouble() * 6.0D;
@@ -247,4 +258,3 @@ public final class SerpentSkillManager {
         }
     }
 }
-

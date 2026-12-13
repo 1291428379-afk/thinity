@@ -19,11 +19,13 @@ import net.minecraft.util.Identifier;
  */
 public final class SerpentHud implements HudRenderCallback {
 
+    // Bar geometry. Three slots are always drawn; locked slots show an X.
     private static final int SLOT_SIZE = 22;
     private static final int SLOT_GAP = 4;
     private static final int TOTAL_SLOTS = 3;
     private static final String[] KEY_LABELS = {"V", "B", "N"};
 
+    // Slot 1 is element-specific; slots 2/3 are per-serpent area skills.
     private static final Identifier ICON_VENOM_FANG = Identifier.of("thinity", "textures/skill/venom_fang.png");
     private static final Identifier ICON_PHARAOH_CURSE = Identifier.of("thinity", "textures/skill/pharaoh_curse.png");
     private static final Identifier ICON_BLAZE_BREATH = Identifier.of("thinity", "textures/skill/blaze_breath.png");
@@ -49,6 +51,8 @@ public final class SerpentHud implements HudRenderCallback {
         }
 
         String element = SerpentSoulData.element(chest);
+        // The data component is authoritative; clamp so a corrupted value can
+        // never draw outside the three-slot bar.
         int slots = Math.min(TOTAL_SLOTS, Math.max(1, SerpentSoulData.slots(chest)));
         int control = Math.max(0, Math.min(20, SerpentSoulData.control(chest)));
         int accent = elementColor(element);
@@ -58,6 +62,7 @@ public final class SerpentHud implements HudRenderCallback {
         int screenHeight = context.getScaledWindowHeight();
         int barWidth = TOTAL_SLOTS * SLOT_SIZE + (TOTAL_SLOTS - 1) * SLOT_GAP;
         int startX = (screenWidth - barWidth) / 2;
+        // Sit above the vanilla hotbar, leaving room for the legend and pips.
         int barY = screenHeight - 94;
 
         // Element title and the V/B/N skill legend above the bar.
@@ -69,6 +74,8 @@ public final class SerpentHud implements HudRenderCallback {
         int legendX = screenWidth / 2 - client.textRenderer.getWidth(legend) / 2;
         context.drawText(client.textRenderer, legend, legendX, barY - 11, 0xFFDDDDDD, true);
 
+        // The chestplate uses a single shared item cooldown for all three
+        // skills; getCooldownProgress returns the remaining fraction (0..1).
         float cooldown = player.getItemCooldownManager()
                 .getCooldownProgress(ModItems.SNAKE_JADE_CHESTPLATE, tickCounter.getTickDelta(false));
 
@@ -92,10 +99,12 @@ public final class SerpentHud implements HudRenderCallback {
             context.drawTexture(icon, slotX + 3, barY + 3, 0.0F, 0.0F, 16, 16, 16, 16);
 
             if (!unlocked) {
+                // Locked slots stay visible so the player knows what to unlock.
                 context.fill(slotX + 1, barY + 1, slotX + SLOT_SIZE - 1, barY + SLOT_SIZE - 1, 0xAA000000);
                 context.drawText(client.textRenderer, "X",
                         slotX + SLOT_SIZE - 8, barY + 2, 0xFFFF7777, true);
             } else if (cooldown > 0.0F) {
+                // Fill from the top down; the overlay shrinks as the cooldown ends.
                 int overlayHeight = (int) ((SLOT_SIZE - 2) * cooldown);
                 context.fill(slotX + 1, barY + 1,
                         slotX + SLOT_SIZE - 1, barY + 1 + overlayHeight, 0xAA000000);
@@ -107,7 +116,8 @@ public final class SerpentHud implements HudRenderCallback {
                     unlocked ? 0xFFFFFFFF : 0xFF888888, true);
         }
 
-        // Control pips under the skill slots.
+        // Control pips under the skill slots. Green = safe, yellow = low,
+        // red = one cast away from losing the soul.
         int pipWidth = 2;
         int pipGap = 1;
         int pipsWidth = 20 * pipWidth + 19 * pipGap;
@@ -125,6 +135,8 @@ public final class SerpentHud implements HudRenderCallback {
     }
 
     private static Identifier skillIcon(String element, int slot) {
+        // Slot 1 is the element attack, slot 2 is the base area skill and
+        // slot 3 is the upgraded area skill.
         if (slot == 0) {
             return switch (element) {
                 case "king_cobra" -> ICON_VENOM_FANG;
@@ -153,6 +165,7 @@ public final class SerpentHud implements HudRenderCallback {
     }
 
     private static String skillName(String element, int slot) {
+        // Keep the legend in sync with the icon mapping above.
         if (slot == 0) {
             return switch (element) {
                 case "king_cobra" -> Text.translatable("skill.thinity.venom_fang").getString();

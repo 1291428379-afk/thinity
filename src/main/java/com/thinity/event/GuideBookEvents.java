@@ -18,6 +18,10 @@ import org.slf4j.LoggerFactory;
  * <p>Patchouli is optional. If it is installed, players receive the Patchouli
  * book pointing at {@code thinity:snake_guide}; otherwise they receive the
  * original written guide so the mod still has an in-game introduction.</p>
+ *
+ * <p>The event is registered on the logical server only. The Patchouli item
+ * and its custom component are resolved through registries at runtime, so this
+ * class does not create a compile-time dependency on Patchouli.</p>
  */
 public final class GuideBookEvents {
 
@@ -40,6 +44,8 @@ public final class GuideBookEvents {
                 return;
             }
 
+            // Also cover players who already crafted or were given a guide
+            // before this event was installed.
             if (hasGuide(player)) {
                 player.addCommandTag(GIVEN_TAG);
                 return;
@@ -50,6 +56,7 @@ public final class GuideBookEvents {
                 return;
             }
 
+            // insertStack mutates the passed stack, so capture the id first.
             String guideId = Registries.ITEM.getId(guide.getItem()).toString();
             if (!player.getInventory().insertStack(guide)) {
                 player.dropItem(guide, false);
@@ -60,6 +67,7 @@ public final class GuideBookEvents {
     }
 
     private static boolean hasGuide(ServerPlayerEntity player) {
+        // Check both the built-in guide and the optional Patchouli book.
         Item patchouliBook = Registries.ITEM.get(PATCHOULI_BOOK_ITEM);
         for (int slot = 0; slot < player.getInventory().size(); slot++) {
             ItemStack stack = player.getInventory().getStack(slot);
@@ -78,13 +86,17 @@ public final class GuideBookEvents {
         if (patchouliBook != Items.AIR && bookComponent != null) {
             ItemStack stack = new ItemStack(patchouliBook);
             // The component is registered by Patchouli at runtime; no compile
-            // dependency on Patchouli is needed here.
+            // dependency on Patchouli is needed here. The codec for
+            // patchouli:book is an Identifier, so this cast is safe once the
+            // component is present in the registry.
             @SuppressWarnings("unchecked")
             ComponentType<Identifier> typed = (ComponentType<Identifier>) bookComponent;
             stack.set(typed, THINITY_BOOK_ID);
             return stack;
         }
 
+        // Patchouli is not installed (or its component is unavailable): fall
+        // back to the written guide that ships with Thinity.
         return new ItemStack(ModItems.SNAKE_GUIDE);
     }
 }

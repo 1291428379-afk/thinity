@@ -80,6 +80,8 @@ public class SeaFurnaceBlockEntity extends BlockEntity implements Inventory, Nam
         }
 
         boolean dirty = false;
+        // Decrement first so the flame/progress properties settle on the same
+        // tick the burn ends.
         if (furnace.burnTime > 0) {
             furnace.burnTime--;
             dirty = true;
@@ -93,6 +95,8 @@ public class SeaFurnaceBlockEntity extends BlockEntity implements Inventory, Nam
                 && (output.isEmpty()
                 || (output.isOf(ModItems.WATER_INGOT) && output.getCount() < output.getMaxCount()));
 
+        // Only a Water Bucket is valid fuel, and only while there is something
+        // to smelt. The bucket leaves an empty bucket behind.
         if (furnace.burnTime == 0 && canSmelt && fuel.isOf(Items.WATER_BUCKET)) {
             furnace.burnTime = BURN_TIME;
             furnace.fuelTime = BURN_TIME;
@@ -101,6 +105,7 @@ public class SeaFurnaceBlockEntity extends BlockEntity implements Inventory, Nam
             dirty = true;
         }
 
+        // Cooking pauses when the input is removed or the output is full.
         if (furnace.burnTime > 0 && canSmelt) {
             furnace.cookTime++;
             if (furnace.cookTime >= COOK_TIME) {
@@ -118,6 +123,8 @@ public class SeaFurnaceBlockEntity extends BlockEntity implements Inventory, Nam
             dirty = true;
         }
 
+        // Keep the block's lit state in sync with the burn timer; the block
+        // model switches to the glowing front texture and light level.
         boolean lit = furnace.burnTime > 0;
         if (state.get(SeaFurnaceBlock.LIT) != lit) {
             world.setBlockState(pos, state.with(SeaFurnaceBlock.LIT, lit), Block.NOTIFY_ALL);
