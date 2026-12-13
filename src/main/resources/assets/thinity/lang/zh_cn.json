@@ -101,5 +101,6 @@
   "item.thinity.water_helmet": "水之头盔",
   "item.thinity.water_chestplate": "水之胸甲",
   "item.thinity.water_leggings": "水之护腿",
-  "item.thinity.water_boots": "水之靴"
+  "item.thinity.water_boots": "水之靴",
+  "effect.thinity.drowning": "溺水"
 }

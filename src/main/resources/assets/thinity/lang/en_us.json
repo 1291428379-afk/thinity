@@ -101,5 +101,6 @@
   "item.thinity.water_helmet": "Water Helmet",
   "item.thinity.water_chestplate": "Water Chestplate",
   "item.thinity.water_leggings": "Water Leggings",
-  "item.thinity.water_boots": "Water Boots"
+  "item.thinity.water_boots": "Water Boots",
+  "effect.thinity.drowning": "Drowning"
 }

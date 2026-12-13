@@ -13,8 +13,10 @@ import net.minecraft.util.Identifier;
  */
 public class ModEffects {
     public static StatusEffect SNAKE_POISON = null;
+    public static StatusEffect DROWNING = null;
     // Cached after registration; the client HUD reads this every frame.
     private static RegistryEntry<StatusEffect> SNAKE_POISON_ENTRY = null;
+    private static RegistryEntry<StatusEffect> DROWNING_ENTRY = null;
 
     public static void register() {
         SNAKE_POISON = Registry.register(
@@ -24,6 +26,14 @@ public class ModEffects {
         );
 
         SNAKE_POISON_ENTRY = Registries.STATUS_EFFECT.getEntry(SNAKE_POISON);
+
+        DROWNING = Registry.register(
+                Registries.STATUS_EFFECT,
+                Identifier.of(Thinity.MOD_ID, "drowning"),
+                new DrowningEffect()
+        );
+
+        DROWNING_ENTRY = Registries.STATUS_EFFECT.getEntry(DROWNING);
     }
 
     public static StatusEffect getSnakePoisonEffect() {
@@ -42,5 +52,18 @@ public class ModEffects {
             SNAKE_POISON_ENTRY = Registries.STATUS_EFFECT.getEntry(effect);
         }
         return SNAKE_POISON_ENTRY;
+    }
+
+    public static RegistryEntry<StatusEffect> getDrowningEntry() {
+        if (DROWNING_ENTRY != null) {
+            return DROWNING_ENTRY;
+        }
+        if (DROWNING == null) {
+            DROWNING = Registries.STATUS_EFFECT.get(Identifier.of(Thinity.MOD_ID, "drowning"));
+        }
+        if (DROWNING != null) {
+            DROWNING_ENTRY = Registries.STATUS_EFFECT.getEntry(DROWNING);
+        }
+        return DROWNING_ENTRY;
     }
 }

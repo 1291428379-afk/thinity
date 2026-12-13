@@ -1,10 +1,12 @@
 package com.thinity.event;
 
+import com.thinity.effect.ModEffects;
 import com.thinity.item.WaterArmorItem;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.registry.tag.DamageTypeTags;
 import net.minecraft.item.ItemStack;
 import net.minecraft.particle.ParticleTypes;
@@ -77,6 +79,8 @@ public final class WaterArmorEvents {
 
             Entity attacker = source.getAttacker();
             if (attacker instanceof LivingEntity living && living != player) {
+                living.addStatusEffect(new StatusEffectInstance(
+                        ModEffects.getDrowningEntry(), 800, 0));
                 living.damage(player.getDamageSources().magic(), amount * 2.0F);
             }
 
