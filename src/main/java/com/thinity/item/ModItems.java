@@ -28,6 +28,7 @@ public class ModItems {
     public static ArmorItem WATER_BOOTS;
     public static WrittenBookItem SNAKE_GUIDE;
     public static SmithingTemplateItem SNAKE_JADE_SMITHING_TEMPLATE;
+    public static SmithingTemplateItem WATER_SMITHING_TEMPLATE;
     public static ArmorItem SNAKE_JADE_HELMET;
     public static ArmorItem SNAKE_JADE_CHESTPLATE;
     public static SerpentStoneItem GROWTH_STONE;
@@ -94,6 +95,24 @@ public class ModItems {
                         List.of(
                                 Identifier.of("minecraft", "item/empty_slot_diamond"),
                                 Identifier.of("minecraft", "item/empty_slot_emerald")
+                        )
+                ));
+
+        WATER_SMITHING_TEMPLATE = register("water_smithing_template",
+                new SmithingTemplateItem(
+                        Text.translatable("item.thinity.water_smithing_template.applies_to"),
+                        Text.translatable("item.thinity.water_smithing_template.ingredients"),
+                        Text.translatable("item.thinity.water_smithing_template"),
+                        Text.translatable("item.thinity.water_smithing_template.base_slot_description"),
+                        Text.translatable("item.thinity.water_smithing_template.additions_slot_description"),
+                        List.of(
+                                Identifier.of("minecraft", "item/empty_armor_slot_helmet"),
+                                Identifier.of("minecraft", "item/empty_armor_slot_chestplate"),
+                                Identifier.of("minecraft", "item/empty_armor_slot_leggings"),
+                                Identifier.of("minecraft", "item/empty_armor_slot_boots")
+                        ),
+                        List.of(
+                                Identifier.of("minecraft", "item/empty_slot_ingot")
                         )
                 ));
 
@@ -209,6 +228,7 @@ public class ModItems {
             entries.add(SNAKE_JADE);
             entries.add(WATER_INGOT);
             entries.add(SNAKE_JADE_SMITHING_TEMPLATE);
+            entries.add(WATER_SMITHING_TEMPLATE);
             entries.add(GROWTH_STONE);
             entries.add(DELAY_STONE);
             entries.add(PHARAOH_GOLDEN_CROWN);

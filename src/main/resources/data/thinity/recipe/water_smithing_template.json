@@ -1,17 +1,20 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "WWW",
-    "W W",
-    "W W"
+    "###",
+    "#D#",
+    "###"
   ],
   "key": {
-    "W": {
+    "#": {
       "item": "thinity:water_ingot"
+    },
+    "D": {
+      "item": "minecraft:diamond"
     }
   },
   "result": {
-    "id": "thinity:water_leggings",
+    "id": "thinity:water_smithing_template",
     "count": 1
   }
 }

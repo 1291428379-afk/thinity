@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "thinity:water_smithing_template"
+  },
+  "base": {
+    "item": "minecraft:diamond_leggings"
+  },
+  "addition": {
+    "item": "thinity:water_ingot"
+  },
+  "result": {
+    "id": "thinity:water_leggings",
+    "count": 1
+  }
+}
