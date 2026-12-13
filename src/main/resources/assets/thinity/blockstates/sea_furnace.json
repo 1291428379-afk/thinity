@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "thinity:block/sea_furnace"
+    },
+    "facing=east": {
+      "model": "thinity:block/sea_furnace",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thinity:block/sea_furnace",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thinity:block/sea_furnace",
+      "y": 270
     }
   }
 }

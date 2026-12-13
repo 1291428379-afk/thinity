@@ -1,6 +1,9 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/orientable_with_bottom",
   "textures": {
-    "all": "thinity:block/sea_furnace"
+    "front": "thinity:block/sea_furnace_front",
+    "side": "minecraft:block/prismarine",
+    "top": "minecraft:block/prismarine",
+    "bottom": "minecraft:block/prismarine"
   }
 }
