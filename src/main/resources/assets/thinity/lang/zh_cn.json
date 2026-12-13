@@ -111,5 +111,10 @@
   "block.thinity.sea_furnace": "海晶熔炉",
   "container.thinity.sea_furnace": "海晶熔炉",
   "book.thinity.guide.name": "Thinity：蛇界指南",
-  "book.thinity.guide.landing": "蛇玉、四条蛇王、水之套与终局的生存指南。"
+  "book.thinity.guide.landing": "蛇玉、四条蛇王、水之套与终局的生存指南。",
+  "element.thinity.king_cobra": "眼镜王蛇",
+  "element.thinity.pharaoh": "法老王蛇",
+  "element.thinity.blaze": "烈焰蛇王",
+  "element.thinity.jormungandr": "耶梦加得",
+  "hud.thinity.control": "控制值 %s/%s"
 }
