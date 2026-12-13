@@ -2,6 +2,7 @@ package com.thinity.block;
 
 import com.thinity.item.ModItems;
 import com.thinity.registry.ModBlockEntities;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -115,6 +116,11 @@ public class SeaFurnaceBlockEntity extends BlockEntity implements Inventory, Nam
         } else if (furnace.cookTime > 0) {
             furnace.cookTime = 0;
             dirty = true;
+        }
+
+        boolean lit = furnace.burnTime > 0;
+        if (state.get(SeaFurnaceBlock.LIT) != lit) {
+            world.setBlockState(pos, state.with(SeaFurnaceBlock.LIT, lit), Block.NOTIFY_ALL);
         }
 
         if (dirty) {

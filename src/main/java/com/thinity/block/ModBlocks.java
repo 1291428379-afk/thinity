@@ -89,6 +89,7 @@ public class ModBlocks {
                         .mapColor(MapColor.DARK_AQUA)
                         .requiresTool()
                         .strength(3.5f, 3.5f)
+                        .luminance(state -> state.get(SeaFurnaceBlock.LIT) ? 13 : 0)
                         .sounds(BlockSoundGroup.STONE)
                 )
         );

@@ -1,18 +1,33 @@
 {
   "variants": {
-    "facing=north": {
+    "facing=north,lit=false": {
       "model": "thinity:block/sea_furnace"
     },
-    "facing=east": {
+    "facing=east,lit=false": {
       "model": "thinity:block/sea_furnace",
       "y": 90
     },
-    "facing=south": {
+    "facing=south,lit=false": {
       "model": "thinity:block/sea_furnace",
       "y": 180
     },
-    "facing=west": {
+    "facing=west,lit=false": {
       "model": "thinity:block/sea_furnace",
+      "y": 270
+    },
+    "facing=north,lit=true": {
+      "model": "thinity:block/sea_furnace_lit"
+    },
+    "facing=east,lit=true": {
+      "model": "thinity:block/sea_furnace_lit",
+      "y": 90
+    },
+    "facing=south,lit=true": {
+      "model": "thinity:block/sea_furnace_lit",
+      "y": 180
+    },
+    "facing=west,lit=true": {
+      "model": "thinity:block/sea_furnace_lit",
       "y": 270
     }
   }
