@@ -7,7 +7,7 @@
       ]
     }
   ],
-  "type": "patchouli:shapeless_book_recipe",
+  "type": "minecraft:crafting_shapeless",
   "ingredients": [
     {
       "item": "minecraft:book"
@@ -16,5 +16,11 @@
       "item": "thinity:snake_jade"
     }
   ],
-  "book": "thinity:snake_guide"
+  "result": {
+    "id": "patchouli:guide_book",
+    "count": 1,
+    "components": {
+      "patchouli:book": "thinity:snake_guide"
+    }
+  }
 }
