@@ -124,5 +124,11 @@
   "skill.thinity.serpent_domain": "Serpent Domain",
   "skill.thinity.final_domain": "Final Domain",
   "skill.thinity.elemental_skill": "Elemental Skill",
-  "hud.thinity.skill_legend": "V %s   B %s   N %s"
+  "hud.thinity.skill_legend": "V %s   B %s   N %s",
+  "skill.thinity.poison_mist": "Poison Mist",
+  "skill.thinity.venom_storm": "Venom Storm",
+  "skill.thinity.sandstorm": "Sandstorm",
+  "skill.thinity.pharaoh_judgment": "Pharaoh's Judgment",
+  "skill.thinity.firestorm": "Firestorm",
+  "skill.thinity.magma_burst": "Magma Burst"
 }

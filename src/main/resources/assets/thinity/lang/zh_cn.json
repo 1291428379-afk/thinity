@@ -124,5 +124,11 @@
   "skill.thinity.serpent_domain": "蛇域",
   "skill.thinity.final_domain": "终焉蛇域",
   "skill.thinity.elemental_skill": "元素技能",
-  "hud.thinity.skill_legend": "V %s   B %s   N %s"
+  "hud.thinity.skill_legend": "V %s   B %s   N %s",
+  "skill.thinity.poison_mist": "毒雾",
+  "skill.thinity.venom_storm": "剧毒风暴",
+  "skill.thinity.sandstorm": "沙暴",
+  "skill.thinity.pharaoh_judgment": "法老审判",
+  "skill.thinity.firestorm": "火焰风暴",
+  "skill.thinity.magma_burst": "熔岩爆发"
 }

@@ -30,6 +30,12 @@ public final class SerpentHud implements HudRenderCallback {
     private static final Identifier ICON_ABYSS_BITE = Identifier.of("thinity", "textures/skill/abyss_bite.png");
     private static final Identifier ICON_SERPENT_DOMAIN = Identifier.of("thinity", "textures/skill/serpent_domain.png");
     private static final Identifier ICON_FINAL_DOMAIN = Identifier.of("thinity", "textures/skill/final_domain.png");
+    private static final Identifier ICON_POISON_MIST = Identifier.of("thinity", "textures/skill/poison_mist.png");
+    private static final Identifier ICON_VENOM_STORM = Identifier.of("thinity", "textures/skill/venom_storm.png");
+    private static final Identifier ICON_SANDSTORM = Identifier.of("thinity", "textures/skill/sandstorm.png");
+    private static final Identifier ICON_PHARAOH_JUDGMENT = Identifier.of("thinity", "textures/skill/pharaoh_judgment.png");
+    private static final Identifier ICON_FIRESTORM = Identifier.of("thinity", "textures/skill/firestorm.png");
+    private static final Identifier ICON_MAGMA_BURST = Identifier.of("thinity", "textures/skill/magma_burst.png");
 
     @Override
     public void onHudRender(DrawContext context, RenderTickCounter tickCounter) {
@@ -128,7 +134,22 @@ public final class SerpentHud implements HudRenderCallback {
                 default -> ICON_VENOM_FANG;
             };
         }
-        return slot == 1 ? ICON_SERPENT_DOMAIN : ICON_FINAL_DOMAIN;
+        if (slot == 1) {
+            return switch (element) {
+                case "king_cobra" -> ICON_POISON_MIST;
+                case "pharaoh" -> ICON_SANDSTORM;
+                case "blaze" -> ICON_FIRESTORM;
+                case "jormungandr" -> ICON_SERPENT_DOMAIN;
+                default -> ICON_SERPENT_DOMAIN;
+            };
+        }
+        return switch (element) {
+            case "king_cobra" -> ICON_VENOM_STORM;
+            case "pharaoh" -> ICON_PHARAOH_JUDGMENT;
+            case "blaze" -> ICON_MAGMA_BURST;
+            case "jormungandr" -> ICON_FINAL_DOMAIN;
+            default -> ICON_FINAL_DOMAIN;
+        };
     }
 
     private static String skillName(String element, int slot) {
@@ -141,9 +162,22 @@ public final class SerpentHud implements HudRenderCallback {
                 default -> Text.translatable("skill.thinity.elemental_skill").getString();
             };
         }
-        return slot == 1
-                ? Text.translatable("skill.thinity.serpent_domain").getString()
-                : Text.translatable("skill.thinity.final_domain").getString();
+        if (slot == 1) {
+            return switch (element) {
+                case "king_cobra" -> Text.translatable("skill.thinity.poison_mist").getString();
+                case "pharaoh" -> Text.translatable("skill.thinity.sandstorm").getString();
+                case "blaze" -> Text.translatable("skill.thinity.firestorm").getString();
+                case "jormungandr" -> Text.translatable("skill.thinity.serpent_domain").getString();
+                default -> Text.translatable("skill.thinity.serpent_domain").getString();
+            };
+        }
+        return switch (element) {
+            case "king_cobra" -> Text.translatable("skill.thinity.venom_storm").getString();
+            case "pharaoh" -> Text.translatable("skill.thinity.pharaoh_judgment").getString();
+            case "blaze" -> Text.translatable("skill.thinity.magma_burst").getString();
+            case "jormungandr" -> Text.translatable("skill.thinity.final_domain").getString();
+            default -> Text.translatable("skill.thinity.final_domain").getString();
+        };
     }
 
     private static int elementColor(String element) {

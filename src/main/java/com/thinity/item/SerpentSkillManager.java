@@ -48,11 +48,16 @@ public final class SerpentSkillManager {
         String element = SerpentSoulData.element(chest);
         if (slot < 1 || slot > slots || control <= 0) return;
 
-        // Slot 1 is the element attack; slots 2/3 are the domain and its upgraded form.
+        // Slot 1 is the element attack. Jörmungandr owns the domain line; the other
+        // serpents get their own area skill and upgraded version in slots 2/3.
         SnakePhantomEntity phantom = spawnPhantom(world, player, element, slot);
         playCastSound(world, player, phantom, element, slot);
         if (slot >= 2) {
-            SerpentDomain.apply(world, player, slot == 3 ? 2 : 1);
+            if ("jormungandr".equals(element)) {
+                SerpentDomain.apply(world, player, slot == 3 ? 2 : 1);
+            } else {
+                castElementArea(world, player, element, slot == 3 ? 2 : 1);
+            }
         } else {
             castBasic(world, player, element, phantom);
         }
@@ -74,7 +79,7 @@ public final class SerpentSkillManager {
     private static void playCastSound(ServerWorld world, ServerPlayerEntity player,
                                       SnakePhantomEntity phantom, String element, int slot) {
         BlockPos pos = phantom == null ? player.getBlockPos() : phantom.getBlockPos();
-        if (slot >= 2) {
+        if (slot >= 2 && "jormungandr".equals(element)) {
             world.playSound(null, pos, SoundEvents.BLOCK_BEACON_ACTIVATE, SoundCategory.PLAYERS, 0.6F, 1.15F);
             world.playSound(null, pos, ModSounds.PORTAL_OPEN, SoundCategory.PLAYERS, 0.55F, 1.2F);
         } else if ("blaze".equals(element)) {
@@ -123,6 +128,69 @@ public final class SerpentSkillManager {
         for (int i = 0; i < 24; i++) {
             Vec3d point = origin.add(direction.multiply(i * 0.5D));
             world.spawnParticles(particle, point.x, point.y, point.z, 2, 0.12D, 0.12D, 0.12D, 0.01D);
+        }
+    }
+
+    // Area skills for the non-Jörmungandr serpents: slot 2 base form, slot 3 upgraded.
+    private static void castElementArea(ServerWorld world, ServerPlayerEntity player,
+                                        String element, int tier) {
+        int radius = tier >= 2 ? 8 : 5;
+        int duration = tier >= 2 ? 200 : 120;
+        int amplifier = tier >= 2 ? 1 : 0;
+        Box area = player.getBoundingBox().expand(radius);
+
+        for (LivingEntity entity : world.getEntitiesByClass(LivingEntity.class, area,
+                e -> e != player && e.isAlive())) {
+            switch (element) {
+                case "king_cobra" -> {
+                    entity.addStatusEffect(new StatusEffectInstance(ModEffects.getSnakePoisonEntry(),
+                            duration, amplifier));
+                    entity.addStatusEffect(new StatusEffectInstance(StatusEffects.POISON,
+                            duration, amplifier));
+                    entity.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS,
+                            duration, amplifier));
+                    entity.damage(player.getDamageSources().magic(), tier >= 2 ? 3.0F : 1.5F);
+                }
+                case "pharaoh" -> {
+                    entity.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS,
+                            duration, 0));
+                    entity.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS,
+                            duration, amplifier));
+                    entity.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS,
+                            duration, amplifier));
+                    entity.damage(player.getDamageSources().magic(), tier >= 2 ? 4.0F : 2.0F);
+                }
+                case "blaze" -> {
+                    entity.setOnFireFor(tier >= 2 ? 8 : 4);
+                    entity.damage(player.getDamageSources().magic(), tier >= 2 ? 7.0F : 4.0F);
+                }
+                default -> {
+                }
+            }
+        }
+
+        if ("king_cobra".equals(element)) {
+            spawnAreaParticles(world, player, ParticleTypes.ITEM_SLIME, tier >= 2 ? 90 : 55);
+            spawnAreaParticles(world, player, ParticleTypes.WITCH, tier >= 2 ? 45 : 25);
+        } else if ("pharaoh".equals(element)) {
+            spawnAreaParticles(world, player, ParticleTypes.SMOKE, tier >= 2 ? 90 : 55);
+            spawnAreaParticles(world, player, ParticleTypes.CRIT, tier >= 2 ? 35 : 20);
+        } else if ("blaze".equals(element)) {
+            spawnAreaParticles(world, player, ParticleTypes.FLAME, tier >= 2 ? 110 : 65);
+            spawnAreaParticles(world, player, ParticleTypes.LAVA, tier >= 2 ? 35 : 18);
+        }
+    }
+
+    private static void spawnAreaParticles(ServerWorld world, ServerPlayerEntity player,
+                                           net.minecraft.particle.ParticleEffect particle, int count) {
+        for (int i = 0; i < count; i++) {
+            double angle = player.getRandom().nextDouble() * Math.PI * 2.0D;
+            double radius = 1.0D + player.getRandom().nextDouble() * 6.0D;
+            world.spawnParticles(particle,
+                    player.getX() + Math.cos(angle) * radius,
+                    player.getY() + player.getRandom().nextDouble() * 3.0D,
+                    player.getZ() + Math.sin(angle) * radius,
+                    1, 0.05D, 0.05D, 0.05D, 0.01D);
         }
     }
 
