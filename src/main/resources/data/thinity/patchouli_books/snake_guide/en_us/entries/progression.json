@@ -1,0 +1,33 @@
+{
+  "category": "basics",
+  "icon": "minecraft:compass",
+  "sortnum": -1,
+  "name": "Progression",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Early Game: Snake Jade",
+      "text": "1. Mine Snake Jade ore between y=-30 and y=-10.\n2. 8 Snake Jade + 1 Diamond -> Snake Jade Smithing Template.\n3. Diamond armor + template + Snake Jade -> Snake Jade armor at a smithing table.\n4. Build a 3x3 Snake Bone frame and open the Snake Portal with Snake Jade or Flint and Steel.\n5. A full Snake Jade set removes vanilla poison."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Mid Game: Four Kings",
+      "text": "6. Explore the swamp temple, desert ruin, Nether ruin and End ruin.\n7. Defeat the King Cobra, Pharaoh Serpent, Blaze Serpent King and Jörmungandr for eggs and trophies.\n8. Jörmungandr is awakened with a Dragon Egg at the End altar; the egg returns after the fight.\n\nNote: this build has 4 of 5 bosses; Quetzalcoatl is not implemented yet."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Side Path: Serpent Soul",
+      "text": "9. Hatch eggs into baby snakes.\n10. Wear the Snake Jade Chestplate, sneak + right-click a baby snake to absorb it.\n11. Cast with V/B/N; Growth Stones unlock slots 2/3 and Delay Stones restore control."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Side Path: Water Set",
+      "text": "12. Find Water Ore in oceans below y=-20.\n13. Craft a Sea Furnace from 8 Prismarine; Water Ore + Water Bucket -> Water Ingot.\n14. 8 Water Ingots + Diamond -> Water Template; template + diamond armor + Water Ingot -> Water armor.\n15. The Water Set counters fire attackers such as the Blaze Serpent King, but is optional for the main line."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Endgame and Rewards",
+      "text": "16. Explore the End, Nether, jungle and ocean reward ruins for Growth/Delay Stones, Water Ore and the Water Template.\n17. The current main line ends with Jörmungandr; the Quetzalcoatl altar is planned content."
+    }
+  ]
+}
