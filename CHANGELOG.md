@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.1-alpha - 2026-12-14
+
+### Added
+
+- Every player now receives a guide book on first join. Patchouli users get `patchouli:guide_book` pointing at `thinity:snake_guide`; players without Patchouli get the built-in guide book.
+- Expanded the Patchouli manual with per-serpent skill pages for King Cobra, Pharaoh Serpent, Blaze Serpent King and Jörmungandr.
+
+### Fixed
+
+- Patchouli category IDs now use the required `thinity:` namespace.
+- The guide gift is tracked with a persistent player tag so relogging does not duplicate it.
+
 ## 0.2.0-alpha - 2026-12-14
 
 ### Added

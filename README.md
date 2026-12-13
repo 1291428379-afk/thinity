@@ -4,7 +4,7 @@ Fabric mod for Minecraft 1.21.1 with a snake-themed dimension, bosses, armor and
 
 ## Version
 
-**Alpha 0.2** - technical alpha. Beta work is in progress on `main`.
+**Alpha 0.2.1** - technical alpha. Beta work is in progress on `main`.
 
 This is not a complete 5-boss release. See **Known Issues** below before playing.
 
@@ -22,7 +22,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 
 1. Install Fabric Loader for Minecraft 1.21.1.
 2. Put Fabric API in the `mods` folder.
-3. Put `thinity-0.2.0-alpha.jar` in the `mods` folder.
+3. Put `thinity-0.2.1-alpha.jar` in the `mods` folder.
 4. Start the game with the Fabric 1.21.1 profile.
 
 ## Current Content
@@ -51,6 +51,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
   - Phantom snake skill visual
   - control loss and berserk boss
 - Advancements and an optional Patchouli guide book with a progression chapter
+- A guide book is given automatically on first join: the Patchouli book when Patchouli is installed, otherwise the built-in guide book
 - English and Chinese localization
 
 ## Progression

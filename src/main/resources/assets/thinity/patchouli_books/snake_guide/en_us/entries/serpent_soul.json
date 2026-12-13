@@ -1,5 +1,5 @@
 {
-  "category": "soul",
+  "category": "thinity:soul",
   "icon": "thinity:snake_jade_chestplate",
   "sortnum": 0,
   "name": "Serpent Absorption",
@@ -11,8 +11,28 @@
     },
     {
       "type": "patchouli:text",
-      "title": "Control",
-      "text": "Skills consume control. Growth Stones unlock slots 2/3; Delay Stones restore control. The HUD shows element, control and slots."
+      "title": "King Cobra Skills",
+      "text": "V Venom Fang: cone poison + slowness.\nB Poison Mist: area poison + slowness.\nN Venom Storm: larger, stronger poison and damage.\n\nRole: sustained damage and area control."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Pharaoh Serpent Skills",
+      "text": "V Pharaoh's Curse: cone poison, slowness and blindness.\nB Sandstorm: area blindness, weakness and slowness.\nN Pharaoh's Judgment: larger area, longer control and more damage.\n\nRole: control and debuff."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Blaze Serpent King Skills",
+      "text": "V Blaze Breath: cone fire that ignites targets.\nB Firestorm: area fire + damage.\nN Magma Burst: larger area, longer burn and more damage.\n\nRole: area burst; watch out for nearby fire."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Jörmungandr Skills",
+      "text": "V Abyss Bite: cone bite with poison + slowness.\nB Serpent Domain: enemies in the domain get blindness, weakness, slowness and poison; the caster gets night vision, strength, speed, resistance and health boost.\nN Final Domain: stronger and longer.\n\nRole: domain buffs and direct combat."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Control and Growth",
+      "text": "Each cast consumes 1 control. At 0 the soul is lost and the matching berserk boss spawns.\n\nGrowth Stones unlock slots 2/3; Delay Stones restore control. The HUD shows element, control and slots."
     }
   ]
 }
