@@ -1,0 +1,43 @@
+# Changelog
+
+## 0.2.0-alpha - 2026-12-14
+
+### Added
+
+- Sea Furnace: a prismarine furnace for Water Ore, with a front-facing furnace mouth and a lit state.
+- Ocean reward ruins and ocean-only Water Ore generation.
+- Water Ingot, Water Smithing Template and the Water armor set with fire retaliation and Drowning.
+- Boss trophies and expanded boss loot tables.
+- Captured-serpent skill bar with element-colored icons, V/B/N labels and cooldown overlays.
+- Per-serpent area skills:
+  - King Cobra: Poison Mist / Venom Storm
+  - Pharaoh Serpent: Sandstorm / Pharaoh's Judgment
+  - Blaze Serpent King: Firestorm / Magma Burst
+  - Jörmungandr: Serpent Domain / Final Domain
+- Optional Patchouli guide book with Chinese and English categories, entries and a progression chapter.
+
+### Changed
+
+- Water armor defense now matches diamond armor.
+- Water armor is obtained through a Smithing Template instead of shaped crafting.
+- Water Ore can only be smelted in the Sea Furnace; vanilla furnaces no longer process it.
+- The old common furnace mixin and the Water Bucket fuel registry entry were removed.
+- Redrew the Water Ore, Water Ingot, Water armor, Water armor layer and Water Template textures.
+- Restored the King Cobra neck and hood geometry on both the boss and hatchling models.
+
+### Fixed
+
+- Water armor now has proper durability.
+- Drowning now drains air at the intended net rate.
+- Water Bucket fuel correctly leaves an empty bucket after smelting.
+- Patchouli book data now follows the 1.21.1 assets layout and uses a vanilla crafting recipe.
+- King Cobra no longer appears to be missing a body/hood section.
+
+### Known Issues
+
+- 4 of 5 bosses are implemented; Quetzalcoatl and its lightning ritual are not in this build.
+- The Pharaoh Serpent and Jörmungandr still use placeholder block renderers.
+- JEI / REI / EMI cannot display the custom Sea Furnace conversion.
+- The Patchouli guide is optional and was not tested across all Patchouli versions.
+- Boss combat, skill values, reward loot and the full survival loop have not had a complete balance pass.
+- The 3D Snake Helmet remains on the `helmet-3d` branch and is not part of this alpha.

@@ -4,7 +4,7 @@ Fabric mod for Minecraft 1.21.1 with a snake-themed dimension, bosses, armor and
 
 ## Version
 
-**Alpha 0.1** — technical alpha. Beta work is in progress on `main`.
+**Alpha 0.2** - technical alpha. Beta work is in progress on `main`.
 
 This is not a complete 5-boss release. See **Known Issues** below before playing.
 
@@ -14,6 +14,7 @@ This is not a complete 5-boss release. See **Known Issues** below before playing
 - Fabric Loader **0.16+**
 - Fabric API
 - Java **21**
+- Optional: Patchouli 1.21.1 for the in-game guide book
 
 GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separately.
 
@@ -21,7 +22,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 
 1. Install Fabric Loader for Minecraft 1.21.1.
 2. Put Fabric API in the `mods` folder.
-3. Put `thinity-0.1.0-alpha.jar` in the `mods` folder.
+3. Put `thinity-0.2.0-alpha.jar` in the `mods` folder.
 4. Start the game with the Fabric 1.21.1 profile.
 
 ## Current Content
@@ -40,13 +41,16 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 - Reward ruins in the End, Nether, jungle and ocean with custom loot chests
 - Captured-serpent chestplate:
   - sneak + right-click a baby snake to absorb it
-  - HUD with element, control and skill slots
-  - V / B / N skill keys
+  - three-slot skill bar with element-colored icons and V / B / N labels
+  - per-serpent area skills:
+    - King Cobra: Venom Fang / Poison Mist / Venom Storm
+    - Pharaoh Serpent: Pharaoh's Curse / Sandstorm / Pharaoh's Judgment
+    - Blaze Serpent King: Blaze Breath / Firestorm / Magma Burst
+    - Jörmungandr: Abyss Bite / Serpent Domain / Final Domain
   - Growth Stone and Delay Stone
-  - Serpent Domain
   - Phantom snake skill visual
   - control loss and berserk boss
-- Advancements and in-game guide book
+- Advancements and an optional Patchouli guide book with a progression chapter
 - English and Chinese localization
 
 ## Progression
@@ -89,6 +93,10 @@ These commands are for testing and may be changed later:
 ## Known Issues / Not Finished
 
 - Only **4 of 5 bosses** are implemented. Quetzalcoatl is not in this build.
+- The Patchouli guide is optional and requires Patchouli 1.21.1; it was smoke-tested with `Patchouli 1.21.1-93-FABRIC`.
+- JEI / REI / EMI do not display the custom Sea Furnace conversion; standard crafting and smithing recipes are visible.
+- Water armor smithing consumes one template per piece, so a full set needs four Water Templates.
+- Area-skill range, duration and damage values are a first pass and have not had a full balance pass.
 - The Pharaoh Serpent uses a black-purple block placeholder until its geo, animation and texture are supplied.
 - Jörmungandr uses a black obsidian block placeholder; its dedicated model and texture are still needed. The End ruin structure is in place; its altar awakens the boss with a Dragon Egg and returns it on defeat.
 - The 3D Snake Helmet is unfinished and lives on the `helmet-3d` branch; the Beta mainline renders the helmet with the vanilla snake jade armor layer.
@@ -119,7 +127,7 @@ The remapped jar is written to `build/libs/`.
 
 This project is currently **All Rights Reserved**.
 
-- Source code is private.
+- Source code is published in this repository for reference but remains All Rights Reserved.
 - Original art, models, textures and sounds are proprietary.
 - Redistribution or reuse requires written permission.
 - Third-party notices: see `THIRD_PARTY.md`.
