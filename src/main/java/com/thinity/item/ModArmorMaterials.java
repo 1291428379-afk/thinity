@@ -31,19 +31,19 @@ public final class ModArmorMaterials {
     );
 
 
-    /** Water set: slightly weaker than snake jade, but far more durable. */
+    /** Water set: diamond-level defense and toughness, with its own fire reaction. */
     public static final ArmorMaterial WATER = new ArmorMaterial(
             new EnumMap<>(ArmorItem.Type.class) {{
                 put(ArmorItem.Type.HELMET, 3);
-                put(ArmorItem.Type.CHESTPLATE, 6);
-                put(ArmorItem.Type.LEGGINGS, 5);
-                put(ArmorItem.Type.BOOTS, 2);
+                put(ArmorItem.Type.CHESTPLATE, 8);
+                put(ArmorItem.Type.LEGGINGS, 6);
+                put(ArmorItem.Type.BOOTS, 3);
             }},
             25,
             SoundEvents.ITEM_ARMOR_EQUIP_TURTLE,
             () -> Ingredient.ofItems(ModItems.WATER_INGOT),
             java.util.List.of(new ArmorMaterial.Layer(Identifier.of(Thinity.MOD_ID, "water"))),
-            0.0F,
+            2.0F,
             0.0F
     );
 
