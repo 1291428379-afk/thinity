@@ -10,6 +10,7 @@ import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
+import net.minecraft.registry.tag.BiomeTags;
 import net.minecraft.world.biome.BiomeKeys;
 import net.minecraft.world.gen.GenerationStep;
 
@@ -30,6 +31,14 @@ public class ModWorldGeneration {
                 GenerationStep.Feature.UNDERGROUND_ORES,
                 RegistryKey.of(RegistryKeys.PLACED_FEATURE,
                         Identifier.of(Thinity.MOD_ID, "snake_jade_ore"))
+        );
+
+        // Water ore: rare, ocean biomes only, below y = -20.
+        BiomeModifications.addFeature(
+                BiomeSelectors.tag(BiomeTags.IS_OCEAN),
+                GenerationStep.Feature.UNDERGROUND_ORES,
+                RegistryKey.of(RegistryKeys.PLACED_FEATURE,
+                        Identifier.of(Thinity.MOD_ID, "water_ore"))
         );
 
         // Natural snake spawns.

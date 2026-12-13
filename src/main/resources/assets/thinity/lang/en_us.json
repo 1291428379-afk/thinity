@@ -95,5 +95,11 @@
   "subtitles.entity.thinity.snake_phantom.cast": "Phantom serpent casts",
   "subtitles.block.thinity.snake_portal.open": "Snake portal opens",
   "subtitles.block.thinity.snake_portal.travel": "Snake portal travels",
-  "subtitles.entity.thinity.snake_boss.death": "Serpent boss dies"
+  "subtitles.entity.thinity.snake_boss.death": "Serpent boss dies",
+  "block.thinity.water_ore": "Water Ore",
+  "item.thinity.water_ingot": "Water Ingot",
+  "item.thinity.water_helmet": "Water Helmet",
+  "item.thinity.water_chestplate": "Water Chestplate",
+  "item.thinity.water_leggings": "Water Leggings",
+  "item.thinity.water_boots": "Water Boots"
 }

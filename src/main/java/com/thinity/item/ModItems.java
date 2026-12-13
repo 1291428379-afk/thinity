@@ -21,6 +21,11 @@ import java.util.List;
 public class ModItems {
 
     public static Item SNAKE_JADE;
+    public static Item WATER_INGOT;
+    public static ArmorItem WATER_HELMET;
+    public static ArmorItem WATER_CHESTPLATE;
+    public static ArmorItem WATER_LEGGINGS;
+    public static ArmorItem WATER_BOOTS;
     public static WrittenBookItem SNAKE_GUIDE;
     public static SmithingTemplateItem SNAKE_JADE_SMITHING_TEMPLATE;
     public static ArmorItem SNAKE_JADE_HELMET;
@@ -52,6 +57,9 @@ public class ModItems {
 
         // Ore drop and repair material for the snake jade armor.
         SNAKE_JADE = register("snake_jade",
+                new Item(new Item.Settings()));
+
+        WATER_INGOT = register("water_ingot",
                 new Item(new Item.Settings()));
 
         WrittenBookContentComponent guideContent = new WrittenBookContentComponent(
@@ -106,6 +114,23 @@ public class ModItems {
         SNAKE_JADE_BOOTS = register("snake_jade_boots",
                 new SnakeJadeArmorItem(ModArmorMaterials.SNAKE_JADE,
                         ArmorItem.Type.BOOTS, new Item.Settings()));
+
+        WATER_HELMET = register("water_helmet",
+                new WaterArmorItem(ModArmorMaterials.WATER,
+                        ArmorItem.Type.HELMET,
+                        new Item.Settings().maxDamage(ArmorItem.Type.HELMET.getMaxDamage(25))));
+        WATER_CHESTPLATE = register("water_chestplate",
+                new WaterArmorItem(ModArmorMaterials.WATER,
+                        ArmorItem.Type.CHESTPLATE,
+                        new Item.Settings().maxDamage(ArmorItem.Type.CHESTPLATE.getMaxDamage(25))));
+        WATER_LEGGINGS = register("water_leggings",
+                new WaterArmorItem(ModArmorMaterials.WATER,
+                        ArmorItem.Type.LEGGINGS,
+                        new Item.Settings().maxDamage(ArmorItem.Type.LEGGINGS.getMaxDamage(25))));
+        WATER_BOOTS = register("water_boots",
+                new WaterArmorItem(ModArmorMaterials.WATER,
+                        ArmorItem.Type.BOOTS,
+                        new Item.Settings().maxDamage(ArmorItem.Type.BOOTS.getMaxDamage(25))));
 
         // Standalone helmet; the visible crown is rendered as a player feature.
         CROWN_HELMET = register("crown_helmet",
@@ -182,6 +207,7 @@ public class ModItems {
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(entries -> {
             entries.add(SNAKE_JADE);
+            entries.add(WATER_INGOT);
             entries.add(SNAKE_JADE_SMITHING_TEMPLATE);
             entries.add(GROWTH_STONE);
             entries.add(DELAY_STONE);
@@ -200,6 +226,10 @@ public class ModItems {
             entries.add(SNAKE_JADE_CHESTPLATE);
             entries.add(SNAKE_JADE_LEGGINGS);
             entries.add(SNAKE_JADE_BOOTS);
+            entries.add(WATER_HELMET);
+            entries.add(WATER_CHESTPLATE);
+            entries.add(WATER_LEGGINGS);
+            entries.add(WATER_BOOTS);
             entries.add(CROWN_HELMET);
         });
 

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "W W"
+  ],
+  "key": {
+    "W": {
+      "item": "thinity:water_ingot"
+    }
+  },
+  "result": {
+    "id": "thinity:water_helmet",
+    "count": 1
+  }
+}

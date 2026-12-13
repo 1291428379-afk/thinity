@@ -95,5 +95,11 @@
   "subtitles.entity.thinity.snake_phantom.cast": "蛇虚影施法",
   "subtitles.block.thinity.snake_portal.open": "蛇界传送门开启",
   "subtitles.block.thinity.snake_portal.travel": "蛇界传送门传送",
-  "subtitles.entity.thinity.snake_boss.death": "蛇王死亡"
+  "subtitles.entity.thinity.snake_boss.death": "蛇王死亡",
+  "block.thinity.water_ore": "水之矿",
+  "item.thinity.water_ingot": "水之锭",
+  "item.thinity.water_helmet": "水之头盔",
+  "item.thinity.water_chestplate": "水之胸甲",
+  "item.thinity.water_leggings": "水之护腿",
+  "item.thinity.water_boots": "水之靴"
 }

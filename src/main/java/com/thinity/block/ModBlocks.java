@@ -28,6 +28,8 @@ public class ModBlocks {
     public static Block SNAKE_GRASS_BLOCK;
     // Silk-touch-only ore; see SnakeJadeOreBlock.
     public static Block SNAKE_JADE_ORE;
+    // Ocean-only deep ore: generates below y = -20 in ocean biomes.
+    public static Block WATER_ORE;
     // End ruin activation altar; unbreakable and placed by the structure anchor.
     public static Block JORMUNGANDR_ALTAR;
 
@@ -71,6 +73,15 @@ public class ModBlocks {
                 )
         );
 
+        WATER_ORE = registerBlock("water_ore",
+                new Block(AbstractBlock.Settings.create()
+                        .mapColor(MapColor.BLUE)
+                        .requiresTool()
+                        .strength(3.0f, 3.0f)
+                        .sounds(BlockSoundGroup.STONE)
+                )
+        );
+
         JORMUNGANDR_ALTAR = registerBlock("jormungandr_altar",
                 new JormungandrAltarBlock(AbstractBlock.Settings.create()
                         .mapColor(MapColor.PURPLE)
@@ -84,6 +95,7 @@ public class ModBlocks {
             entries.add(SNAKE_BONE_BLOCK);
             entries.add(SNAKE_GRASS_BLOCK);
             entries.add(SNAKE_JADE_ORE);
+            entries.add(WATER_ORE);
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(entries -> {
