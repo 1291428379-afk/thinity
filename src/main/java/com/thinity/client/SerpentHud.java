@@ -11,6 +11,7 @@ import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
 
 /**
  * Captured-serpent skill bar. Appears above the vanilla hotbar after a baby snake
@@ -22,6 +23,13 @@ public final class SerpentHud implements HudRenderCallback {
     private static final int SLOT_GAP = 4;
     private static final int TOTAL_SLOTS = 3;
     private static final String[] KEY_LABELS = {"V", "B", "N"};
+
+    private static final Identifier ICON_VENOM_FANG = Identifier.of("thinity", "textures/skill/venom_fang.png");
+    private static final Identifier ICON_PHARAOH_CURSE = Identifier.of("thinity", "textures/skill/pharaoh_curse.png");
+    private static final Identifier ICON_BLAZE_BREATH = Identifier.of("thinity", "textures/skill/blaze_breath.png");
+    private static final Identifier ICON_ABYSS_BITE = Identifier.of("thinity", "textures/skill/abyss_bite.png");
+    private static final Identifier ICON_SERPENT_DOMAIN = Identifier.of("thinity", "textures/skill/serpent_domain.png");
+    private static final Identifier ICON_FINAL_DOMAIN = Identifier.of("thinity", "textures/skill/final_domain.png");
 
     @Override
     public void onHudRender(DrawContext context, RenderTickCounter tickCounter) {
@@ -44,11 +52,16 @@ public final class SerpentHud implements HudRenderCallback {
         int screenHeight = context.getScaledWindowHeight();
         int barWidth = TOTAL_SLOTS * SLOT_SIZE + (TOTAL_SLOTS - 1) * SLOT_GAP;
         int startX = (screenWidth - barWidth) / 2;
-        int barY = screenHeight - 78;
+        int barY = screenHeight - 94;
 
-        // Element title above the bar.
+        // Element title and the V/B/N skill legend above the bar.
         int titleX = screenWidth / 2 - client.textRenderer.getWidth(elementName) / 2;
-        context.drawText(client.textRenderer, elementName, titleX, barY - 11, accent, true);
+        context.drawText(client.textRenderer, elementName, titleX, barY - 22, accent, true);
+
+        String legend = Text.translatable("hud.thinity.skill_legend",
+                skillName(element, 0), skillName(element, 1), skillName(element, 2)).getString();
+        int legendX = screenWidth / 2 - client.textRenderer.getWidth(legend) / 2;
+        context.drawText(client.textRenderer, legend, legendX, barY - 11, 0xFFDDDDDD, true);
 
         float cooldown = player.getItemCooldownManager()
                 .getCooldownProgress(ModItems.SNAKE_JADE_CHESTPLATE, tickCounter.getTickDelta(false));
@@ -59,34 +72,33 @@ public final class SerpentHud implements HudRenderCallback {
             int border = unlocked ? accent : 0xFF555555;
 
             context.fill(slotX, barY, slotX + SLOT_SIZE, barY + SLOT_SIZE, 0xCC000000);
-            if (unlocked) {
-                context.fill(slotX + 1, barY + 1, slotX + SLOT_SIZE - 1, barY + SLOT_SIZE - 1,
-                        (accent & 0xFFFFFF) | 0x55000000);
-            } else {
-                context.fill(slotX + 1, barY + 1, slotX + SLOT_SIZE - 1, barY + SLOT_SIZE - 1, 0x55222222);
-            }
+            context.fill(slotX + 1, barY + 1, slotX + SLOT_SIZE - 1, barY + SLOT_SIZE - 1,
+                    unlocked ? (accent & 0xFFFFFF) | 0x55000000 : 0x55222222);
 
-            // 1px border.
+            // Border.
             context.fill(slotX, barY, slotX + SLOT_SIZE, barY + 1, border);
             context.fill(slotX, barY + SLOT_SIZE - 1, slotX + SLOT_SIZE, barY + SLOT_SIZE, border);
             context.fill(slotX, barY, slotX + 1, barY + SLOT_SIZE, border);
             context.fill(slotX + SLOT_SIZE - 1, barY, slotX + SLOT_SIZE, barY + SLOT_SIZE, border);
 
-            int keyColor = unlocked ? 0xFFFFFFFF : 0xFF777777;
-            context.drawText(client.textRenderer, KEY_LABELS[i], slotX + 3, barY + 2, keyColor, true);
+            // Skill icon (all textures are 16x16).
+            Identifier icon = skillIcon(element, i);
+            context.drawTexture(icon, slotX + 3, barY + 3, 0.0F, 0.0F, 16, 16, 16, 16);
 
-            String icon = unlocked ? String.valueOf(i + 1) : "X";
-            int iconColor = unlocked ? 0xFFFFFFFF : 0xFF888888;
-            int iconWidth = client.textRenderer.getWidth(icon);
-            context.drawText(client.textRenderer, icon,
-                    slotX + (SLOT_SIZE - iconWidth) / 2,
-                    barY + (SLOT_SIZE - 8) / 2 + 1,
-                    iconColor, true);
-
-            if (unlocked && cooldown > 0.0F) {
+            if (!unlocked) {
+                context.fill(slotX + 1, barY + 1, slotX + SLOT_SIZE - 1, barY + SLOT_SIZE - 1, 0xAA000000);
+                context.drawText(client.textRenderer, "X",
+                        slotX + SLOT_SIZE - 8, barY + 2, 0xFFFF7777, true);
+            } else if (cooldown > 0.0F) {
                 int overlayHeight = (int) ((SLOT_SIZE - 2) * cooldown);
-                context.fill(slotX + 1, barY + 1, slotX + SLOT_SIZE - 1, barY + 1 + overlayHeight, 0xAA000000);
+                context.fill(slotX + 1, barY + 1,
+                        slotX + SLOT_SIZE - 1, barY + 1 + overlayHeight, 0xAA000000);
             }
+
+            // Key label sits on a small dark patch so it stays readable over the icon.
+            context.fill(slotX + 1, barY + 1, slotX + 9, barY + 9, 0x99000000);
+            context.drawText(client.textRenderer, KEY_LABELS[i], slotX + 2, barY + 2,
+                    unlocked ? 0xFFFFFFFF : 0xFF888888, true);
         }
 
         // Control pips under the skill slots.
@@ -104,6 +116,34 @@ public final class SerpentHud implements HudRenderCallback {
         String controlText = Text.translatable("hud.thinity.control", control, 20).getString();
         int controlX = screenWidth / 2 - client.textRenderer.getWidth(controlText) / 2;
         context.drawText(client.textRenderer, controlText, controlX, pipsY + 7, 0xFFCCCCCC, true);
+    }
+
+    private static Identifier skillIcon(String element, int slot) {
+        if (slot == 0) {
+            return switch (element) {
+                case "king_cobra" -> ICON_VENOM_FANG;
+                case "pharaoh" -> ICON_PHARAOH_CURSE;
+                case "blaze" -> ICON_BLAZE_BREATH;
+                case "jormungandr" -> ICON_ABYSS_BITE;
+                default -> ICON_VENOM_FANG;
+            };
+        }
+        return slot == 1 ? ICON_SERPENT_DOMAIN : ICON_FINAL_DOMAIN;
+    }
+
+    private static String skillName(String element, int slot) {
+        if (slot == 0) {
+            return switch (element) {
+                case "king_cobra" -> Text.translatable("skill.thinity.venom_fang").getString();
+                case "pharaoh" -> Text.translatable("skill.thinity.pharaoh_curse").getString();
+                case "blaze" -> Text.translatable("skill.thinity.blaze_breath").getString();
+                case "jormungandr" -> Text.translatable("skill.thinity.abyss_bite").getString();
+                default -> Text.translatable("skill.thinity.elemental_skill").getString();
+            };
+        }
+        return slot == 1
+                ? Text.translatable("skill.thinity.serpent_domain").getString()
+                : Text.translatable("skill.thinity.final_domain").getString();
     }
 
     private static int elementColor(String element) {

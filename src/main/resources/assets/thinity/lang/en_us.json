@@ -116,5 +116,13 @@
   "element.thinity.pharaoh": "Pharaoh Serpent",
   "element.thinity.blaze": "Blaze Serpent King",
   "element.thinity.jormungandr": "Jörmungandr",
-  "hud.thinity.control": "Control %s/%s"
+  "hud.thinity.control": "Control %s/%s",
+  "skill.thinity.venom_fang": "Venom Fang",
+  "skill.thinity.pharaoh_curse": "Pharaoh's Curse",
+  "skill.thinity.blaze_breath": "Blaze Breath",
+  "skill.thinity.abyss_bite": "Abyss Bite",
+  "skill.thinity.serpent_domain": "Serpent Domain",
+  "skill.thinity.final_domain": "Final Domain",
+  "skill.thinity.elemental_skill": "Elemental Skill",
+  "hud.thinity.skill_legend": "V %s   B %s   N %s"
 }

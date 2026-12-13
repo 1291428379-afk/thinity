@@ -116,5 +116,13 @@
   "element.thinity.pharaoh": "法老王蛇",
   "element.thinity.blaze": "烈焰蛇王",
   "element.thinity.jormungandr": "耶梦加得",
-  "hud.thinity.control": "控制值 %s/%s"
+  "hud.thinity.control": "控制值 %s/%s",
+  "skill.thinity.venom_fang": "毒牙",
+  "skill.thinity.pharaoh_curse": "法老诅咒",
+  "skill.thinity.blaze_breath": "烈焰吐息",
+  "skill.thinity.abyss_bite": "深渊撕咬",
+  "skill.thinity.serpent_domain": "蛇域",
+  "skill.thinity.final_domain": "终焉蛇域",
+  "skill.thinity.elemental_skill": "元素技能",
+  "hud.thinity.skill_legend": "V %s   B %s   N %s"
 }
