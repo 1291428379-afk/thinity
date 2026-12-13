@@ -1,0 +1,18 @@
+{
+  "category": "endgame",
+  "icon": "thinity:world_serpent_scale",
+  "sortnum": 0,
+  "name": "Endgame",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "End Altar",
+      "text": "Use a Dragon Egg on the altar at the center of the End ruin to awaken Jörmungandr. The egg returns after the fight."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Reward Ruins",
+      "text": "Reward ruins exist in the End, Nether, jungle and ocean. Chests can contain Snake Jade, Growth/Delay Stones, Water Ore, the Water Template and rare materials."
+    }
+  ]
+}

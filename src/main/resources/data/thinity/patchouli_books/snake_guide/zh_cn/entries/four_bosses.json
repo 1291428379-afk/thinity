@@ -1,0 +1,28 @@
+{
+  "category": "bosses",
+  "icon": "thinity:pharaoh_golden_crown",
+  "sortnum": 0,
+  "name": "四条蛇王",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "眼镜王蛇",
+      "text": "生成在沼泽神殿。撕咬附带中毒与缓慢，二阶段毒液范围更大。\n\n掉落蛇王毒囊、蛇蛋、蛇玉和皇冠头盔。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "法老王蛇",
+      "text": "生成在沙漠遗迹。会召唤法老小蛇并发出虚弱/缓慢的嘶吼。\n\n掉落法老金蛇冠、蛇蛋和蛇玉。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "烈焰蛇王",
+      "text": "生成在下界遗迹。会缠绕定身并喷射火焰。\n\n掉落烈蟒逆鳞、蛇蛋和蛇玉。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "耶梦加得",
+      "text": "生成在末地遗迹。会吞噬拉拽玩家并直线冲撞。\n\n在末地祭坛上使用龙蛋唤醒；击败后龙蛋返还。掉落世界蛇之鳞、蛇蛋和蛇玉。"
+    }
+  ]
+}

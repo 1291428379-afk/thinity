@@ -1,0 +1,18 @@
+{
+  "category": "soul",
+  "icon": "thinity:snake_jade_chestplate",
+  "sortnum": 0,
+  "name": "胸甲吸蛇",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "吸收小蛇",
+      "text": "穿着蛇玉胸甲，潜行 + 右键幼蛇，把它吸进胸甲。\n\n不同蛇提供不同元素技能；按 V/B/N 释放 1/2/3 技能。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "控制值与成长",
+      "text": "每次释放技能消耗控制值；控制值归零会失控。\n\n成长石解锁 2/3 技能栏，延时石恢复控制值。\n\n技能栏、控制值和元素显示在 HUD 上。"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "category": "bosses",
+  "icon": "thinity:pharaoh_golden_crown",
+  "sortnum": 0,
+  "name": "Four Serpent Kings",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "King Cobra",
+      "text": "Swamp temple. Bites poison and slow; phase 2 widens the venom spray. Drops the venom sac, egg, Snake Jade and Crown Helmet."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Pharaoh Serpent",
+      "text": "Desert ruin. Summons tomb serpents and roars weakness/slowness. Drops the golden crown, egg and Snake Jade."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Blaze Serpent King",
+      "text": "Nether ruins. Constricts and breathes fire. Drops the reverse scale, egg and Snake Jade."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Jörmungandr",
+      "text": "End ruin. Devours and charges. Awaken it with a Dragon Egg at the altar; the egg returns on death. Drops the World Serpent Scale, egg and Snake Jade."
+    }
+  ]
+}

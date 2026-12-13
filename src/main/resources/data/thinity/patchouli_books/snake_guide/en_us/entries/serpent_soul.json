@@ -1,0 +1,18 @@
+{
+  "category": "soul",
+  "icon": "thinity:snake_jade_chestplate",
+  "sortnum": 0,
+  "name": "Serpent Absorption",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Absorb a Snake",
+      "text": "Wear the Snake Jade Chestplate, sneak + right-click a baby snake to absorb it. Each element grants skills; V/B/N casts skill 1/2/3."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Control",
+      "text": "Skills consume control. Growth Stones unlock slots 2/3; Delay Stones restore control. The HUD shows element, control and slots."
+    }
+  ]
+}

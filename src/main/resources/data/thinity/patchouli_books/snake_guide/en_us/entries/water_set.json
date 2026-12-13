@@ -1,0 +1,35 @@
+{
+  "category": "water",
+  "icon": "thinity:water_ingot",
+  "sortnum": 0,
+  "name": "Water Set",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Water Ore",
+      "text": "Water Ore only generates in ocean biomes below y=-20, roughly one vein per 4 chunks. Mine it to get the ore block."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "thinity:sea_furnace",
+      "title": "Sea Furnace",
+      "text": "8 Prismarine in a ring. Only the Sea Furnace can smelt Water Ore."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Water Ingot",
+      "text": "Sea Furnace: Water Ore on top, a Water Bucket in the fuel slot. One bucket smelts one ingot in 200 ticks and leaves an empty bucket."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "thinity:water_smithing_template",
+      "title": "Water Template",
+      "text": "8 Water Ingots + 1 Diamond. The template is consumed when smithing, so prepare one per armor piece."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Water Armor",
+      "text": "Template + diamond armor + Water Ingot at a smithing table. Defense matches diamond.\n\nFull set fire reaction: fire immunity, ~25% durability per trigger, water particles, double damage and 40s Drowning on the attacker. The effect ends when any piece breaks."
+    }
+  ]
+}

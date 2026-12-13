@@ -1,0 +1,18 @@
+{
+  "category": "basics",
+  "icon": "thinity:snake_portal",
+  "sortnum": 1,
+  "name": "蛇界传送门",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "搭建",
+      "text": "用蛇骨块搭一个 3×3 的骨框架，留出中间的空位。\n\n手持蛇玉或打火石右键框架内部，即可打开蛇界传送门。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "蛇界",
+      "text": "蛇界由浮岛组成，岛上有蛇、蛇玉矿脉和新的地形。\n\n传送门是双向的，返回时会回到对应的主世界位置。"
+    }
+  ]
+}

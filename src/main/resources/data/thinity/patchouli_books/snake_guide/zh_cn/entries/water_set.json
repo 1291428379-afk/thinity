@@ -1,0 +1,35 @@
+{
+  "category": "water",
+  "icon": "thinity:water_ingot",
+  "sortnum": 0,
+  "name": "水之矿与水之套",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "水之矿",
+      "text": "水之矿只生成在海洋群系的 y ≤ -20，约每 4 个区块一个矿脉。\n\n挖下来后得到水之矿方块，需要熔炼成水之锭。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "thinity:sea_furnace",
+      "title": "海晶熔炉",
+      "text": "8 个海晶石围一圈，合成海晶熔炉。\n\n只有海晶熔炉能烧水之矿。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "水之锭",
+      "text": "海晶熔炉：上方放水之矿，燃料槽放水桶。\n\n每桶水烧制 1 个水之锭，耗时 200 tick；烧完留下空桶。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "thinity:water_smithing_template",
+      "title": "水之锻造模板",
+      "text": "8 个水之锭 + 1 个钻石合成水之锻造模板。\n\n模板在锻造时会消耗，四件护甲需要准备足够的模板。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "水之套",
+      "text": "模板 + 钻石护甲 + 水之锭，在锻造台升级为水之套。\n\n防御与钻石套相同；穿齐后受到火焰伤害时：\n- 免疫火焰伤害\n- 四件各消耗约 25% 耐久\n- 水粒子与灭火音效\n- 对攻击者造成双倍伤害并附加 40 秒溺水\n\n任意一件损坏后效果失效。"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "category": "basics",
+  "icon": "thinity:snake_jade",
+  "sortnum": 0,
+  "name": "蛇玉与蛇玉套",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "蛇玉",
+      "text": "在主世界地下 -30 到 -10 层挖到蛇玉矿。\n\n蛇玉是修补蛇玉护甲的材料，也是制作锻造模板的核心。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "thinity:snake_jade_smithing_template",
+      "title": "蛇玉锻造模板",
+      "text": "8 个蛇玉 + 1 个钻石合成模板。模板在锻造时会消耗。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "蛇玉套",
+      "text": "模板 + 钻石护甲 + 蛇玉，在锻造台升级为蛇玉护甲。\n\n穿齐四件会持续清除原版中毒效果。"
+    }
+  ]
+}

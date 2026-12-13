@@ -1,0 +1,18 @@
+{
+  "category": "basics",
+  "icon": "thinity:snake_portal",
+  "sortnum": 1,
+  "name": "Snake Portal",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Building",
+      "text": "Build a 3x3 frame from Snake Bone Blocks with an empty center, then right-click inside with Snake Jade or Flint and Steel."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Snake Realm",
+      "text": "The Snake Realm is a floating-island dimension with snakes, ore and its own terrain. The portal is bidirectional."
+    }
+  ]
+}

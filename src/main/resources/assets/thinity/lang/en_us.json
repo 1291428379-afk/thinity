@@ -109,5 +109,7 @@
   "item.thinity.water_boots": "Water Boots",
   "effect.thinity.drowning": "Drowning",
   "block.thinity.sea_furnace": "Sea Furnace",
-  "container.thinity.sea_furnace": "Sea Furnace"
+  "container.thinity.sea_furnace": "Sea Furnace",
+  "book.thinity.guide.name": "Thinity: Snake Realm Guide",
+  "book.thinity.guide.landing": "A field guide to Snake Jade, the four serpent kings, the Water Set and the endgame."
 }

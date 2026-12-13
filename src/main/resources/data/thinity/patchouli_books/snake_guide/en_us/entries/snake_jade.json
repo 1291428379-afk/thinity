@@ -1,0 +1,24 @@
+{
+  "category": "basics",
+  "icon": "thinity:snake_jade",
+  "sortnum": 0,
+  "name": "Snake Jade",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Snake Jade",
+      "text": "Mine Snake Jade ore below y=-10 in the overworld. It repairs snake jade armor and is the core of the smithing template."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "thinity:snake_jade_smithing_template",
+      "title": "Snake Jade Template",
+      "text": "8 Snake Jade + 1 Diamond. The template is consumed when smithing."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Snake Jade Armor",
+      "text": "Template + diamond armor + Snake Jade at a smithing table.\n\nA full set continuously removes vanilla poison."
+    }
+  ]
+}

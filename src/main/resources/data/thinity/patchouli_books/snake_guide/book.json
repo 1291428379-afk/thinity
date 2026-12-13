@@ -1,0 +1,8 @@
+{
+  "name": "book.thinity.guide.name",
+  "landing_text": "book.thinity.guide.landing",
+  "version": 1,
+  "creative_tab": "minecraft:tools_and_utilities",
+  "use_resource_pack": false,
+  "show_progress": false
+}

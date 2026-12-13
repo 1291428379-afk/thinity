@@ -1,0 +1,18 @@
+{
+  "category": "endgame",
+  "icon": "thinity:world_serpent_scale",
+  "sortnum": 0,
+  "name": "末地祭坛与奖励遗迹",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "末地祭坛",
+      "text": "末地遗迹中心的祭坛可以用龙蛋唤醒耶梦加得。\n\n击败后龙蛋会回到祭坛或玩家背包。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "奖励遗迹",
+      "text": "末地、下界、丛林和海洋都有奖励遗迹。\n\n宝箱里可能有蛇玉、成长石、延时石、水之矿、水之锻造模板和稀有材料。"
+    }
+  ]
+}
