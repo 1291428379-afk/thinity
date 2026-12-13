@@ -11,16 +11,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "thinity:water_ingot",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "name": "thinity:water_ore"
         }
       ]
     }

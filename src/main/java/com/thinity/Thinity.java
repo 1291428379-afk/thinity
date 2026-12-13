@@ -18,6 +18,8 @@ import com.thinity.registry.ModSounds;
 import com.thinity.registry.ModEntities;
 import com.thinity.worldgen.ModWorldGeneration;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.registry.FuelRegistry;
+import net.minecraft.item.Items;
 
 /**
  * Common entry point. Registration is split into explicit steps so a startup
@@ -34,6 +36,8 @@ public class Thinity implements ModInitializer {
         ModBlocks.registerModBlocks();
         ModBlockEntities.register();
         ModItems.registerAll();
+        // Water Buckets are the only fuel accepted for Water Ore smelting.
+        FuelRegistry.INSTANCE.add(Items.WATER_BUCKET, 200);
         SerpentSoulEvents.register();
         SerpentCommand.register();
         ModItemGroups.registerItemGroups();

@@ -12,6 +12,7 @@
   "environment": "*",
   "accessWidener": "thinity.accesswidener",
   "mixins": [
+    "thinity.mixins.json",
     {
       "config": "thinity.client.mixins.json",
       "environment": "client"

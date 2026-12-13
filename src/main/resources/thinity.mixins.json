@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "com.thinity.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AbstractFurnaceBlockEntityAccessor",
+    "AbstractFurnaceBlockEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  },
+  "refmap": "thinity.refmap.json"
+}
