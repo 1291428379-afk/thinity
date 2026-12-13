@@ -18,6 +18,7 @@
 
 ### Changed
 
+- Relicensed the project, including original assets, under the MIT License.
 - Water armor defense now matches diamond armor.
 - Water armor is obtained through a Smithing Template instead of shaped crafting.
 - Water Ore can only be smelted in the Sea Furnace; vanilla furnaces no longer process it.

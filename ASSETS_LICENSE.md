@@ -1,9 +1,11 @@
 # Assets License
 
-All models, textures, sounds, structure files, icons and other art assets in
-this repository are Copyright (c) 2026 1291428379-afk. All rights reserved.
+All original models, textures, sounds, structure files, icons and other art
+assets created for Thinity are Copyright (c) 2026 1291428379-afk and are
+licensed under the MIT License. See `LICENSE` for the full text.
 
-No permission is granted to copy, modify, redistribute, resell or use these
-assets in another project without written permission from the author.
+You may copy, modify, redistribute and reuse these assets under the terms of
+the MIT License, provided that the copyright and permission notice is included
+in all copies or substantial portions.
 
-Third-party assets remain under their respective licenses.
+Third-party assets remain under their respective licenses; see `THIRD_PARTY.md`.

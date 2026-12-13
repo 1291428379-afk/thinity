@@ -125,9 +125,8 @@ The remapped jar is written to `build/libs/`.
 
 ## License
 
-This project is currently **All Rights Reserved**.
+Thinity is released under the **MIT License**. See `LICENSE` for the full text.
 
-- Source code is published in this repository for reference but remains All Rights Reserved.
-- Original art, models, textures and sounds are proprietary.
-- Redistribution or reuse requires written permission.
-- Third-party notices: see `THIRD_PARTY.md`.
+- Original code, art, models, textures, sounds and data files are also licensed under MIT.
+- You may use, modify, redistribute and build the project under the MIT terms.
+- Third-party dependencies and assets remain under their own licenses; see `THIRD_PARTY.md`.

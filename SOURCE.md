@@ -1,8 +1,10 @@
 # Source Availability
 
-The source code for this project is currently private.
+The full source code, editable model files and project files for Thinity are
+available in this repository and are licensed under the MIT License.
 
-Redistribution of the source code, editable model files or project files is not
-permitted without written permission from the author.
+You may use, modify, redistribute and build the project under the terms of the
+MIT License. See `LICENSE` for the full text.
 
-The compiled mod jar may be distributed through the official project page.
+Third-party dependencies remain under their respective licenses; see
+`THIRD_PARTY.md`.

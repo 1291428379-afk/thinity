@@ -1,5 +1,8 @@
 # Third-Party Notices
 
+Thinity itself is released under the MIT License. The notices below apply to
+third-party components.
+
 ## GeckoLib
 
 This mod bundles GeckoLib 4.7.2 as a Jar-in-Jar dependency.
