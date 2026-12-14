@@ -39,6 +39,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 - Boss trophies, loot tables, snake eggs and hatchlings
 - Water Ore (ocean-only, y <= -20), smelted into Water Ingot in a Sea Furnace (crafted from 8 prismarine) using Water Bucket fuel; Water Smithing Template and the Water armor set (smithing upgrade from diamond armor): fire hits are converted into durability loss, splash particles and double damage plus Drowning on the attacker
 - Reward ruins in the End, Nether, jungle and ocean with custom loot chests
+- Underground deepslate village: seven buildings combined into one large cavern at y <= -10, with 3-wide sculk-vein and glow-lichen routes between the doors
 - Captured-serpent chestplate:
   - sneak + right-click a baby snake to absorb it
   - three-slot skill bar with element-colored icons and V / B / N labels

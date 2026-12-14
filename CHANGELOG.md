@@ -5,6 +5,7 @@
 ### Changed
 
 - Reworked the skill visuals with layered coloured dust rings, spirals, centre bursts and element-specific particles for all four serpents.
+- Added an underground deepslate village structure: seven buildings merged into one large cavern, with 3-wide walkways marked by sculk veins and glow lichen.
 
 ## 0.2.1-alpha - 2026-12-14
 
