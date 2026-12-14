@@ -15,6 +15,7 @@ import com.thinity.item.SerpentCommand;
 import com.thinity.network.ModNetworking;
 import com.thinity.registry.ModBlockEntities;
 import com.thinity.registry.ModDimensions;
+import com.thinity.registry.ModScreenHandlers;
 import com.thinity.registry.ModSounds;
 import com.thinity.registry.ModEntities;
 import com.thinity.worldgen.ModWorldGeneration;
@@ -36,6 +37,7 @@ public class Thinity implements ModInitializer {
         ModBlocks.registerModBlocks();
         ModBlockEntities.register();
         ModItems.registerAll();
+        ModScreenHandlers.register();
         SerpentSoulEvents.register();
         SerpentCommand.register();
         ModItemGroups.registerItemGroups();

@@ -2,6 +2,7 @@ package com.thinity.block;
 
 import com.thinity.item.ModItems;
 import com.thinity.registry.ModBlockEntities;
+import com.thinity.screen.SeaFurnaceScreenHandler;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
@@ -13,7 +14,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
-import net.minecraft.screen.FurnaceScreenHandler;
 import net.minecraft.screen.NamedScreenHandlerFactory;
 import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
@@ -192,7 +192,7 @@ public class SeaFurnaceBlockEntity extends BlockEntity implements Inventory, Nam
 
     @Override
     public ScreenHandler createMenu(int syncId, PlayerInventory playerInventory, PlayerEntity player) {
-        return new FurnaceScreenHandler(syncId, playerInventory, this, this.propertyDelegate);
+        return new SeaFurnaceScreenHandler(syncId, playerInventory, this, this.propertyDelegate);
     }
 
     @Override

@@ -16,6 +16,8 @@ import com.thinity.entity.PharaohSerpentHatchlingEntity;
 import com.thinity.entity.PharaohSerpentMinionEntity;
 import com.thinity.network.SerpentSkillPayload;
 import com.thinity.client.SerpentHud;
+import com.thinity.client.SeaFurnaceScreen;
+import com.thinity.registry.ModScreenHandlers;
 import com.thinity.registry.ModEntities;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
@@ -29,6 +31,7 @@ import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
 import net.minecraft.client.render.entity.PlayerEntityRenderer;
+import net.minecraft.client.gui.screen.ingame.HandledScreens;
 
 /**
  * Client-only renderer setup. Kept separate from the common initializer so a
@@ -75,6 +78,7 @@ public class ThinityClient implements ClientModInitializer {
 
         // Compact HUD: element, control pips and unlocked skill slots.
         HudRenderCallback.EVENT.register(new SerpentHud());
+        HandledScreens.register(ModScreenHandlers.SEA_FURNACE, SeaFurnaceScreen::new);
 
         EntityRendererRegistry.register(ModEntities.SNAKE, SnakeRenderer::new);
         EntityRendererRegistry.register(ModEntities.SNAKE_PHANTOM, SnakePhantomRenderer::new);
