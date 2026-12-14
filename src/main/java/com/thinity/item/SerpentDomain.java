@@ -3,7 +3,6 @@ package com.thinity.item;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
-import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
@@ -35,15 +34,7 @@ public final class SerpentDomain {
         caster.addStatusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, duration, level));
         caster.addStatusEffect(new StatusEffectInstance(StatusEffects.HEALTH_BOOST, duration, level));
 
-        for (int i = 0; i < 80; i++) {
-            double angle = caster.getRandom().nextDouble() * Math.PI * 2.0D;
-            double radius = 1.0D + caster.getRandom().nextDouble() * 5.5D;
-            world.spawnParticles(ParticleTypes.HAPPY_VILLAGER,
-                    caster.getX() + Math.cos(angle) * radius,
-                    caster.getY() + caster.getRandom().nextDouble() * 3.0D,
-                    caster.getZ() + Math.sin(angle) * radius,
-                    1, 0.05D, 0.05D, 0.05D, 0.01D);
-        }
+        SerpentSkillEffects.domainBurst(world, caster, level);
         caster.sendMessage(Text.translatable("message.thinity.domain.active"), true);
     }
 }

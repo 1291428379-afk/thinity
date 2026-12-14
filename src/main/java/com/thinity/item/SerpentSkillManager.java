@@ -13,7 +13,6 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
@@ -124,11 +123,7 @@ public final class SerpentSkillManager {
             }
         }
 
-        var particle = "blaze".equals(element) ? ParticleTypes.FLAME : ParticleTypes.WITCH;
-        for (int i = 0; i < 24; i++) {
-            Vec3d point = origin.add(direction.multiply(i * 0.5D));
-            world.spawnParticles(particle, point.x, point.y, point.z, 2, 0.12D, 0.12D, 0.12D, 0.01D);
-        }
+        SerpentSkillEffects.basicCone(world, player, element, origin, direction);
     }
 
     // Area skills for the non-Jörmungandr serpents: slot 2 base form, slot 3
@@ -175,34 +170,7 @@ public final class SerpentSkillManager {
             }
         }
 
-        if ("king_cobra".equals(element)) {
-            // Green venom cloud plus a few witch particles for readability.
-            spawnAreaParticles(world, player, ParticleTypes.ITEM_SLIME, tier >= 2 ? 90 : 55);
-            spawnAreaParticles(world, player, ParticleTypes.WITCH, tier >= 2 ? 45 : 25);
-        } else if ("pharaoh".equals(element)) {
-            // Dust/smoke and crit sparks for the sandstorm theme.
-            spawnAreaParticles(world, player, ParticleTypes.SMOKE, tier >= 2 ? 90 : 55);
-            spawnAreaParticles(world, player, ParticleTypes.CRIT, tier >= 2 ? 35 : 20);
-        } else if ("blaze".equals(element)) {
-            // Flame ring with a few lava particles at the centre.
-            spawnAreaParticles(world, player, ParticleTypes.FLAME, tier >= 2 ? 110 : 65);
-            spawnAreaParticles(world, player, ParticleTypes.LAVA, tier >= 2 ? 35 : 18);
-        }
-    }
-
-    private static void spawnAreaParticles(ServerWorld world, ServerPlayerEntity player,
-                                           net.minecraft.particle.ParticleEffect particle, int count) {
-        // Scatter particles in a ring around the caster; the area is centred on
-        // the player, not on the phantom.
-        for (int i = 0; i < count; i++) {
-            double angle = player.getRandom().nextDouble() * Math.PI * 2.0D;
-            double radius = 1.0D + player.getRandom().nextDouble() * 6.0D;
-            world.spawnParticles(particle,
-                    player.getX() + Math.cos(angle) * radius,
-                    player.getY() + player.getRandom().nextDouble() * 3.0D,
-                    player.getZ() + Math.sin(angle) * radius,
-                    1, 0.05D, 0.05D, 0.05D, 0.01D);
-        }
+        SerpentSkillEffects.areaBurst(world, player, element, tier);
     }
 
     private static SnakePhantomEntity spawnPhantom(ServerWorld world, ServerPlayerEntity player,
