@@ -72,5 +72,15 @@ public class ModWorldGeneration {
                 1,
                 1
         );
+
+        // Sculk villagers roam the Deep Dark in addition to the underground villages.
+        BiomeModifications.addSpawn(
+                BiomeSelectors.includeByKey(BiomeKeys.DEEP_DARK),
+                SpawnGroup.MONSTER,
+                ModEntities.SCULK_VILLAGER,
+                8,
+                1,
+                2
+        );
     }
 }

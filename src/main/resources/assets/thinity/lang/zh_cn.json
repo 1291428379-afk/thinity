@@ -130,5 +130,7 @@
   "skill.thinity.sandstorm": "沙暴",
   "skill.thinity.pharaoh_judgment": "法老审判",
   "skill.thinity.firestorm": "火焰风暴",
-  "skill.thinity.magma_burst": "熔岩爆发"
+  "skill.thinity.magma_burst": "熔岩爆发",
+  "entity.thinity.sculk_villager": "幽匿村民",
+  "item.thinity.sculk_villager_spawn_egg": "幽匿村民刷怪蛋"
 }

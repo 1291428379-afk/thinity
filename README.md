@@ -4,7 +4,7 @@ Fabric mod for Minecraft 1.21.1 with a snake-themed dimension, bosses, armor and
 
 ## Version
 
-**Alpha 0.2.4** - technical alpha. Beta work is in progress on `main`.
+**Alpha 0.2.5** - technical alpha. Beta work is in progress on `main`.
 
 This is not a complete 5-boss release. See **Known Issues** below before playing.
 
@@ -22,7 +22,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 
 1. Install Fabric Loader for Minecraft 1.21.1.
 2. Put Fabric API in the `mods` folder.
-3. Put `thinity-0.2.4-alpha.jar` in the `mods` folder.
+3. Put `thinity-0.2.5-alpha.jar` in the `mods` folder.
 4. Start the game with the Fabric 1.21.1 profile.
 
 ## Current Content
@@ -40,6 +40,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 - Water Ore (ocean-only, y <= -20), smelted into Water Ingot in a Sea Furnace (crafted from 8 prismarine) using Water Bucket fuel; Water Smithing Template and the Water armor set (smithing upgrade from diamond armor): fire hits are converted into durability loss, splash particles and double damage plus Drowning on the attacker
 - Reward ruins in the End, Nether, jungle and ocean with custom loot chests
 - Underground deepslate village: six randomized variants using the original seven buildings plus seven new parts (cun100088, cun10086, quan, cun101, cun100, di, tie10), repeated 2-3 times, in irregular large caverns with 3-wide sculk-vein/glow-lichen routes, zombie villager/vindicator spawns and themed loot-filled chests
+- Sculk Villager: a sculk-corrupted villager that spawns in underground villages and the Deep Dark, applies Darkness on hit and periodically releases a short-range sculk shriek that slows and blinds nearby players. It drops sculk, echo shards, emeralds and rare Snake Jade; a spawn egg is included
 - Captured-serpent chestplate:
   - sneak + right-click a baby snake to absorb it
   - three-slot skill bar with element-colored icons and V / B / N labels

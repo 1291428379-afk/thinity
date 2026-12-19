@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.5-alpha - 2026-12-19
+
+### Added
+
+- Added the Sculk Villager, a hostile sculk-corrupted villager that spawns in underground villages and the Deep Dark. Melee hits apply Darkness; it periodically releases a sculk shriek that slows and blinds nearby players. It does not burn in daylight, drops sculk/echo shards/emeralds and rare Snake Jade, and has a spawn egg.
+
 ## 0.2.4-alpha - 2026-12-19
 
 ### Added

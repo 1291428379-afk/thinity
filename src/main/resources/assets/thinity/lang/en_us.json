@@ -130,5 +130,7 @@
   "skill.thinity.sandstorm": "Sandstorm",
   "skill.thinity.pharaoh_judgment": "Pharaoh's Judgment",
   "skill.thinity.firestorm": "Firestorm",
-  "skill.thinity.magma_burst": "Magma Burst"
+  "skill.thinity.magma_burst": "Magma Burst",
+  "entity.thinity.sculk_villager": "Sculk Villager",
+  "item.thinity.sculk_villager_spawn_egg": "Sculk Villager Spawn Egg"
 }

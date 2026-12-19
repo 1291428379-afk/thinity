@@ -14,6 +14,12 @@
           "maxCount": 3
         },
         {
+          "type": "thinity:sculk_villager",
+          "weight": 2,
+          "minCount": 1,
+          "maxCount": 3
+        },
+        {
           "type": "minecraft:vindicator",
           "weight": 1,
           "minCount": 1,

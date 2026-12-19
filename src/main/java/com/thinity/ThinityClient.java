@@ -17,6 +17,7 @@ import com.thinity.entity.PharaohSerpentMinionEntity;
 import com.thinity.network.SerpentSkillPayload;
 import com.thinity.client.SerpentHud;
 import com.thinity.client.SeaFurnaceScreen;
+import com.thinity.entity.client.SculkVillagerRenderer;
 import com.thinity.registry.ModScreenHandlers;
 import com.thinity.registry.ModEntities;
 import net.fabricmc.api.ClientModInitializer;
@@ -81,6 +82,7 @@ public class ThinityClient implements ClientModInitializer {
         HandledScreens.register(ModScreenHandlers.SEA_FURNACE, SeaFurnaceScreen::new);
 
         EntityRendererRegistry.register(ModEntities.SNAKE, SnakeRenderer::new);
+        EntityRendererRegistry.register(ModEntities.SCULK_VILLAGER, SculkVillagerRenderer::new);
         EntityRendererRegistry.register(ModEntities.SNAKE_PHANTOM, SnakePhantomRenderer::new);
 
         EntityRendererRegistry.register(ModEntities.BLAZE_SERPENT_KING, BlazeSerpentKingRenderer::new);
