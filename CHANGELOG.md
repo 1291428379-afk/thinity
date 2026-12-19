@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.4-alpha - 2026-12-19
+
+### Added
+
+- Filled every village chest with themed random loot (tools, food, library supplies, brewing ingredients, forge materials, sculk treasure). Rare rolls can include Growth Stones, Delay Stones, Snake Jade and diamonds.
+
 ## 0.2.3-alpha - 2026-12-19
 
 ### Added
