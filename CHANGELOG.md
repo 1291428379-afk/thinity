@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3-alpha - 2026-12-19
+
+### Added
+
+- Expanded the underground village with seven new parts: cun100088, cun10086, quan, cun101, cun100, di and tie10. The new houses are integrated into the randomized wings; quan, di and jing serve as no-door lava-shrine, garden and bell-pavilion landmarks.
+
 ## 0.2.2-alpha - 2026-12-14
 
 ### Changed
