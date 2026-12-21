@@ -2,6 +2,7 @@ package com.thinity.registry;
 
 import com.thinity.Thinity;
 import com.thinity.screen.SeaFurnaceScreenHandler;
+import com.thinity.screen.SculkFurnaceScreenHandler;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.resource.featuretoggle.FeatureFlags;
@@ -15,6 +16,11 @@ public final class ModScreenHandlers {
             Registry.register(Registries.SCREEN_HANDLER,
                     Identifier.of(Thinity.MOD_ID, "sea_furnace"),
                     new ScreenHandlerType<>(SeaFurnaceScreenHandler::new, FeatureFlags.VANILLA_FEATURES));
+
+    public static final ScreenHandlerType<SculkFurnaceScreenHandler> SCULK_FURNACE =
+            Registry.register(Registries.SCREEN_HANDLER,
+                    Identifier.of(Thinity.MOD_ID, "sculk_furnace"),
+                    new ScreenHandlerType<>(SculkFurnaceScreenHandler::new, FeatureFlags.VANILLA_FEATURES));
 
     private ModScreenHandlers() {
     }

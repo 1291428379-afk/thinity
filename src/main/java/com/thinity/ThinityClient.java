@@ -17,6 +17,7 @@ import com.thinity.entity.PharaohSerpentMinionEntity;
 import com.thinity.network.SerpentSkillPayload;
 import com.thinity.client.SerpentHud;
 import com.thinity.client.SeaFurnaceScreen;
+import com.thinity.client.SculkFurnaceScreen;
 import com.thinity.entity.client.SculkVillagerRenderer;
 import com.thinity.entity.client.SculkIronGolemRenderer;
 import com.thinity.entity.client.SculkSnakeRenderer;
@@ -85,6 +86,7 @@ public class ThinityClient implements ClientModInitializer {
         // Compact HUD: element, control pips and unlocked skill slots.
         HudRenderCallback.EVENT.register(new SerpentHud());
         HandledScreens.register(ModScreenHandlers.SEA_FURNACE, SeaFurnaceScreen::new);
+        HandledScreens.register(ModScreenHandlers.SCULK_FURNACE, SculkFurnaceScreen::new);
 
         EntityRendererRegistry.register(ModEntities.SNAKE, SnakeRenderer::new);
         EntityRendererRegistry.register(ModEntities.SCULK_VILLAGER, SculkVillagerRenderer::new);

@@ -144,5 +144,7 @@
   "entity.thinity.sculk_crawler": "幽匿爬虫",
   "item.thinity.sculk_crawler_spawn_egg": "幽匿爬虫刷怪蛋",
   "entity.thinity.sculk_spider": "幽匿蜘蛛",
-  "item.thinity.sculk_spider_spawn_egg": "幽匿蜘蛛刷怪蛋"
+  "item.thinity.sculk_spider_spawn_egg": "幽匿蜘蛛刷怪蛋",
+  "block.thinity.sculk_furnace": "幽匿熔炉",
+  "container.thinity.sculk_furnace": "幽匿熔炉"
 }

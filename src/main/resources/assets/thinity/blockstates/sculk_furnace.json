@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,lit=false": {
+      "model": "thinity:block/sculk_furnace"
+    },
+    "facing=east,lit=false": {
+      "model": "thinity:block/sculk_furnace",
+      "y": 90
+    },
+    "facing=south,lit=false": {
+      "model": "thinity:block/sculk_furnace",
+      "y": 180
+    },
+    "facing=west,lit=false": {
+      "model": "thinity:block/sculk_furnace",
+      "y": 270
+    },
+    "facing=north,lit=true": {
+      "model": "thinity:block/sculk_furnace_lit"
+    },
+    "facing=east,lit=true": {
+      "model": "thinity:block/sculk_furnace_lit",
+      "y": 90
+    },
+    "facing=south,lit=true": {
+      "model": "thinity:block/sculk_furnace_lit",
+      "y": 180
+    },
+    "facing=west,lit=true": {
+      "model": "thinity:block/sculk_furnace_lit",
+      "y": 270
+    }
+  }
+}

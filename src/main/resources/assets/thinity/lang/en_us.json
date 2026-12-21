@@ -144,5 +144,7 @@
   "entity.thinity.sculk_crawler": "Sculk Crawler",
   "item.thinity.sculk_crawler_spawn_egg": "Sculk Crawler Spawn Egg",
   "entity.thinity.sculk_spider": "Sculk Spider",
-  "item.thinity.sculk_spider_spawn_egg": "Sculk Spider Spawn Egg"
+  "item.thinity.sculk_spider_spawn_egg": "Sculk Spider Spawn Egg",
+  "block.thinity.sculk_furnace": "Sculk Furnace",
+  "container.thinity.sculk_furnace": "Sculk Furnace"
 }

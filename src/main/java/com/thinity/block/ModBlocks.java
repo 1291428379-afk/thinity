@@ -38,6 +38,8 @@ public class ModBlocks {
     public static Block WARDEN_HEAD;
     // Hidden per-village marker driving the natural Sculk Iron Golem.
     public static Block SCULK_VILLAGE_ANCHOR;
+    // Upgraded general furnace with sculk fuel and 2x speed.
+    public static Block SCULK_FURNACE;
 
     public static void registerModBlocks() {
 
@@ -124,12 +126,23 @@ public class ModBlocks {
                 )
         );
 
+        SCULK_FURNACE = registerBlock("sculk_furnace",
+                new SculkFurnaceBlock(AbstractBlock.Settings.create()
+                        .mapColor(MapColor.DARK_AQUA)
+                        .requiresTool()
+                        .strength(3.5f, 3.5f)
+                        .luminance(state -> state.get(SculkFurnaceBlock.LIT) ? 13 : 0)
+                        .sounds(BlockSoundGroup.STONE)
+                )
+        );
+
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(entries -> {
             entries.add(SNAKE_BONE_BLOCK);
             entries.add(SNAKE_GRASS_BLOCK);
             entries.add(SNAKE_JADE_ORE);
             entries.add(WATER_ORE);
             entries.add(SEA_FURNACE);
+            entries.add(SCULK_FURNACE);
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(entries -> {

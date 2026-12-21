@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.12-alpha - 2026-12-21
+
+### Added
+
+- Sculk Furnace: upgraded general furnace that smelts all vanilla furnace recipes at 2x speed, plus the exclusive Sculk block -> Echo Shard recipe (2.5 seconds). Fueled by Sculk blocks (1600 ticks) or Echo Shards (2400 ticks).
+- Sculk Furnace block model with glowing lit front, custom GUI (vanilla furnace layout, recipe book support), hopper support (top input, sides fuel, bottom output), inventory drops on break, and a crafting recipe (7 deepslate + 1 sculk + 1 echo shard).
+
 ## 0.2.11-alpha - 2026-12-21
 
 ### Added
