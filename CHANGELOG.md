@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.8-alpha - 2026-12-21
+
+### Changed
+
+- Increased Sculk Iron Golem damage: melee attack damage 12 -> 18 and sonic boom damage 10 -> 15.
+
 ## 0.2.7-alpha - 2026-12-21
 
 ### Added

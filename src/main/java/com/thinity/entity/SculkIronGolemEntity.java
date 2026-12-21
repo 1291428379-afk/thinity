@@ -47,7 +47,7 @@ public class SculkIronGolemEntity extends IronGolemEntity {
     public static DefaultAttributeContainer.Builder createSculkIronGolemAttributes() {
         return IronGolemEntity.createIronGolemAttributes()
                 .add(EntityAttributes.GENERIC_MAX_HEALTH, 140.0D)
-                .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 12.0D)
+                .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 18.0D)
                 .add(EntityAttributes.GENERIC_ARMOR, 8.0D)
                 .add(EntityAttributes.GENERIC_KNOCKBACK_RESISTANCE, 0.7D);
     }
@@ -257,7 +257,7 @@ public class SculkIronGolemEntity extends IronGolemEntity {
             if (distanceToSegment(living.getX(), living.getBodyY(0.5D), living.getZ(), start, end) > 1.5D) {
                 continue;
             }
-            living.damage(world.getDamageSources().sonicBoom(this), 10.0F);
+            living.damage(world.getDamageSources().sonicBoom(this), 15.0F);
             Vec3d push = living.getPos().subtract(start);
             if (push.lengthSquared() > 1.0E-6D) {
                 Vec3d pushDir = push.normalize().multiply(0.5D);
