@@ -3,7 +3,7 @@
   "category": "equipment",
   "key": {
     "#": {
-      "item": "minecraft:stick"
+      "item": "minecraft:diamond"
     },
     "X": {
       "item": "thinity:sculk_ingot"

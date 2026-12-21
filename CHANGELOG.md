@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.16-alpha - 2026-12-21
+
+### Changed
+
+- All five Sculk tool recipes (sword, pickaxe, axe, shovel, hoe) now use Diamonds in place of sticks. The Sculk Ingot positions and the armor recipes are unchanged.
+
 ## 0.2.15-alpha - 2026-12-21
 
 ### Added
