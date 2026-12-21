@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.17-alpha - 2026-12-21
+
+### Changed
+
+- Sculk Villager now picks up / accepts exactly one Snake Jade per barter. While the 5-second trade is pending it ignores other ground Snake Jade and right-clicking with Snake Jade no longer consumes the item. After the reward is thrown it moves on to the next jade. Old saves with queued barters are clamped to one; inconsistent timer state is repaired on load.
+
 ## 0.2.16-alpha - 2026-12-21
 
 ### Changed

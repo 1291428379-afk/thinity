@@ -4,7 +4,7 @@ Fabric mod for Minecraft 1.21.1 with a snake-themed dimension, bosses, armor and
 
 ## Version
 
-**Alpha 0.2.16** - technical alpha. Beta work is in progress on `main`.
+**Alpha 0.2.17** - technical alpha. Beta work is in progress on `main`.
 
 This is not a complete 5-boss release. See **Known Issues** below before playing.
 
@@ -22,7 +22,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 
 1. Install Fabric Loader for Minecraft 1.21.1.
 2. Put Fabric API in the `mods` folder.
-3. Put `thinity-0.2.16-alpha.jar` in the `mods` folder.
+3. Put `thinity-0.2.17-alpha.jar` in the `mods` folder.
 4. Start the game with the Fabric 1.21.1 profile.
 
 ## Current Content
@@ -42,7 +42,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 - Structure IDs are self-descriptive (`desert_pyramid_ruin`, `nether_blaze_serpent_ruin`, `swamp_king_cobra_temple`, `desert_pharaoh_ruin`, `end_jormungandr_ruin`, `underground_village`, `*_reward_ruin`)
 - Underground deepslate village: six randomized variants using the original seven buildings plus seven new parts (cun100088, cun10086, quan, cun101, cun100, di, tie10), repeated 2-3 times, in irregular large caverns with 3-wide sculk-vein/glow-lichen routes, zombie villager/vindicator spawns and themed loot-filled chests
 - Sculk Villager: a sculk-corrupted villager that spawns in underground villages and the Deep Dark, applies Darkness on hit and periodically releases a short-range sculk shriek that slows and blinds nearby players. It drops sculk, echo shards, emeralds and rare Snake Jade; a spawn egg is included
-- Sculk Villager barter: throw Snake Jade on the ground or right-click the villager with Snake Jade (1 jade per trade). Picking up Snake Jade is its highest priority and vanilla item pickup is disabled; after 5 seconds it throws a weighted reward toward the nearest player: deepslate, sculk, emerald, iron/gold ingots, diamonds, netherite scrap/ingot, enchanted golden apples, Growth/Delay Stones, or Mending I / Unbreaking III / Looting II enchanted books.
+- Sculk Villager barter: throw Snake Jade on the ground or right-click the villager with Snake Jade. It handles exactly one jade at a time: while a barter is in progress (5 seconds) it will not pick up another ground jade and right-clicking with Snake Jade will not consume another one; after the reward is thrown it moves on to the next jade. Picking up Snake Jade is its highest priority and vanilla item pickup is disabled. Rewards: deepslate, sculk, emerald, iron/gold ingots, diamonds, netherite scrap/ingot, enchanted golden apples, Growth/Delay Stones, or Mending I / Unbreaking III / Looting II enchanted books.
 - Sculk Snake: a neutral, tameable GeckoLib snake that spawns in underground villages and the Deep Dark. Wild snakes guard a 6-block territory and bite with Darkness + Poison; Sonic Hiss (1s charge, 5-block radius, 4 damage, Darkness + Slowness, 8s cooldown). Feed one Snake Jade to tame: tamed snakes follow their owner, attack hostile mobs, defend their owner, heal with Snake Jade and sit/stand on an empty-hand right-click. Drops sculk, echo shards and rare Snake Jade; spawn egg included.
 - Deep Dark small mobs, forming an ecology with the snakes: Sculk Bat (flying pest; 5-block sonic screech for 2 damage + Darkness/Slowness), Sculk Crawler (swarm hunter; bite slows/darkens and hurt crawlers enrage nearby allies with Speed) and Sculk Spider (venomous ambusher; Poison + Darkness bite and a leap toward distant targets). All spawn in the Deep Dark and underground villages, have spawn eggs, and drop sculk/echo shards (spiders also drop string).
 - Sculk Furnace: upgraded general furnace. Smelts every vanilla furnace recipe at 2x speed, fueled by Sculk blocks (1600 ticks) or Echo Shards (2400 ticks). Exclusive recipes: Sculk block -> Echo Shard (2.5 seconds) and Diamond Ingot -> Sculk Ingot (5 seconds). Supports hoppers (top input, side fuel, bottom output), has a glowing lit front, custom GUI and can be crafted from 7 deepslate + 1 sculk + 1 echo shard.

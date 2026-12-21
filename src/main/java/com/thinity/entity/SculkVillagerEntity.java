@@ -114,6 +114,11 @@ public class SculkVillagerEntity extends ZombieVillagerEntity {
     public ActionResult interactMob(PlayerEntity player, Hand hand) {
         ItemStack stack = player.getStackInHand(hand);
         if (stack.isOf(ModItems.SNAKE_JADE)) {
+            // Only one Snake Jade per barter: do not consume another while a
+            // trade is still in progress.
+            if (isBartering()) {
+                return ActionResult.CONSUME;
+            }
             if (!getWorld().isClient) {
                 stack.decrement(1);
                 receiveSnakeJade();
@@ -136,6 +141,11 @@ public class SculkVillagerEntity extends ZombieVillagerEntity {
 
     /** Snake Jade pickup outranks targeting, combat and all other behaviour. */
     private void updateSnakeJadePriority() {
+        // Wait until the current jade has finished bartering before looking
+        // for the next one.
+        if (isBartering()) {
+            return;
+        }
         ItemEntity jade = findNearbySnakeJade();
         if (jade == null) {
             return;
@@ -173,15 +183,20 @@ public class SculkVillagerEntity extends ZombieVillagerEntity {
     }
 
     private void receiveSnakeJade() {
-        pendingBarters++;
-        if (barterCooldown <= 0) {
-            barterCooldown = BARTER_TICKS;
-        }
+        // Exactly one jade is carried/traded at a time; the next pickup is
+        // blocked until this barter completes.
+        pendingBarters = 1;
+        barterCooldown = BARTER_TICKS;
         playSound(SoundEvents.ENTITY_ITEM_PICKUP, 0.8F, 1.1F);
         if (getWorld() instanceof ServerWorld world) {
             world.spawnParticles(ParticleTypes.SCULK_SOUL,
                     getX(), getEyeY(), getZ(), 12, 0.3D, 0.3D, 0.3D, 0.02D);
         }
+    }
+
+    /** True while a jade is held for bartering or its reward is still pending. */
+    private boolean isBartering() {
+        return pendingBarters > 0 || barterCooldown > 0;
     }
 
     private void updateBarter() {
@@ -273,8 +288,16 @@ public class SculkVillagerEntity extends ZombieVillagerEntity {
     @Override
     public void readCustomDataFromNbt(NbtCompound nbt) {
         super.readCustomDataFromNbt(nbt);
-        pendingBarters = nbt.getInt("PendingBarters");
-        barterCooldown = nbt.getInt("BarterCooldown");
+        // Old saves may contain a queued count from the previous behaviour.
+        // Clamp it to the new one-at-a-time model and repair inconsistent
+        // timer state so a pending barter can never get stuck.
+        pendingBarters = Math.min(1, Math.max(0, nbt.getInt("PendingBarters")));
+        barterCooldown = Math.max(0, nbt.getInt("BarterCooldown"));
+        if (pendingBarters > 0 && barterCooldown <= 0) {
+            barterCooldown = BARTER_TICKS;
+        } else if (pendingBarters == 0) {
+            barterCooldown = 0;
+        }
         setCanPickUpLoot(false);
     }
 }
