@@ -132,5 +132,9 @@
   "skill.thinity.firestorm": "Firestorm",
   "skill.thinity.magma_burst": "Magma Burst",
   "entity.thinity.sculk_villager": "Sculk Villager",
-  "item.thinity.sculk_villager_spawn_egg": "Sculk Villager Spawn Egg"
+  "item.thinity.sculk_villager_spawn_egg": "Sculk Villager Spawn Egg",
+  "entity.thinity.sculk_iron_golem": "Sculk Iron Golem",
+  "block.thinity.warden_head": "Warden Head",
+  "item.thinity.warden_head": "Warden Head",
+  "block.thinity.sculk_village_anchor": "Sculk Village Anchor"
 }

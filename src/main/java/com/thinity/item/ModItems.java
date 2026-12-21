@@ -1,6 +1,7 @@
 package com.thinity.item;
 
 import com.thinity.Thinity;
+import com.thinity.block.ModBlocks;
 import com.thinity.registry.ModEntities;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.item.*;
@@ -50,6 +51,7 @@ public class ModItems {
     public static SpawnEggItem PHARAOH_SERPENT_HATCHLING_SPAWN_EGG;
     public static SpawnEggItem JORMUNGANDR_HATCHLING_SPAWN_EGG;
     public static SpawnEggItem SCULK_VILLAGER_SPAWN_EGG;
+    public static WardenHeadItem WARDEN_HEAD;
     public static Item PHARAOH_GOLDEN_CROWN;
     public static Item WORLD_SERPENT_SCALE;
     public static Item KING_COBRA_VENOM_SAC;
@@ -229,6 +231,9 @@ public class ModItems {
                 new SpawnEggItem(ModEntities.SCULK_VILLAGER, 0xFF0B2428, 0xFF4DE0C8,
                         new Item.Settings()));
 
+        WARDEN_HEAD = register("warden_head",
+                new WardenHeadItem(ModBlocks.WARDEN_HEAD, new Item.Settings()));
+
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(entries -> {
             entries.add(SNAKE_JADE);
             entries.add(WATER_INGOT);
@@ -273,6 +278,10 @@ public class ModItems {
             entries.add(PHARAOH_SERPENT_HATCHLING_SPAWN_EGG);
             entries.add(JORMUNGANDR_HATCHLING_SPAWN_EGG);
             entries.add(SCULK_VILLAGER_SPAWN_EGG);
+        });
+
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(entries -> {
+            entries.add(WARDEN_HEAD);
         });
 
     }

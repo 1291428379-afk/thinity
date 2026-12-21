@@ -132,5 +132,9 @@
   "skill.thinity.firestorm": "火焰风暴",
   "skill.thinity.magma_burst": "熔岩爆发",
   "entity.thinity.sculk_villager": "幽匿村民",
-  "item.thinity.sculk_villager_spawn_egg": "幽匿村民刷怪蛋"
+  "item.thinity.sculk_villager_spawn_egg": "幽匿村民刷怪蛋",
+  "entity.thinity.sculk_iron_golem": "幽匿铁傀儡",
+  "block.thinity.warden_head": "监守者头颅",
+  "item.thinity.warden_head": "监守者头颅",
+  "block.thinity.sculk_village_anchor": "幽匿村庄锚点"
 }

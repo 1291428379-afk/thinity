@@ -34,6 +34,10 @@ public class ModBlocks {
     public static Block SEA_FURNACE;
     // End ruin activation altar; unbreakable and placed by the structure anchor.
     public static Block JORMUNGANDR_ALTAR;
+    // Warden Head used to build a player-owned Sculk Iron Golem.
+    public static Block WARDEN_HEAD;
+    // Hidden per-village marker driving the natural Sculk Iron Golem.
+    public static Block SCULK_VILLAGE_ANCHOR;
 
     public static void registerModBlocks() {
 
@@ -103,6 +107,23 @@ public class ModBlocks {
                 )
         );
 
+        WARDEN_HEAD = registerBlockOnly("warden_head",
+                new Block(AbstractBlock.Settings.create()
+                        .mapColor(MapColor.DARK_AQUA)
+                        .strength(3.0f, 6.0f)
+                        .luminance(state -> 3)
+                        .sounds(BlockSoundGroup.STONE)
+                )
+        );
+
+        SCULK_VILLAGE_ANCHOR = registerBlockOnly("sculk_village_anchor",
+                new SculkVillageAnchorBlock(AbstractBlock.Settings.create()
+                        .mapColor(MapColor.DARK_AQUA)
+                        .strength(3.0f, 6.0f)
+                        .sounds(BlockSoundGroup.STONE)
+                )
+        );
+
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(entries -> {
             entries.add(SNAKE_BONE_BLOCK);
             entries.add(SNAKE_GRASS_BLOCK);
@@ -120,6 +141,10 @@ public class ModBlocks {
 
     private static Block registerBlock(String name, Block block) {
         registerBlockItem(name, block);
+        return Registry.register(Registries.BLOCK, Identifier.of(Thinity.MOD_ID, name), block);
+    }
+
+    private static Block registerBlockOnly(String name, Block block) {
         return Registry.register(Registries.BLOCK, Identifier.of(Thinity.MOD_ID, name), block);
     }
 

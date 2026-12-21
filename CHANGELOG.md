@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.7-alpha - 2026-12-21
+
+### Added
+
+- Sculk Iron Golem: built with 4 Sculk blocks in the vanilla iron-golem T pattern plus a Warden Head on top. Player-built golems are bound to the placer, protect them and attack hostile mobs; naturally spawned village golems attack players. Both inherit vanilla iron-golem melee and gain the Warden's sonic boom (charge, sound, particle ray and 10 damage).
+- Warden Head block/item, dropped by the Warden at 10% base chance, +10% per Looting level (20% / 30% / 40%).
+- Per-village Sculk anchor: naturally spawns one Sculk Iron Golem when at least 7 Sculk Villagers are within 48 blocks; if the golem disappears for any reason it waits 10 minutes before respawning, and the timer persists in the anchor block entity.
+
+### Changed
+
+- Underground villages now spawn 7-9 Sculk Villagers so the natural golem condition is achievable.
+- Sculk Villagers no longer target Sculk Iron Golems.
+
 ## 0.2.6-alpha - 2026-12-21
 
 ### Changed

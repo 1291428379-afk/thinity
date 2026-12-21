@@ -4,6 +4,7 @@ import com.thinity.Thinity;
 import com.thinity.block.JormungandrAltarBlockEntity;
 import com.thinity.block.ModBlocks;
 import com.thinity.block.SeaFurnaceBlockEntity;
+import com.thinity.block.SculkVillageAnchorBlockEntity;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
@@ -23,6 +24,12 @@ public final class ModBlockEntities {
                     Identifier.of(Thinity.MOD_ID, "sea_furnace"),
                     BlockEntityType.Builder.create(SeaFurnaceBlockEntity::new,
                             ModBlocks.SEA_FURNACE).build());
+
+    public static final BlockEntityType<SculkVillageAnchorBlockEntity> SCULK_VILLAGE_ANCHOR =
+            Registry.register(Registries.BLOCK_ENTITY_TYPE,
+                    Identifier.of(Thinity.MOD_ID, "sculk_village_anchor"),
+                    BlockEntityType.Builder.create(SculkVillageAnchorBlockEntity::new,
+                            ModBlocks.SCULK_VILLAGE_ANCHOR).build());
 
     private ModBlockEntities() {
     }

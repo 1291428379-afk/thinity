@@ -3,6 +3,7 @@ package com.thinity.entity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.effect.StatusEffectInstance;
@@ -15,6 +16,7 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.world.World;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * A sculk-corrupted villager that haunts underground villages and the Deep Dark.
@@ -58,6 +60,15 @@ public class SculkVillagerEntity extends ZombieVillagerEntity {
                     12, 0.25D, 0.35D, 0.25D, 0.02D);
         }
         return hit;
+    }
+
+    // Sculk creatures do not turn on the village's natural Sculk Iron Golem.
+    @Override
+    public void setTarget(@Nullable LivingEntity target) {
+        if (target instanceof SculkIronGolemEntity) {
+            return;
+        }
+        super.setTarget(target);
     }
 
     @Override
