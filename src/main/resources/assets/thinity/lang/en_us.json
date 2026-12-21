@@ -146,5 +146,6 @@
   "entity.thinity.sculk_spider": "Sculk Spider",
   "item.thinity.sculk_spider_spawn_egg": "Sculk Spider Spawn Egg",
   "block.thinity.sculk_furnace": "Sculk Furnace",
-  "container.thinity.sculk_furnace": "Sculk Furnace"
+  "container.thinity.sculk_furnace": "Sculk Furnace",
+  "item.thinity.diamond_ingot": "Diamond Ingot"
 }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.13-alpha - 2026-12-21
+
+### Added
+
+- Diamond Ingot (`thinity:diamond_ingot`): shapeless crafting recipe of 1 Iron Ingot + 1 Diamond -> 1 Diamond Ingot, with an original item texture and English/Chinese names. Currently a crafting material for future diamond-tier recipes.
+
 ## 0.2.12-alpha - 2026-12-21
 
 ### Added
