@@ -82,5 +82,15 @@ public class ModWorldGeneration {
                 1,
                 2
         );
+
+        // Sculk snakes ambush intruders in the Deep Dark.
+        BiomeModifications.addSpawn(
+                BiomeSelectors.includeByKey(BiomeKeys.DEEP_DARK),
+                SpawnGroup.MONSTER,
+                ModEntities.SCULK_SNAKE,
+                8,
+                1,
+                2
+        );
     }
 }

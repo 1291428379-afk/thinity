@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.10-alpha - 2026-12-21
+
+### Added
+
+- Sculk Snake (`thinity:sculk_snake`): neutral, tameable GeckoLib snake spawning in underground villages and the Deep Dark, with a dedicated spawn egg and texture.
+- Wild Sculk Snakes guard a 6-block territory and bite for Darkness 4s + Poison 3s. Sonic Hiss charges for 1 second and hits a 5-block radius around the target for 4 damage, Darkness 6s and Slowness 3s (8-second cooldown).
+- Right-click a wild Sculk Snake with Snake Jade to tame it. Tamed snakes follow their owner, attack hostile mobs, defend their owner, heal with Snake Jade and toggle sitting with an empty hand. Drops sculk, echo shards and rare Snake Jade.
+
+### Changed
+
+- Added Sculk Snakes to the underground village monster spawns and Deep Dark biome spawns.
+
 ## 0.2.9-alpha - 2026-12-21
 
 ### Added

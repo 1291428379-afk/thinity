@@ -136,5 +136,7 @@
   "entity.thinity.sculk_iron_golem": "Sculk Iron Golem",
   "block.thinity.warden_head": "Warden Head",
   "item.thinity.warden_head": "Warden Head",
-  "block.thinity.sculk_village_anchor": "Sculk Village Anchor"
+  "block.thinity.sculk_village_anchor": "Sculk Village Anchor",
+  "entity.thinity.sculk_snake": "Sculk Snake",
+  "item.thinity.sculk_snake_spawn_egg": "Sculk Snake Spawn Egg"
 }

@@ -136,5 +136,7 @@
   "entity.thinity.sculk_iron_golem": "幽匿铁傀儡",
   "block.thinity.warden_head": "监守者头颅",
   "item.thinity.warden_head": "监守者头颅",
-  "block.thinity.sculk_village_anchor": "幽匿村庄锚点"
+  "block.thinity.sculk_village_anchor": "幽匿村庄锚点",
+  "entity.thinity.sculk_snake": "幽匿蛇",
+  "item.thinity.sculk_snake_spawn_egg": "幽匿蛇刷怪蛋"
 }

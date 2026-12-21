@@ -16,6 +16,7 @@ import com.thinity.entity.PharaohSerpentHatchlingEntity;
 import com.thinity.entity.PharaohSerpentMinionEntity;
 import com.thinity.entity.SculkVillagerEntity;
 import com.thinity.entity.SculkIronGolemEntity;
+import com.thinity.entity.SculkSnakeEntity;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
@@ -140,6 +141,14 @@ public class ModEntities {
                     .build()
     );
 
+    public static final EntityType<SculkSnakeEntity> SCULK_SNAKE = Registry.register(
+            Registries.ENTITY_TYPE,
+            Identifier.of(Thinity.MOD_ID, "sculk_snake"),
+            EntityType.Builder.create(SculkSnakeEntity::new, SpawnGroup.MONSTER)
+                    .dimensions(1.0F, 0.5F)
+                    .build()
+    );
+
     public static void register() {
 
         FabricDefaultAttributeRegistry.register(SNAKE, SnakeEntity.createMobAttributes());
@@ -154,5 +163,6 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(JORMUNGANDR_HATCHLING, BossHatchlingEntity.createHatchlingAttributes());
         FabricDefaultAttributeRegistry.register(SCULK_VILLAGER, SculkVillagerEntity.createSculkVillagerAttributes());
         FabricDefaultAttributeRegistry.register(SCULK_IRON_GOLEM, SculkIronGolemEntity.createSculkIronGolemAttributes());
+        FabricDefaultAttributeRegistry.register(SCULK_SNAKE, SculkSnakeEntity.createSculkSnakeAttributes());
     }
 }

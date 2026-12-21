@@ -51,6 +51,7 @@ public class ModItems {
     public static SpawnEggItem PHARAOH_SERPENT_HATCHLING_SPAWN_EGG;
     public static SpawnEggItem JORMUNGANDR_HATCHLING_SPAWN_EGG;
     public static SpawnEggItem SCULK_VILLAGER_SPAWN_EGG;
+    public static SpawnEggItem SCULK_SNAKE_SPAWN_EGG;
     public static WardenHeadItem WARDEN_HEAD;
     public static Item PHARAOH_GOLDEN_CROWN;
     public static Item WORLD_SERPENT_SCALE;
@@ -231,6 +232,10 @@ public class ModItems {
                 new SpawnEggItem(ModEntities.SCULK_VILLAGER, 0xFF0B2428, 0xFF4DE0C8,
                         new Item.Settings()));
 
+        SCULK_SNAKE_SPAWN_EGG = register("sculk_snake_spawn_egg",
+                new SpawnEggItem(ModEntities.SCULK_SNAKE, 0xFF0B2428, 0xFF6DF2D8,
+                        new Item.Settings()));
+
         WARDEN_HEAD = register("warden_head",
                 new WardenHeadItem(ModBlocks.WARDEN_HEAD, new Item.Settings()));
 
@@ -278,6 +283,7 @@ public class ModItems {
             entries.add(PHARAOH_SERPENT_HATCHLING_SPAWN_EGG);
             entries.add(JORMUNGANDR_HATCHLING_SPAWN_EGG);
             entries.add(SCULK_VILLAGER_SPAWN_EGG);
+            entries.add(SCULK_SNAKE_SPAWN_EGG);
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(entries -> {
