@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.18-alpha - 2026-12-21
+
+### Changed
+
+- Full Sculk armor set bonus now grants immunity to both Darkness and Blindness, and refreshes Night Vision plus Resistance III (amplifier 2, 60% damage reduction) while the full set is worn.
+
 ## 0.2.17-alpha - 2026-12-21
 
 ### Changed
