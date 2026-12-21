@@ -148,5 +148,14 @@
   "block.thinity.sculk_furnace": "幽匿熔炉",
   "container.thinity.sculk_furnace": "幽匿熔炉",
   "item.thinity.diamond_ingot": "钻石锭",
-  "item.thinity.sculk_ingot": "幽匿锭"
+  "item.thinity.sculk_ingot": "幽匿锭",
+  "item.thinity.sculk_sword": "幽匿剑",
+  "item.thinity.sculk_pickaxe": "幽匿镐",
+  "item.thinity.sculk_axe": "幽匿斧",
+  "item.thinity.sculk_shovel": "幽匿锹",
+  "item.thinity.sculk_hoe": "幽匿锄",
+  "item.thinity.sculk_helmet": "幽匿头盔",
+  "item.thinity.sculk_chestplate": "幽匿胸甲",
+  "item.thinity.sculk_leggings": "幽匿护腿",
+  "item.thinity.sculk_boots": "幽匿靴子"
 }

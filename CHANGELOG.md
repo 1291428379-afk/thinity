@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.15-alpha - 2026-12-21
+
+### Added
+
+- Sculk gear set crafted from Sculk Ingots using the vanilla diamond tool/armor recipe shapes: Sculk Sword, Pickaxe, Axe, Shovel, Hoe, Helmet, Chestplate, Leggings and Boots.
+- Sculk tools: 2000 durability, 9.5 mining speed, 4 attack damage, 18 enchantability and netherite mining tier; repaired with Sculk Ingots.
+- Sculk armor: 4/9/7/4 defense, 4 toughness, 0.15 knockback resistance and 18 enchantability; repaired with Sculk Ingots. Wearing the full set grants immunity to Darkness.
+- Original sculk tool icons, recolored (from the project's own Water armor art) armor icons and armor layers.
+
 ## 0.2.14-alpha - 2026-12-21
 
 ### Added

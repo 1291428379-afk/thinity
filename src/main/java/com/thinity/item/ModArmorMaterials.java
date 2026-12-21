@@ -78,4 +78,20 @@ public final class ModArmorMaterials {
             0.0F,
             0.0F
     );
+
+    /** Sculk set: netherite+ stats and Darkness immunity when the full set is worn. */
+    public static final ArmorMaterial SCULK = new ArmorMaterial(
+            new EnumMap<>(ArmorItem.Type.class) {{
+                put(ArmorItem.Type.HELMET, 4);
+                put(ArmorItem.Type.CHESTPLATE, 9);
+                put(ArmorItem.Type.LEGGINGS, 7);
+                put(ArmorItem.Type.BOOTS, 4);
+            }},
+            18,
+            SoundEvents.ITEM_ARMOR_EQUIP_NETHERITE,
+            () -> Ingredient.ofItems(ModItems.SCULK_INGOT),
+            java.util.List.of(new ArmorMaterial.Layer(Identifier.of(Thinity.MOD_ID, "sculk"))),
+            4.0F,
+            0.15F
+    );
 }

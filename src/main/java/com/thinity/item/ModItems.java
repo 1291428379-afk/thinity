@@ -29,6 +29,15 @@ public class ModItems {
     public static ArmorItem WATER_CHESTPLATE;
     public static ArmorItem WATER_LEGGINGS;
     public static ArmorItem WATER_BOOTS;
+    public static SculkArmorItem SCULK_HELMET;
+    public static SculkArmorItem SCULK_CHESTPLATE;
+    public static SculkArmorItem SCULK_LEGGINGS;
+    public static SculkArmorItem SCULK_BOOTS;
+    public static SwordItem SCULK_SWORD;
+    public static PickaxeItem SCULK_PICKAXE;
+    public static AxeItem SCULK_AXE;
+    public static ShovelItem SCULK_SHOVEL;
+    public static HoeItem SCULK_HOE;
     public static WrittenBookItem SNAKE_GUIDE;
     public static SmithingTemplateItem SNAKE_JADE_SMITHING_TEMPLATE;
     public static SmithingTemplateItem WATER_SMITHING_TEMPLATE;
@@ -166,6 +175,30 @@ public class ModItems {
                         ArmorItem.Type.BOOTS,
                         new Item.Settings().maxDamage(ArmorItem.Type.BOOTS.getMaxDamage(25))));
 
+        SCULK_HELMET = register("sculk_helmet",
+                new SculkArmorItem(ModArmorMaterials.SCULK, ArmorItem.Type.HELMET,
+                        new Item.Settings().maxDamage(ArmorItem.Type.HELMET.getMaxDamage(40))));
+        SCULK_CHESTPLATE = register("sculk_chestplate",
+                new SculkArmorItem(ModArmorMaterials.SCULK, ArmorItem.Type.CHESTPLATE,
+                        new Item.Settings().maxDamage(ArmorItem.Type.CHESTPLATE.getMaxDamage(40))));
+        SCULK_LEGGINGS = register("sculk_leggings",
+                new SculkArmorItem(ModArmorMaterials.SCULK, ArmorItem.Type.LEGGINGS,
+                        new Item.Settings().maxDamage(ArmorItem.Type.LEGGINGS.getMaxDamage(40))));
+        SCULK_BOOTS = register("sculk_boots",
+                new SculkArmorItem(ModArmorMaterials.SCULK, ArmorItem.Type.BOOTS,
+                        new Item.Settings().maxDamage(ArmorItem.Type.BOOTS.getMaxDamage(40))));
+
+        SCULK_SWORD = register("sculk_sword",
+                new SwordItem(ModToolMaterials.SCULK, new Item.Settings()));
+        SCULK_PICKAXE = register("sculk_pickaxe",
+                new PickaxeItem(ModToolMaterials.SCULK, new Item.Settings()));
+        SCULK_AXE = register("sculk_axe",
+                new AxeItem(ModToolMaterials.SCULK, new Item.Settings()));
+        SCULK_SHOVEL = register("sculk_shovel",
+                new ShovelItem(ModToolMaterials.SCULK, new Item.Settings()));
+        SCULK_HOE = register("sculk_hoe",
+                new HoeItem(ModToolMaterials.SCULK, new Item.Settings()));
+
         // Standalone helmet; the visible crown is rendered as a player feature.
         CROWN_HELMET = register("crown_helmet",
                 new CrownHelmetItem(net.minecraft.registry.entry.RegistryEntry.of(ModArmorMaterials.CROWN),
@@ -279,6 +312,10 @@ public class ModItems {
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entries -> {
             entries.add(SNAKE_GUIDE);
+            entries.add(SCULK_PICKAXE);
+            entries.add(SCULK_AXE);
+            entries.add(SCULK_SHOVEL);
+            entries.add(SCULK_HOE);
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register(entries -> {
@@ -291,6 +328,11 @@ public class ModItems {
             entries.add(WATER_LEGGINGS);
             entries.add(WATER_BOOTS);
             entries.add(CROWN_HELMET);
+            entries.add(SCULK_SWORD);
+            entries.add(SCULK_HELMET);
+            entries.add(SCULK_CHESTPLATE);
+            entries.add(SCULK_LEGGINGS);
+            entries.add(SCULK_BOOTS);
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS).register(entries -> {

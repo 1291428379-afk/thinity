@@ -148,5 +148,14 @@
   "block.thinity.sculk_furnace": "Sculk Furnace",
   "container.thinity.sculk_furnace": "Sculk Furnace",
   "item.thinity.diamond_ingot": "Diamond Ingot",
-  "item.thinity.sculk_ingot": "Sculk Ingot"
+  "item.thinity.sculk_ingot": "Sculk Ingot",
+  "item.thinity.sculk_sword": "Sculk Sword",
+  "item.thinity.sculk_pickaxe": "Sculk Pickaxe",
+  "item.thinity.sculk_axe": "Sculk Axe",
+  "item.thinity.sculk_shovel": "Sculk Shovel",
+  "item.thinity.sculk_hoe": "Sculk Hoe",
+  "item.thinity.sculk_helmet": "Sculk Helmet",
+  "item.thinity.sculk_chestplate": "Sculk Chestplate",
+  "item.thinity.sculk_leggings": "Sculk Leggings",
+  "item.thinity.sculk_boots": "Sculk Boots"
 }

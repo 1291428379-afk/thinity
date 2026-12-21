@@ -3,6 +3,7 @@ package com.thinity;
 import com.thinity.block.ModBlocks;
 import com.thinity.effect.ModEffects;
 import com.thinity.event.CrownHelmetEvents;
+import com.thinity.event.SculkArmorEvents;
 import com.thinity.event.GuideBookEvents;
 import com.thinity.event.JormungandrSpawnEvents;
 import com.thinity.event.LightningEvents;
@@ -48,6 +49,7 @@ public class Thinity implements ModInitializer {
         ModNetworking.registerCommon();
         LightningEvents.register();
         CrownHelmetEvents.register();
+        SculkArmorEvents.register();
         WaterArmorEvents.register();
         JormungandrSpawnEvents.register();
         PharaohSpawnEvents.register();
