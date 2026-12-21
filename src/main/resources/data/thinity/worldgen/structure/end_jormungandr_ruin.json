@@ -1,6 +1,6 @@
 {
   "type": "minecraft:jigsaw",
-  "biomes": "#thinity:has_ruins",
+  "biomes": "#thinity:has_end_jormungandr_ruins",
   "step": "surface_structures",
   "terrain_adaptation": "none",
   "spawn_overrides": {
@@ -37,8 +37,8 @@
       "spawns": []
     }
   },
-  "start_pool": "thinity:ruins_start",
-  "size": 6,
+  "start_pool": "thinity:end_jormungandr_ruin_start",
+  "size": 1,
   "start_height": {
     "absolute": 0
   },

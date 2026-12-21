@@ -1,12 +1,14 @@
 {
   "structures": [
-    { "structure": "thinity:ruins1", "weight": 1 }
+    {
+      "structure": "thinity:swamp_king_cobra_temple",
+      "weight": 1
+    }
   ],
   "placement": {
     "type": "minecraft:random_spread",
-    "salt": 123456789,
     "spacing": 24,
     "separation": 8,
-    "spread_type": "linear"
+    "salt": 237847387
   }
 }

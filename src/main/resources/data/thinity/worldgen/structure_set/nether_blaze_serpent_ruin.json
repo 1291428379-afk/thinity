@@ -1,14 +1,12 @@
 {
   "structures": [
-    {
-      "structure": "thinity:ruins3",
-      "weight": 1
-    }
+    { "structure": "thinity:nether_blaze_serpent_ruin", "weight": 1 }
   ],
   "placement": {
     "type": "minecraft:random_spread",
+    "salt": 123456789,
     "spacing": 24,
     "separation": 8,
-    "salt": 237847387
+    "spread_type": "linear"
   }
 }

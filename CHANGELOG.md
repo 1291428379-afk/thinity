@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.6-alpha - 2026-12-21
+
+### Changed
+
+- Renamed structures to self-descriptive IDs so their purpose is clear at a glance:
+  - `thinity:ruins` -> `thinity:desert_pyramid_ruin`
+  - `thinity:ruins1` -> `thinity:nether_blaze_serpent_ruin`
+  - `thinity:ruins3` -> `thinity:swamp_king_cobra_temple`
+  - `thinity:pharaoh_ruin` -> `thinity:desert_pharaoh_ruin`
+  - `thinity:end_ruins` -> `thinity:end_jormungandr_ruin`
+  - Matching template pools, structure sets, biome tags, NBT templates and README references were renamed as well. Reward ruins and `underground_village` keep their existing clear IDs. Existing worlds keep already-placed blocks; new generation uses the new IDs.
+
 ## 0.2.5-alpha - 2026-12-19
 
 ### Added

@@ -5,7 +5,7 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "thinity:ruins",
+        "location": "thinity:swamp_king_cobra_temple",
         "processors": "minecraft:empty",
         "projection": "rigid"
       }
