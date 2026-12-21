@@ -1,5 +1,6 @@
 package com.thinity.screen;
 
+import com.thinity.item.ModItems;
 import com.thinity.registry.ModScreenHandlers;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.Inventory;
@@ -31,6 +32,8 @@ public class SculkFurnaceScreenHandler extends AbstractFurnaceScreenHandler {
 
     @Override
     protected boolean isSmeltable(ItemStack stack) {
-        return stack.isOf(Items.SCULK) || super.isSmeltable(stack);
+        return stack.isOf(Items.SCULK)
+                || stack.isOf(ModItems.DIAMOND_INGOT)
+                || super.isSmeltable(stack);
     }
 }

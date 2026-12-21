@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.14-alpha - 2026-12-21
+
+### Added
+
+- Sculk Ingot (`thinity:sculk_ingot`): exclusive Sculk Furnace recipe Diamond Ingot -> Sculk Ingot (100 ticks / 5 seconds at 2x speed). Only Sculk block or Echo Shard fuel works; vanilla furnaces cannot smelt it and other fuels do nothing.
+- Sculk Ingot item texture and English/Chinese names.
+
+### Changed
+
+- The Sculk Furnace input slot and GUI now accept Diamond Ingot for the exclusive conversion.
+
 ## 0.2.13-alpha - 2026-12-21
 
 ### Added

@@ -24,6 +24,7 @@ public class ModItems {
     public static Item SNAKE_JADE;
     public static Item WATER_INGOT;
     public static Item DIAMOND_INGOT;
+    public static Item SCULK_INGOT;
     public static ArmorItem WATER_HELMET;
     public static ArmorItem WATER_CHESTPLATE;
     public static ArmorItem WATER_LEGGINGS;
@@ -72,6 +73,9 @@ public class ModItems {
                 new Item(new Item.Settings()));
 
         DIAMOND_INGOT = register("diamond_ingot",
+                new Item(new Item.Settings()));
+
+        SCULK_INGOT = register("sculk_ingot",
                 new Item(new Item.Settings()));
 
         WrittenBookContentComponent guideContent = new WrittenBookContentComponent(
@@ -262,6 +266,7 @@ public class ModItems {
             entries.add(SNAKE_JADE);
             entries.add(WATER_INGOT);
             entries.add(DIAMOND_INGOT);
+            entries.add(SCULK_INGOT);
             entries.add(SNAKE_JADE_SMITHING_TEMPLATE);
             entries.add(WATER_SMITHING_TEMPLATE);
             entries.add(GROWTH_STONE);

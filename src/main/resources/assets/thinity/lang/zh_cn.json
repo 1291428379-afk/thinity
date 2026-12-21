@@ -147,5 +147,6 @@
   "item.thinity.sculk_spider_spawn_egg": "幽匿蜘蛛刷怪蛋",
   "block.thinity.sculk_furnace": "幽匿熔炉",
   "container.thinity.sculk_furnace": "幽匿熔炉",
-  "item.thinity.diamond_ingot": "钻石锭"
+  "item.thinity.diamond_ingot": "钻石锭",
+  "item.thinity.sculk_ingot": "幽匿锭"
 }

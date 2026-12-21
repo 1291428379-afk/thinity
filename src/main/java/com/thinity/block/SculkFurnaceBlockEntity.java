@@ -1,5 +1,6 @@
 package com.thinity.block;
 
+import com.thinity.item.ModItems;
 import com.thinity.registry.ModBlockEntities;
 import com.thinity.screen.SculkFurnaceScreenHandler;
 import net.minecraft.block.Block;
@@ -46,6 +47,8 @@ public class SculkFurnaceBlockEntity extends BlockEntity implements SidedInvento
 
     /** Effective cooking time after the 2x speed bonus: 100 / 2 = 50 ticks. */
     public static final int SCULK_TO_ECHO_COOK_TIME = 50;
+    /** Effective cooking time for Diamond Ingot -> Sculk Ingot at 2x speed. */
+    public static final int DIAMOND_TO_SCULK_COOK_TIME = 100;
 
     private final DefaultedList<ItemStack> inventory = DefaultedList.ofSize(3, ItemStack.EMPTY);
 
@@ -100,6 +103,10 @@ public class SculkFurnaceBlockEntity extends BlockEntity implements SidedInvento
         if (input.isOf(Items.SCULK)) {
             return new Smelt(new ItemStack(Items.ECHO_SHARD), SCULK_TO_ECHO_COOK_TIME);
         }
+        // Exclusive advanced recipe: Diamond Ingot -> Sculk Ingot.
+        if (input.isOf(ModItems.DIAMOND_INGOT)) {
+            return new Smelt(new ItemStack(ModItems.SCULK_INGOT), DIAMOND_TO_SCULK_COOK_TIME);
+        }
         var match = world.getRecipeManager().getFirstMatch(
                 RecipeType.SMELTING, new SingleStackRecipeInput(input), world);
         if (match.isEmpty()) {
@@ -132,7 +139,7 @@ public class SculkFurnaceBlockEntity extends BlockEntity implements SidedInvento
         if (stack.isEmpty()) {
             return false;
         }
-        if (stack.isOf(Items.SCULK)) {
+        if (stack.isOf(Items.SCULK) || stack.isOf(ModItems.DIAMOND_INGOT)) {
             return true;
         }
         return world != null && world.getRecipeManager()

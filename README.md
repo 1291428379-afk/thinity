@@ -4,7 +4,7 @@ Fabric mod for Minecraft 1.21.1 with a snake-themed dimension, bosses, armor and
 
 ## Version
 
-**Alpha 0.2.13** - technical alpha. Beta work is in progress on `main`.
+**Alpha 0.2.14** - technical alpha. Beta work is in progress on `main`.
 
 This is not a complete 5-boss release. See **Known Issues** below before playing.
 
@@ -22,7 +22,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 
 1. Install Fabric Loader for Minecraft 1.21.1.
 2. Put Fabric API in the `mods` folder.
-3. Put `thinity-0.2.13-alpha.jar` in the `mods` folder.
+3. Put `thinity-0.2.14-alpha.jar` in the `mods` folder.
 4. Start the game with the Fabric 1.21.1 profile.
 
 ## Current Content
@@ -45,8 +45,9 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 - Sculk Villager barter: throw Snake Jade on the ground or right-click the villager with Snake Jade (1 jade per trade). Picking up Snake Jade is its highest priority and vanilla item pickup is disabled; after 5 seconds it throws a weighted reward toward the nearest player: deepslate, sculk, emerald, iron/gold ingots, diamonds, netherite scrap/ingot, enchanted golden apples, Growth/Delay Stones, or Mending I / Unbreaking III / Looting II enchanted books.
 - Sculk Snake: a neutral, tameable GeckoLib snake that spawns in underground villages and the Deep Dark. Wild snakes guard a 6-block territory and bite with Darkness + Poison; Sonic Hiss (1s charge, 5-block radius, 4 damage, Darkness + Slowness, 8s cooldown). Feed one Snake Jade to tame: tamed snakes follow their owner, attack hostile mobs, defend their owner, heal with Snake Jade and sit/stand on an empty-hand right-click. Drops sculk, echo shards and rare Snake Jade; spawn egg included.
 - Deep Dark small mobs, forming an ecology with the snakes: Sculk Bat (flying pest; 5-block sonic screech for 2 damage + Darkness/Slowness), Sculk Crawler (swarm hunter; bite slows/darkens and hurt crawlers enrage nearby allies with Speed) and Sculk Spider (venomous ambusher; Poison + Darkness bite and a leap toward distant targets). All spawn in the Deep Dark and underground villages, have spawn eggs, and drop sculk/echo shards (spiders also drop string).
-- Sculk Furnace: upgraded general furnace. Smelts every vanilla furnace recipe at 2x speed, fueled by Sculk blocks (1600 ticks) or Echo Shards (2400 ticks). Exclusive recipe: Sculk block -> Echo Shard (2.5 seconds). Supports hoppers (top input, side fuel, bottom output), has a glowing lit front, custom GUI and can be crafted from 7 deepslate + 1 sculk + 1 echo shard.
-- Diamond Ingot: a new alloy material crafted shapelessly from 1 Iron Ingot + 1 Diamond. Reserved as a future diamond-tier crafting material.
+- Sculk Furnace: upgraded general furnace. Smelts every vanilla furnace recipe at 2x speed, fueled by Sculk blocks (1600 ticks) or Echo Shards (2400 ticks). Exclusive recipes: Sculk block -> Echo Shard (2.5 seconds) and Diamond Ingot -> Sculk Ingot (5 seconds). Supports hoppers (top input, side fuel, bottom output), has a glowing lit front, custom GUI and can be crafted from 7 deepslate + 1 sculk + 1 echo shard.
+- Diamond Ingot: a new alloy material crafted shapelessly from 1 Iron Ingot + 1 Diamond. Smelt it in a Sculk Furnace (with Sculk block or Echo Shard fuel) to make a Sculk Ingot.
+- Sculk Ingot: produced only by smelting a Diamond Ingot in a Sculk Furnace with Sculk block / Echo Shard fuel (5 seconds at 2x speed). Reserved as a future endgame crafting material.
 - Warden Head: dropped by the Warden at 10% base chance, +10% per Looting level (20% / 30% / 40%). It is a placeable block.
 - Sculk Iron Golem: build it like a vanilla iron golem using 4 Sculk blocks and a Warden Head on top. Player-built golems remember their creator, protect them and attack hostile mobs; village-natural golems are hostile to players. Both use vanilla iron-golem melee plus the Warden's sonic boom. Each underground village keeps one natural golem; it needs at least 7 living Sculk Villagers to spawn and respawns 10 minutes after disappearing (if 7 villagers are still present). Natural villagers now spawn 7-9 Sculk Villagers per village.
 - Captured-serpent chestplate:
