@@ -52,6 +52,9 @@ public class ModItems {
     public static SpawnEggItem JORMUNGANDR_HATCHLING_SPAWN_EGG;
     public static SpawnEggItem SCULK_VILLAGER_SPAWN_EGG;
     public static SpawnEggItem SCULK_SNAKE_SPAWN_EGG;
+    public static SpawnEggItem SCULK_BAT_SPAWN_EGG;
+    public static SpawnEggItem SCULK_CRAWLER_SPAWN_EGG;
+    public static SpawnEggItem SCULK_SPIDER_SPAWN_EGG;
     public static WardenHeadItem WARDEN_HEAD;
     public static Item PHARAOH_GOLDEN_CROWN;
     public static Item WORLD_SERPENT_SCALE;
@@ -236,6 +239,18 @@ public class ModItems {
                 new SpawnEggItem(ModEntities.SCULK_SNAKE, 0xFF0B2428, 0xFF6DF2D8,
                         new Item.Settings()));
 
+        SCULK_BAT_SPAWN_EGG = register("sculk_bat_spawn_egg",
+                new SpawnEggItem(ModEntities.SCULK_BAT, 0xFF0B2428, 0xFF8CF5E6,
+                        new Item.Settings()));
+
+        SCULK_CRAWLER_SPAWN_EGG = register("sculk_crawler_spawn_egg",
+                new SpawnEggItem(ModEntities.SCULK_CRAWLER, 0xFF0B2428, 0xFF5AD9C9,
+                        new Item.Settings()));
+
+        SCULK_SPIDER_SPAWN_EGG = register("sculk_spider_spawn_egg",
+                new SpawnEggItem(ModEntities.SCULK_SPIDER, 0xFF0B2428, 0xFF3FC9BE,
+                        new Item.Settings()));
+
         WARDEN_HEAD = register("warden_head",
                 new WardenHeadItem(ModBlocks.WARDEN_HEAD, new Item.Settings()));
 
@@ -284,6 +299,9 @@ public class ModItems {
             entries.add(JORMUNGANDR_HATCHLING_SPAWN_EGG);
             entries.add(SCULK_VILLAGER_SPAWN_EGG);
             entries.add(SCULK_SNAKE_SPAWN_EGG);
+            entries.add(SCULK_BAT_SPAWN_EGG);
+            entries.add(SCULK_CRAWLER_SPAWN_EGG);
+            entries.add(SCULK_SPIDER_SPAWN_EGG);
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(entries -> {

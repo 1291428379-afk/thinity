@@ -17,6 +17,9 @@ import com.thinity.entity.PharaohSerpentMinionEntity;
 import com.thinity.entity.SculkVillagerEntity;
 import com.thinity.entity.SculkIronGolemEntity;
 import com.thinity.entity.SculkSnakeEntity;
+import com.thinity.entity.SculkBatEntity;
+import com.thinity.entity.SculkCrawlerEntity;
+import com.thinity.entity.SculkSpiderEntity;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
@@ -149,6 +152,30 @@ public class ModEntities {
                     .build()
     );
 
+    public static final EntityType<SculkBatEntity> SCULK_BAT = Registry.register(
+            Registries.ENTITY_TYPE,
+            Identifier.of(Thinity.MOD_ID, "sculk_bat"),
+            EntityType.Builder.create(SculkBatEntity::new, SpawnGroup.MONSTER)
+                    .dimensions(0.5F, 0.9F)
+                    .build()
+    );
+
+    public static final EntityType<SculkCrawlerEntity> SCULK_CRAWLER = Registry.register(
+            Registries.ENTITY_TYPE,
+            Identifier.of(Thinity.MOD_ID, "sculk_crawler"),
+            EntityType.Builder.create(SculkCrawlerEntity::new, SpawnGroup.MONSTER)
+                    .dimensions(0.4F, 0.3F)
+                    .build()
+    );
+
+    public static final EntityType<SculkSpiderEntity> SCULK_SPIDER = Registry.register(
+            Registries.ENTITY_TYPE,
+            Identifier.of(Thinity.MOD_ID, "sculk_spider"),
+            EntityType.Builder.create(SculkSpiderEntity::new, SpawnGroup.MONSTER)
+                    .dimensions(1.4F, 0.9F)
+                    .build()
+    );
+
     public static void register() {
 
         FabricDefaultAttributeRegistry.register(SNAKE, SnakeEntity.createMobAttributes());
@@ -164,5 +191,8 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(SCULK_VILLAGER, SculkVillagerEntity.createSculkVillagerAttributes());
         FabricDefaultAttributeRegistry.register(SCULK_IRON_GOLEM, SculkIronGolemEntity.createSculkIronGolemAttributes());
         FabricDefaultAttributeRegistry.register(SCULK_SNAKE, SculkSnakeEntity.createSculkSnakeAttributes());
+        FabricDefaultAttributeRegistry.register(SCULK_BAT, SculkBatEntity.createSculkBatAttributes());
+        FabricDefaultAttributeRegistry.register(SCULK_CRAWLER, SculkCrawlerEntity.createSculkCrawlerAttributes());
+        FabricDefaultAttributeRegistry.register(SCULK_SPIDER, SculkSpiderEntity.createSculkSpiderAttributes());
     }
 }

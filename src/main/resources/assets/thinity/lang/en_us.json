@@ -138,5 +138,11 @@
   "item.thinity.warden_head": "Warden Head",
   "block.thinity.sculk_village_anchor": "Sculk Village Anchor",
   "entity.thinity.sculk_snake": "Sculk Snake",
-  "item.thinity.sculk_snake_spawn_egg": "Sculk Snake Spawn Egg"
+  "item.thinity.sculk_snake_spawn_egg": "Sculk Snake Spawn Egg",
+  "entity.thinity.sculk_bat": "Sculk Bat",
+  "item.thinity.sculk_bat_spawn_egg": "Sculk Bat Spawn Egg",
+  "entity.thinity.sculk_crawler": "Sculk Crawler",
+  "item.thinity.sculk_crawler_spawn_egg": "Sculk Crawler Spawn Egg",
+  "entity.thinity.sculk_spider": "Sculk Spider",
+  "item.thinity.sculk_spider_spawn_egg": "Sculk Spider Spawn Egg"
 }

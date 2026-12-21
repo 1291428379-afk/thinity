@@ -138,5 +138,11 @@
   "item.thinity.warden_head": "监守者头颅",
   "block.thinity.sculk_village_anchor": "幽匿村庄锚点",
   "entity.thinity.sculk_snake": "幽匿蛇",
-  "item.thinity.sculk_snake_spawn_egg": "幽匿蛇刷怪蛋"
+  "item.thinity.sculk_snake_spawn_egg": "幽匿蛇刷怪蛋",
+  "entity.thinity.sculk_bat": "幽匿蝠",
+  "item.thinity.sculk_bat_spawn_egg": "幽匿蝠刷怪蛋",
+  "entity.thinity.sculk_crawler": "幽匿爬虫",
+  "item.thinity.sculk_crawler_spawn_egg": "幽匿爬虫刷怪蛋",
+  "entity.thinity.sculk_spider": "幽匿蜘蛛",
+  "item.thinity.sculk_spider_spawn_egg": "幽匿蜘蛛刷怪蛋"
 }

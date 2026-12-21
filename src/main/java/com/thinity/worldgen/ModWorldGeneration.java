@@ -92,5 +92,31 @@ public class ModWorldGeneration {
                 1,
                 2
         );
+
+        // Small sculk mobs round out the Deep Dark ecology around the snakes.
+        BiomeModifications.addSpawn(
+                BiomeSelectors.includeByKey(BiomeKeys.DEEP_DARK),
+                SpawnGroup.MONSTER,
+                ModEntities.SCULK_BAT,
+                8,
+                2,
+                4
+        );
+        BiomeModifications.addSpawn(
+                BiomeSelectors.includeByKey(BiomeKeys.DEEP_DARK),
+                SpawnGroup.MONSTER,
+                ModEntities.SCULK_CRAWLER,
+                9,
+                2,
+                4
+        );
+        BiomeModifications.addSpawn(
+                BiomeSelectors.includeByKey(BiomeKeys.DEEP_DARK),
+                SpawnGroup.MONSTER,
+                ModEntities.SCULK_SPIDER,
+                5,
+                1,
+                2
+        );
     }
 }

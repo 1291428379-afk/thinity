@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.11-alpha - 2026-12-21
+
+### Added
+
+- Sculk Bat (`thinity:sculk_bat`): 8 HP flying pest that screeches at players within 6 blocks, hitting a 5-block radius for 2 damage + Darkness 4s + Slowness 2s (8-second cooldown). Spawns in the Deep Dark and underground villages; has a spawn egg.
+- Sculk Crawler (`thinity:sculk_crawler`): 10 HP silverfish-like swarm hunter; bites apply Slowness 3s + Darkness 2s and damaging one gives nearby crawlers Speed. Spawns in Deep Dark/villages with a spawn egg.
+- Sculk Spider (`thinity:sculk_spider`): 16 HP venomous ambusher; bites apply Poison 3s + Darkness 2s and it leaps toward targets 3-8 blocks away. Spawns in Deep Dark/villages with a spawn egg.
+- Loot tables for all three small mobs (sculk, echo shards, spider string).
+
+### Changed
+
+- Added the small mobs to Deep Dark biome spawns and underground village monster spawns.
+
 ## 0.2.10-alpha - 2026-12-21
 
 ### Added

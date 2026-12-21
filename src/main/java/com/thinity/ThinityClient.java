@@ -20,6 +20,9 @@ import com.thinity.client.SeaFurnaceScreen;
 import com.thinity.entity.client.SculkVillagerRenderer;
 import com.thinity.entity.client.SculkIronGolemRenderer;
 import com.thinity.entity.client.SculkSnakeRenderer;
+import com.thinity.entity.client.SculkBatRenderer;
+import com.thinity.entity.client.SculkCrawlerRenderer;
+import com.thinity.entity.client.SculkSpiderRenderer;
 import com.thinity.registry.ModScreenHandlers;
 import com.thinity.registry.ModEntities;
 import net.fabricmc.api.ClientModInitializer;
@@ -87,6 +90,9 @@ public class ThinityClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.SCULK_VILLAGER, SculkVillagerRenderer::new);
         EntityRendererRegistry.register(ModEntities.SCULK_IRON_GOLEM, SculkIronGolemRenderer::new);
         EntityRendererRegistry.register(ModEntities.SCULK_SNAKE, SculkSnakeRenderer::new);
+        EntityRendererRegistry.register(ModEntities.SCULK_BAT, SculkBatRenderer::new);
+        EntityRendererRegistry.register(ModEntities.SCULK_CRAWLER, SculkCrawlerRenderer::new);
+        EntityRendererRegistry.register(ModEntities.SCULK_SPIDER, SculkSpiderRenderer::new);
         EntityRendererRegistry.register(ModEntities.SNAKE_PHANTOM, SnakePhantomRenderer::new);
 
         EntityRendererRegistry.register(ModEntities.BLAZE_SERPENT_KING, BlazeSerpentKingRenderer::new);
