@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.9-alpha - 2026-12-21
+
+### Added
+
+- Sculk Villager barter system: throw Snake Jade on the ground or right-click the villager with Snake Jade (one jade per trade). After 5 seconds it throws a weighted barter reward toward the nearest player.
+- Barter rewards: Deepslate (20), Sculk (15), Emerald (12), Iron Ingot (10), Gold Ingot (8), Diamond (6), Netherite Scrap (5), Growth Stone (5), Delay Stone (5), Enchanted Golden Apple (3), Mending I book (2), Unbreaking III book (3), Looting II book (3), Netherite Ingot (2) - total weight 99.
+
+### Changed
+
+- Sculk Villagers now prioritise picking up Snake Jade over combat and every other behaviour; vanilla item pickup is disabled so only Snake Jade is collected.
+- Pending barter count and cooldown persist in entity NBT.
+
 ## 0.2.8-alpha - 2026-12-21
 
 ### Changed

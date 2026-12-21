@@ -1,9 +1,12 @@
 package com.thinity.entity;
 
+import com.thinity.item.ModItems;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityData;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.effect.StatusEffectInstance;
@@ -11,10 +14,17 @@ import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.ZombieEntity;
 import net.minecraft.entity.mob.ZombieVillagerEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NbtCompound;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
+import net.minecraft.util.ActionResult;
+import net.minecraft.util.Hand;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.LocalDifficulty;
+import net.minecraft.world.ServerWorldAccess;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
@@ -22,13 +32,23 @@ import org.jetbrains.annotations.Nullable;
  * A sculk-corrupted villager that haunts underground villages and the Deep Dark.
  * Its melee hits apply Darkness, and it periodically releases a short-range
  * sculk shriek that slows and blinds nearby players.
+ *
+ * <p>It also barters snake jade like a piglin: throw Snake Jade on the ground
+ * (which it always prioritises over everything else) or right-click it with
+ * Snake Jade, then wait for a weighted reward to be thrown back.</p>
  */
 public class SculkVillagerEntity extends ZombieVillagerEntity {
 
+    private static final int BARTER_TICKS = 100;
+    private static final double SNAKE_JADE_SEARCH_RADIUS = 16.0D;
+
     private int shriekCooldown = 80;
+    private int pendingBarters;
+    private int barterCooldown;
 
     public SculkVillagerEntity(EntityType<? extends ZombieVillagerEntity> entityType, World world) {
         super(entityType, world);
+        this.setCanPickUpLoot(false);
     }
 
     public static DefaultAttributeContainer.Builder createSculkVillagerAttributes() {
@@ -40,6 +60,21 @@ public class SculkVillagerEntity extends ZombieVillagerEntity {
                 .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 4.0D)
                 .add(EntityAttributes.GENERIC_ARMOR, 3.0D)
                 .add(EntityAttributes.GENERIC_FOLLOW_RANGE, 24.0D);
+    }
+
+    // Vanilla loot pickup is disabled: only Snake Jade is collected, through the
+    // dedicated high-priority pickup logic below.
+    @Override
+    public boolean canPickUpLoot() {
+        return false;
+    }
+
+    @Override
+    public EntityData initialize(ServerWorldAccess world, LocalDifficulty difficulty,
+                                 SpawnReason spawnReason, @Nullable EntityData entityData) {
+        EntityData data = super.initialize(world, difficulty, spawnReason, entityData);
+        this.setCanPickUpLoot(false);
+        return data;
     }
 
     // Sculk creatures do not burn in daylight.
@@ -62,13 +97,30 @@ public class SculkVillagerEntity extends ZombieVillagerEntity {
         return hit;
     }
 
-    // Sculk creatures do not turn on the village's natural Sculk Iron Golem.
+    // Sculk creatures do not turn on the village's natural Sculk Iron Golem,
+    // and a nearby Snake Jade always takes priority over combat targets.
     @Override
     public void setTarget(@Nullable LivingEntity target) {
         if (target instanceof SculkIronGolemEntity) {
             return;
         }
+        if (target != null && findNearbySnakeJade() != null) {
+            return;
+        }
         super.setTarget(target);
+    }
+
+    @Override
+    public ActionResult interactMob(PlayerEntity player, Hand hand) {
+        ItemStack stack = player.getStackInHand(hand);
+        if (stack.isOf(ModItems.SNAKE_JADE)) {
+            if (!getWorld().isClient) {
+                stack.decrement(1);
+                receiveSnakeJade();
+            }
+            return ActionResult.SUCCESS;
+        }
+        return super.interactMob(player, hand);
     }
 
     @Override
@@ -77,6 +129,118 @@ public class SculkVillagerEntity extends ZombieVillagerEntity {
         if (getWorld().isClient) {
             return;
         }
+        updateSnakeJadePriority();
+        updateBarter();
+        tickShriek();
+    }
+
+    /** Snake Jade pickup outranks targeting, combat and all other behaviour. */
+    private void updateSnakeJadePriority() {
+        ItemEntity jade = findNearbySnakeJade();
+        if (jade == null) {
+            return;
+        }
+        setTarget(null);
+        getLookControl().lookAt(jade, 30.0F, 30.0F);
+        if (squaredDistanceTo(jade) <= 2.5D) {
+            ItemStack stack = jade.getStack();
+            stack.decrement(1);
+            if (stack.isEmpty()) {
+                jade.discard();
+            } else {
+                jade.setStack(stack);
+            }
+            receiveSnakeJade();
+        } else {
+            getNavigation().startMovingTo(jade, 1.15D);
+        }
+    }
+
+    @Nullable
+    private ItemEntity findNearbySnakeJade() {
+        ItemEntity best = null;
+        double bestDistance = SNAKE_JADE_SEARCH_RADIUS * SNAKE_JADE_SEARCH_RADIUS;
+        for (ItemEntity item : getWorld().getEntitiesByClass(ItemEntity.class,
+                getBoundingBox().expand(SNAKE_JADE_SEARCH_RADIUS),
+                entity -> entity.isAlive() && entity.getStack().isOf(ModItems.SNAKE_JADE))) {
+            double distance = squaredDistanceTo(item);
+            if (distance < bestDistance) {
+                bestDistance = distance;
+                best = item;
+            }
+        }
+        return best;
+    }
+
+    private void receiveSnakeJade() {
+        pendingBarters++;
+        if (barterCooldown <= 0) {
+            barterCooldown = BARTER_TICKS;
+        }
+        playSound(SoundEvents.ENTITY_ITEM_PICKUP, 0.8F, 1.1F);
+        if (getWorld() instanceof ServerWorld world) {
+            world.spawnParticles(ParticleTypes.SCULK_SOUL,
+                    getX(), getEyeY(), getZ(), 12, 0.3D, 0.3D, 0.3D, 0.02D);
+        }
+    }
+
+    private void updateBarter() {
+        if (barterCooldown <= 0) {
+            return;
+        }
+        barterCooldown--;
+        if (barterCooldown > 0 || pendingBarters <= 0) {
+            return;
+        }
+        pendingBarters--;
+        throwBarterReward();
+        if (pendingBarters > 0) {
+            barterCooldown = BARTER_TICKS;
+        }
+    }
+
+    private void throwBarterReward() {
+        if (!(getWorld() instanceof ServerWorld world)) {
+            return;
+        }
+        ItemStack reward = SculkBarterLoot.roll(world, getRandom());
+        ItemEntity item = new ItemEntity(world, getX(), getEyeY() - 0.2D, getZ(), reward);
+        PlayerEntity nearest = findNearestPlayer(16.0D);
+        if (nearest != null) {
+            Vec3d direction = nearest.getPos().add(0.0D, 1.0D, 0.0D).subtract(item.getPos());
+            if (direction.lengthSquared() > 1.0E-6D) {
+                Vec3d normalized = direction.normalize();
+                item.setVelocity(normalized.x * 0.35D, 0.25D, normalized.z * 0.35D);
+            }
+        } else {
+            item.setVelocity((getRandom().nextDouble() - 0.5D) * 0.3D, 0.25D,
+                    (getRandom().nextDouble() - 0.5D) * 0.3D);
+        }
+        item.setPickupDelay(10);
+        world.spawnEntity(item);
+        world.playSound(null, getBlockPos(), SoundEvents.ENTITY_ITEM_PICKUP,
+                SoundCategory.NEUTRAL, 0.8F, 0.8F);
+        world.spawnParticles(ParticleTypes.SCULK_SOUL,
+                getX(), getEyeY(), getZ(), 10, 0.3D, 0.3D, 0.3D, 0.02D);
+    }
+
+    @Nullable
+    private PlayerEntity findNearestPlayer(double radius) {
+        PlayerEntity best = null;
+        double bestDistance = radius * radius;
+        for (PlayerEntity player : getWorld().getEntitiesByClass(PlayerEntity.class,
+                getBoundingBox().expand(radius),
+                player -> player.isAlive() && !player.isSpectator())) {
+            double distance = squaredDistanceTo(player);
+            if (distance < bestDistance) {
+                bestDistance = distance;
+                best = player;
+            }
+        }
+        return best;
+    }
+
+    private void tickShriek() {
         if (shriekCooldown > 0) {
             shriekCooldown--;
             return;
@@ -97,5 +261,20 @@ public class SculkVillagerEntity extends ZombieVillagerEntity {
                 player.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 60, 0));
             }
         }
+    }
+
+    @Override
+    public void writeCustomDataToNbt(NbtCompound nbt) {
+        super.writeCustomDataToNbt(nbt);
+        nbt.putInt("PendingBarters", pendingBarters);
+        nbt.putInt("BarterCooldown", barterCooldown);
+    }
+
+    @Override
+    public void readCustomDataFromNbt(NbtCompound nbt) {
+        super.readCustomDataFromNbt(nbt);
+        pendingBarters = nbt.getInt("PendingBarters");
+        barterCooldown = nbt.getInt("BarterCooldown");
+        setCanPickUpLoot(false);
     }
 }
