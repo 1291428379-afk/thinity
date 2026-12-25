@@ -9,9 +9,20 @@
         "effect": {
           "type": "minecraft:add",
           "value": {
-            "type": "minecraft:linear",
-            "base": 1.0,
-            "per_level_above_first": 0.8
+            "type": "minecraft:lookup",
+            "values": [
+              2.5,
+              5.0,
+              7.5,
+              10.0,
+              15.0,
+              20.0
+            ],
+            "fallback": {
+              "type": "minecraft:linear",
+              "base": 20.0,
+              "per_level_above_first": 5.0
+            }
           }
         },
         "requirements": {
@@ -26,9 +37,20 @@
         "effect": {
           "type": "minecraft:add",
           "value": {
-            "type": "minecraft:linear",
-            "base": 1.0,
-            "per_level_above_first": 0.8
+            "type": "minecraft:lookup",
+            "values": [
+              2.5,
+              5.0,
+              7.5,
+              10.0,
+              15.0,
+              20.0
+            ],
+            "fallback": {
+              "type": "minecraft:linear",
+              "base": 20.0,
+              "per_level_above_first": 5.0
+            }
           }
         },
         "requirements": {

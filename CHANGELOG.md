@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.22-alpha - 2026-12-25
+
+### Changed
+
+- Dominion Slayer now uses a per-level lookup curve: +2.5 / +5 / +7.5 / +10 / +15 / +20 damage at levels I-VI (levels I-IV add +2.5 each; levels V-VI add +5 each). Slowness IV and the damage-enchantment exclusivity remain unchanged.
+
 ## 0.2.21-alpha - 2026-12-25
 
 ### Changed
