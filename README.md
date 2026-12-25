@@ -4,7 +4,7 @@ Fabric mod for Minecraft 1.21.1 with a snake-themed dimension, bosses, armor and
 
 ## Version
 
-**Alpha 0.2.18** - technical alpha. Beta work is in progress on `main`.
+**Alpha 0.2.19** - technical alpha. Beta work is in progress on `main`.
 
 This is not a complete 5-boss release. See **Known Issues** below before playing.
 
@@ -22,7 +22,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 
 1. Install Fabric Loader for Minecraft 1.21.1.
 2. Put Fabric API in the `mods` folder.
-3. Put `thinity-0.2.18-alpha.jar` in the `mods` folder.
+3. Put `thinity-0.2.19-alpha.jar` in the `mods` folder.
 4. Start the game with the Fabric 1.21.1 profile.
 
 ## Current Content
@@ -49,6 +49,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 - Diamond Ingot: a new alloy material crafted shapelessly from 1 Iron Ingot + 1 Diamond. Smelt it in a Sculk Furnace (with Sculk block or Echo Shard fuel) to make a Sculk Ingot.
 - Sculk Ingot: produced only by smelting a Diamond Ingot in a Sculk Furnace with Sculk block / Echo Shard fuel (5 seconds at 2x speed). Used for the Sculk gear set.
 - Sculk gear set: Sculk Sword, Pickaxe, Axe, Shovel, Hoe and Helmet, Chestplate, Leggings, Boots. All use the vanilla diamond tool/armor recipe shapes; tools use Sculk Ingots for the head and Diamonds where vanilla uses sticks, while armor uses Sculk Ingots only. Tools: 2000 durability, 9.5 mining speed, +4 attack damage, 18 enchantability, netherite mining tier. Armor: 4/9/7/4 defense, 4 toughness, 0.15 knockback resistance, 18 enchantability. Both repair with Sculk Ingots. Full Sculk armor set grants immunity to Darkness and Blindness and refreshes Night Vision and Resistance III (60% damage reduction) while worn.
+- Weighted reward-room loot tables for the custom `jiangliww` structure: `thinity:chests/jiangliww_main` (Sculk vault), `thinity:chests/jiangliww_gear` (gear/forge) and `thinity:chests/jiangliww_supplies` (rare materials). Each chest uses one weighted pool and rolls a uniform 8-12 items, with rare gear/templates/heads/books at low weights.
 - Warden Head: dropped by the Warden at 10% base chance, +10% per Looting level (20% / 30% / 40%). It is a placeable block.
 - Sculk Iron Golem: build it like a vanilla iron golem using 4 Sculk blocks and a Warden Head on top. Player-built golems remember their creator, protect them and attack hostile mobs; village-natural golems are hostile to players. Both use vanilla iron-golem melee plus the Warden's sonic boom. Each underground village keeps one natural golem; it needs at least 7 living Sculk Villagers to spawn and respawns 10 minutes after disappearing (if 7 villagers are still present). Natural villagers now spawn 7-9 Sculk Villagers per village.
 - Captured-serpent chestplate:

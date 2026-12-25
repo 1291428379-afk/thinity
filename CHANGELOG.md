@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.19-alpha - 2026-12-25
+
+### Added
+
+- Three weighted reward-room loot tables for the custom `jiangliww` structure: `thinity:chests/jiangliww_main`, `thinity:chests/jiangliww_gear` and `thinity:chests/jiangliww_supplies`. Each table has a single weighted pool rolling 8-12 items; rare Sculk gear, smithing templates, Warden Head, enchanted golden apples and enchanted books have low weights, while materials are common.
+
 ## 0.2.18-alpha - 2026-12-21
 
 ### Changed
