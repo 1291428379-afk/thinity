@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.21-alpha - 2026-12-25
+
+### Changed
+
+- Dominion Slayer damage is now +1.0 at level I and rises by +0.8 per level, reaching +5.0 at level VI (instead of +15). The Slowness IV component remains.
+- Dominion Slayer uses its own `#thinity:exclusive_set/dominion_slayer` set containing Sharpness, Smite, Bane of Arthropods and the other vanilla damage enchantments, so it cannot be combined with any of them. Removed the vanilla exclusive-set tag override.
+
 ## 0.2.20-alpha - 2026-12-25
 
 ### Added
