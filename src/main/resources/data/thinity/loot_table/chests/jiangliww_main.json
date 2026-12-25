@@ -307,6 +307,17 @@
               "options": "minecraft:swift_sneak"
             }
           ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:enchant_randomly",
+              "options": "thinity:dominion_slayer"
+            }
+          ]
         }
       ]
     }

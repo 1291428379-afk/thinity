@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.20-alpha - 2026-12-25
+
+### Added
+
+- Dominion Slayer (`thinity:dominion_slayer`): new weapon enchantment with levels I-VI. Combines Smite and Bane of Arthropods: +2.5 damage per level to undead and arthropods, plus Slowness IV on arthropods (1.5s, +0.5s per level above I).
+- Supported on `#minecraft:enchantable/weapon` in the main hand, available from the enchanting table and combinable in an anvil up to level VI; joins `#minecraft:exclusive_set/damage` so it conflicts with Sharpness/Smite/Bane and other damage enchantments.
+- Low-weight Dominion Slayer enchanted book added to the `jiangliww_main` reward chest.
+
 ## 0.2.19-alpha - 2026-12-25
 
 ### Added
