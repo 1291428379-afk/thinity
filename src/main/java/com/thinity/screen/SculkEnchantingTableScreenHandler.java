@@ -212,9 +212,11 @@ public class SculkEnchantingTableScreenHandler extends ScreenHandler {
             if (!entry.isIn(EnchantmentTags.IN_ENCHANTING_TABLE)) {
                 return;
             }
-            if (enchantment.getMaxLevel() < targetLevel) {
-                return;
-            }
+            // The Sculk Enchanting Table intentionally ignores the vanilla
+            // maximum level: every eligible enchantment can be applied at the
+            // chosen tier (2-6). Other sources still enforce getMaxLevel(), so
+            // a level above the vanilla cap (especially level 6) can only be
+            // obtained here.
             if (!book && !enchantment.isSupportedItem(stack)) {
                 return;
             }

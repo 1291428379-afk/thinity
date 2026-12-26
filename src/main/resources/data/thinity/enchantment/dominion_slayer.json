@@ -104,7 +104,7 @@
     "base": 30,
     "per_level_above_first": 8
   },
-  "max_level": 6,
+  "max_level": 5,
   "min_cost": {
     "base": 8,
     "per_level_above_first": 8

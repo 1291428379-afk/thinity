@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.25-alpha - 2026-12-26
+
+### Changed
+
+- Sculk Enchanting Table now ignores the vanilla maximum level for all eligible non-treasure enchantments, allowing every enchantment in its pool to be applied at levels 2-6. Level 6 (and any level above an enchantment's normal cap) can only come from this table.
+- Dominion Slayer and Regular Slayer now have a normal maximum of V, so the vanilla enchanting table, anvil, loot and `/enchant` stay capped at V like every other enchantment. Their level VI effects are still available through the Sculk Enchanting Table.
+
 ## 0.2.24-alpha - 2026-12-26
 
 ### Added
