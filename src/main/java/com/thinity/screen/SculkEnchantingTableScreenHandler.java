@@ -22,6 +22,7 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
+import net.minecraft.text.MutableText;
 import net.minecraft.util.math.BlockPos;
 import org.jetbrains.annotations.Nullable;
 
@@ -48,6 +49,12 @@ public class SculkEnchantingTableScreenHandler extends ScreenHandler {
     public static final int TIER_COUNT = 5;
     private static final int BASE_XP_COST = 10;
     private static final int FIRST_TARGET_LEVEL = 2;
+    /** Multi-enchantment rolls start at target enchantment level 3. */
+    private static final int MULTI_ENCHANT_MIN_LEVEL = 3;
+    private static final float CHANCE_TWO = 0.60F;
+    private static final float CHANCE_THREE = 0.45F;
+    private static final float CHANCE_FOUR = 0.20F;
+    private static final float CHANCE_FIVE = 0.05F;
 
     private final Inventory inventory;
     @Nullable
@@ -168,7 +175,7 @@ public class SculkEnchantingTableScreenHandler extends ScreenHandler {
             notify(player, Text.translatable("message.thinity.sculk_enchanting_table.no_compatible", target));
             return false;
         }
-        RegistryEntry.Reference<Enchantment> chosen = pickWeighted(world, candidates);
+        int enchantCount = rollEnchantCount(world, target);
 
         player.addExperienceLevels(-xpCost);
         consumeEchoShards(player, echoCost);
@@ -179,7 +186,19 @@ public class SculkEnchantingTableScreenHandler extends ScreenHandler {
             this.inventory.setStack(0, enchantedBook);
             work = enchantedBook;
         }
-        work.addEnchantment(chosen, target);
+
+        List<RegistryEntry.Reference<Enchantment>> applied = new ArrayList<>();
+        for (int i = 0; i < enchantCount; i++) {
+            if (i > 0) {
+                candidates = findCandidates(world, work, target);
+            }
+            if (candidates.isEmpty()) {
+                break;
+            }
+            RegistryEntry.Reference<Enchantment> chosen = pickWeighted(world, candidates);
+            work.addEnchantment(chosen, target);
+            applied.add(chosen);
+        }
         this.inventory.markDirty();
         this.sendContentUpdates();
 
@@ -193,9 +212,42 @@ public class SculkEnchantingTableScreenHandler extends ScreenHandler {
                 pos.getX() + 0.5D, pos.getY() + 1.2D, pos.getZ() + 0.5D,
                 24, 0.6D, 0.5D, 0.6D, 0.4D);
 
+        MutableText names = Text.empty();
+        for (int i = 0; i < applied.size(); i++) {
+            if (i > 0) {
+                names.append(Text.literal(" + "));
+            }
+            names.append(Enchantment.getName(applied.get(i), target));
+        }
         notify(player, Text.translatable("message.thinity.sculk_enchanting_table.success",
-                Enchantment.getName(chosen, target), xpCost, echoCost));
+                names, xpCost, echoCost));
         return true;
+    }
+
+    /**
+     * Level 2 rolls a single enchantment. From target level 3 onward:
+     * 40% -> 1, 15% -> 2, 25% -> 3, 15% -> 4, 5% -> 5 enchantments
+     * (equivalently: 60% at least 2, 45% at least 3, 20% at least 4,
+     * 5% at least 5).
+     */
+    private static int rollEnchantCount(ServerWorld world, int targetLevel) {
+        if (targetLevel < MULTI_ENCHANT_MIN_LEVEL) {
+            return 1;
+        }
+        float roll = world.getRandom().nextFloat();
+        if (roll < CHANCE_FIVE) {
+            return 5;
+        }
+        if (roll < CHANCE_FOUR) {
+            return 4;
+        }
+        if (roll < CHANCE_THREE) {
+            return 3;
+        }
+        if (roll < CHANCE_TWO) {
+            return 2;
+        }
+        return 1;
     }
 
     private static List<RegistryEntry.Reference<Enchantment>> findCandidates(ServerWorld world,

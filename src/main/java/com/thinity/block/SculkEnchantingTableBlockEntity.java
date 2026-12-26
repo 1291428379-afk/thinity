@@ -36,7 +36,11 @@ public class SculkEnchantingTableBlockEntity extends BlockEntity
         if (stack.isEmpty()) {
             return false;
         }
-        if (stack.isOf(Items.BOOK) || stack.isOf(Items.ENCHANTED_BOOK)) {
+        if (stack.isOf(Items.BOOK)) {
+            // One plain book at a time: it becomes a single enchanted book.
+            return stack.getCount() == 1;
+        }
+        if (stack.isOf(Items.ENCHANTED_BOOK)) {
             return true;
         }
         return stack.isEnchantable() || EnchantmentHelper.canHaveEnchantments(stack);

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.26-alpha - 2026-12-26
+
+### Changed
+
+- Sculk Enchanting Table multi-enchantment rolls: starting at target enchantment level 3 (the 20 levels + 2 Echo Shards tier), one activation adds 1-5 enchantments with 60% chance of at least 2, 45% at least 3, 20% at least 4 and 5% at least 5 (effective distribution: 40% / 15% / 25% / 15% / 5% for 1-5 enchantments). All added enchantments use the selected tier level and remain subject to item support, existing enchantments, duplicates and exclusive sets; unavailable slots simply stop at the number of compatible enchantments.
+
 ## 0.2.25-alpha - 2026-12-26
 
 ### Changed
