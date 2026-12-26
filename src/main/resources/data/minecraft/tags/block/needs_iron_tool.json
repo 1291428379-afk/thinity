@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "thinity:water_ore"
+    "thinity:water_ore",
+    "thinity:sculk_ingot_block",
+    "thinity:sculk_enchanting_table"
   ]
 }

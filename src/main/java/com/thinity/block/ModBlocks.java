@@ -40,6 +40,8 @@ public class ModBlocks {
     public static Block SCULK_VILLAGE_ANCHOR;
     // Upgraded general furnace with sculk fuel and 2x speed.
     public static Block SCULK_FURNACE;
+    public static Block SCULK_INGOT_BLOCK;
+    public static Block SCULK_ENCHANTING_TABLE;
 
     public static void registerModBlocks() {
 
@@ -136,6 +138,25 @@ public class ModBlocks {
                 )
         );
 
+        SCULK_INGOT_BLOCK = registerBlock("sculk_ingot_block",
+                new Block(AbstractBlock.Settings.create()
+                        .mapColor(MapColor.DARK_AQUA)
+                        .requiresTool()
+                        .strength(5.0F, 6.0F)
+                        .sounds(BlockSoundGroup.METAL)
+                )
+        );
+
+        SCULK_ENCHANTING_TABLE = registerBlock("sculk_enchanting_table",
+                new SculkEnchantingTableBlock(AbstractBlock.Settings.create()
+                        .mapColor(MapColor.DARK_AQUA)
+                        .requiresTool()
+                        .strength(3.5F, 4.0F)
+                        .luminance(state -> 7)
+                        .sounds(BlockSoundGroup.STONE)
+                )
+        );
+
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(entries -> {
             entries.add(SNAKE_BONE_BLOCK);
             entries.add(SNAKE_GRASS_BLOCK);
@@ -143,11 +164,13 @@ public class ModBlocks {
             entries.add(WATER_ORE);
             entries.add(SEA_FURNACE);
             entries.add(SCULK_FURNACE);
+            entries.add(SCULK_ENCHANTING_TABLE);
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(entries -> {
             entries.add(SNAKE_BONE_BLOCK);
             entries.add(SNAKE_JADE_ORE);
+            entries.add(SCULK_INGOT_BLOCK);
         });
 
     }

@@ -159,5 +159,15 @@
   "item.thinity.sculk_leggings": "Sculk Leggings",
   "item.thinity.sculk_boots": "Sculk Boots",
   "enchantment.thinity.dominion_slayer": "Dominion Slayer",
-  "enchantment.thinity.regular_slayer": "Regular Slayer"
+  "enchantment.thinity.regular_slayer": "Regular Slayer",
+  "block.thinity.sculk_ingot_block": "Sculk Ingot Block",
+  "block.thinity.sculk_enchanting_table": "Sculk Enchanting Table",
+  "container.thinity.sculk_enchanting_table": "Sculk Enchanting Table",
+  "screen.thinity.sculk_enchanting_table.option": "%s · %s Lv · %s Shard",
+  "message.thinity.sculk_enchanting_table.no_item": "Place an item in the table first.",
+  "message.thinity.sculk_enchanting_table.invalid_item": "This item cannot be enchanted.",
+  "message.thinity.sculk_enchanting_table.not_enough_levels": "Not enough experience: need %s levels.",
+  "message.thinity.sculk_enchanting_table.not_enough_shards": "Not enough Echo Shards: need %s.",
+  "message.thinity.sculk_enchanting_table.no_compatible": "No compatible level-%s enchantment is available for this item.",
+  "message.thinity.sculk_enchanting_table.success": "Enchanted: %s (cost: %s levels + %s Echo Shards)"
 }

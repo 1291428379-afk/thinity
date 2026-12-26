@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.24-alpha - 2026-12-26
+
+### Added
+
+- Sculk Ingot Block (`thinity:sculk_ingot_block`): 3x3 Sculk Ingots -> block, plus a shapeless reverse recipe back to 9 ingots.
+- Sculk Enchanting Table (`thinity:sculk_enchanting_table`): custom station shaped like the vanilla enchanting table recipe, with 4 Sculk Ingot Blocks replacing obsidian, 2 diamonds and 1 book.
+- Sculk Enchanting Table GUI with five tier buttons: 10 levels + 1 Echo Shard -> level 2; 20 + 2 -> level 3; 30 + 3 -> level 4; 40 + 4 -> level 5; 50 + 5 -> level 6. Echo Shards are consumed from the player's inventory. Each tier picks a random compatible non-treasure enchantment at that exact level (weighted by enchantment weight), respecting existing enchantments, max levels and exclusive sets; plain books become enchanted books. The screen shows the player's Echo Shard count and the table has its own block entity, block model, textures, loot tables and recipes.
+- Both custom slayer enchantments added to `#minecraft:in_enchanting_table` so they are part of the enchanting pool.
+
 ## 0.2.23-alpha - 2026-12-26
 
 ### Added

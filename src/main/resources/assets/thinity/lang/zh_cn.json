@@ -159,5 +159,15 @@
   "item.thinity.sculk_leggings": "幽匿护腿",
   "item.thinity.sculk_boots": "幽匿靴子",
   "enchantment.thinity.dominion_slayer": "克制杀手",
-  "enchantment.thinity.regular_slayer": "常规杀手"
+  "enchantment.thinity.regular_slayer": "常规杀手",
+  "block.thinity.sculk_ingot_block": "幽匿锭块",
+  "block.thinity.sculk_enchanting_table": "幽匿附魔台",
+  "container.thinity.sculk_enchanting_table": "幽匿附魔台",
+  "screen.thinity.sculk_enchanting_table.option": "%s · %s级 · %s碎片",
+  "message.thinity.sculk_enchanting_table.no_item": "请先放入要附魔的物品。",
+  "message.thinity.sculk_enchanting_table.invalid_item": "这个物品不能被附魔。",
+  "message.thinity.sculk_enchanting_table.not_enough_levels": "经验等级不足：需要 %s 级。",
+  "message.thinity.sculk_enchanting_table.not_enough_shards": "回响碎片不足：需要 %s 个。",
+  "message.thinity.sculk_enchanting_table.no_compatible": "没有适合该物品的 %s 级附魔。",
+  "message.thinity.sculk_enchanting_table.success": "附魔成功：%s（消耗 %s 级经验 + %s 个回响碎片）。"
 }

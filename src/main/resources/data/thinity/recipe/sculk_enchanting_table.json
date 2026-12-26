@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "DSD",
+    "SSS"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:book"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "S": {
+      "item": "thinity:sculk_ingot_block"
+    }
+  },
+  "result": {
+    "id": "thinity:sculk_enchanting_table",
+    "count": 1
+  }
+}

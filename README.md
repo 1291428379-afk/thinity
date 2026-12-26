@@ -4,7 +4,7 @@ Fabric mod for Minecraft 1.21.1 with a snake-themed dimension, bosses, armor and
 
 ## Version
 
-**Alpha 0.2.23** - technical alpha. Beta work is in progress on `main`.
+**Alpha 0.2.24** - technical alpha. Beta work is in progress on `main`.
 
 This is not a complete 5-boss release. See **Known Issues** below before playing.
 
@@ -22,7 +22,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 
 1. Install Fabric Loader for Minecraft 1.21.1.
 2. Put Fabric API in the `mods` folder.
-3. Put `thinity-0.2.23-alpha.jar` in the `mods` folder.
+3. Put `thinity-0.2.24-alpha.jar` in the `mods` folder.
 4. Start the game with the Fabric 1.21.1 profile.
 
 ## Current Content
@@ -52,6 +52,8 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 - Weighted reward-room loot tables for the custom `jiangliww` structure: `thinity:chests/jiangliww_main` (Sculk vault), `thinity:chests/jiangliww_gear` (gear/forge) and `thinity:chests/jiangliww_supplies` (rare materials). Each chest uses one weighted pool and rolls a uniform 8-12 items, with rare gear/templates/heads/books at low weights.
 - Dominion Slayer (`thinity:dominion_slayer`): main-hand weapon enchantment with levels I-VI. Combines Smite and Bane of Arthropods: damage against undead and arthropods is +2.5 at I, +5 at II, +7.5 at III, +10 at IV, +15 at V and +20 at VI (first four levels +2.5 per level, levels V-VI +5 per level), plus Bane's Slowness IV on arthropods. It is mutually exclusive with Sharpness, Smite, Bane of Arthropods, Regular Slayer and the other damage enchantments, so no second damage enchantment can be added. It can come from the enchanting table, be combined in an anvil up to level VI, and is a low-weight enchanted book in the `jiangliww_main` chest.
 - Regular Slayer (`thinity:regular_slayer`): main-hand weapon enchantment with levels I-VI. Deals extra damage to living mobs that are neither undead nor arthropods: +3 at I, +6 at II, +9 at III, +12 at IV, +18 at V and +24 at VI (levels I-IV add +3 per level, levels V-VI add +6 per level). Player targets are excluded, and undead/arthropods get no bonus. Mutually exclusive with Dominion Slayer, Sharpness, Smite, Bane of Arthropods and other damage enchantments; available from the enchanting table and anvil, and a low-weight enchanted book in the `jiangliww_gear` chest.
+- Sculk Ingot Block: 9 Sculk Ingots craft into a storage block (and back into 9 ingots). It replaces obsidian in the enchanting-table recipe.
+- Sculk Enchanting Table: crafted with 1 book, 2 diamonds and 4 Sculk Ingot Blocks in the vanilla enchanting-table shape. It consumes experience levels and Echo Shards instead of lapis, with five choices: (10 levels + 1 shard) -> level 2, (20 + 2) -> level 3, (30 + 3) -> level 4, (40 + 4) -> level 5, (50 + 5) -> level 6. Each click picks a random compatible non-treasure enchantment (weighted by enchantment weight) at that exact level, including the two custom slayers; existing enchantments, exclusive sets and max levels are respected, so level 6 is only available for the two slayers. Echo Shards are consumed from the player's inventory; plain books become enchanted books. The two slayer enchantments were also added to `#minecraft:in_enchanting_table`.
 - Warden Head: dropped by the Warden at 10% base chance, +10% per Looting level (20% / 30% / 40%). It is a placeable block.
 - Sculk Iron Golem: build it like a vanilla iron golem using 4 Sculk blocks and a Warden Head on top. Player-built golems remember their creator, protect them and attack hostile mobs; village-natural golems are hostile to players. Both use vanilla iron-golem melee plus the Warden's sonic boom. Each underground village keeps one natural golem; it needs at least 7 living Sculk Villagers to spawn and respawns 10 minutes after disappearing (if 7 villagers are still present). Natural villagers now spawn 7-9 Sculk Villagers per village.
 - Captured-serpent chestplate:

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "SSS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "thinity:sculk_ingot"
+    }
+  },
+  "result": {
+    "id": "thinity:sculk_ingot_block",
+    "count": 1
+  }
+}

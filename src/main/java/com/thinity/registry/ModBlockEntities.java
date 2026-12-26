@@ -6,6 +6,7 @@ import com.thinity.block.ModBlocks;
 import com.thinity.block.SeaFurnaceBlockEntity;
 import com.thinity.block.SculkVillageAnchorBlockEntity;
 import com.thinity.block.SculkFurnaceBlockEntity;
+import com.thinity.block.SculkEnchantingTableBlockEntity;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
@@ -37,6 +38,12 @@ public final class ModBlockEntities {
                     Identifier.of(Thinity.MOD_ID, "sculk_furnace"),
                     BlockEntityType.Builder.create(SculkFurnaceBlockEntity::new,
                             ModBlocks.SCULK_FURNACE).build());
+
+    public static final BlockEntityType<SculkEnchantingTableBlockEntity> SCULK_ENCHANTING_TABLE =
+            Registry.register(Registries.BLOCK_ENTITY_TYPE,
+                    Identifier.of(Thinity.MOD_ID, "sculk_enchanting_table"),
+                    BlockEntityType.Builder.create(SculkEnchantingTableBlockEntity::new,
+                            ModBlocks.SCULK_ENCHANTING_TABLE).build());
 
     private ModBlockEntities() {
     }

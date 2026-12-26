@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "thinity:block/sculk_ingot_block"
+    }
+  }
+}

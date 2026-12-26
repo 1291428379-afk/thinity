@@ -18,6 +18,7 @@ import com.thinity.network.SerpentSkillPayload;
 import com.thinity.client.SerpentHud;
 import com.thinity.client.SeaFurnaceScreen;
 import com.thinity.client.SculkFurnaceScreen;
+import com.thinity.client.SculkEnchantingTableScreen;
 import com.thinity.entity.client.SculkVillagerRenderer;
 import com.thinity.entity.client.SculkIronGolemRenderer;
 import com.thinity.entity.client.SculkSnakeRenderer;
@@ -87,6 +88,7 @@ public class ThinityClient implements ClientModInitializer {
         HudRenderCallback.EVENT.register(new SerpentHud());
         HandledScreens.register(ModScreenHandlers.SEA_FURNACE, SeaFurnaceScreen::new);
         HandledScreens.register(ModScreenHandlers.SCULK_FURNACE, SculkFurnaceScreen::new);
+        HandledScreens.register(ModScreenHandlers.SCULK_ENCHANTING_TABLE, SculkEnchantingTableScreen::new);
 
         EntityRendererRegistry.register(ModEntities.SNAKE, SnakeRenderer::new);
         EntityRendererRegistry.register(ModEntities.SCULK_VILLAGER, SculkVillagerRenderer::new);

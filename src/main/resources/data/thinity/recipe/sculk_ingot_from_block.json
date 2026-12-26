@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "thinity:sculk_ingot_block"
+    }
+  ],
+  "result": {
+    "id": "thinity:sculk_ingot",
+    "count": 9
+  }
+}
