@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "thinity:dominion_slayer",
+    "thinity:regular_slayer",
     "minecraft:sharpness",
     "minecraft:smite",
     "minecraft:bane_of_arthropods",

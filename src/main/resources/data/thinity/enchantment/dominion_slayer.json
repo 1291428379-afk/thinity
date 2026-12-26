@@ -99,7 +99,7 @@
       }
     ]
   },
-  "exclusive_set": "#thinity:exclusive_set/dominion_slayer",
+  "exclusive_set": "#thinity:exclusive_set/slayer",
   "max_cost": {
     "base": 30,
     "per_level_above_first": 8

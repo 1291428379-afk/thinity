@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.23-alpha - 2026-12-26
+
+### Added
+
+- Regular Slayer (`thinity:regular_slayer`): weapon enchantment with levels I-VI. Deals +3 / +6 / +9 / +12 / +18 / +24 damage to living targets that are neither undead nor arthropods (levels I-IV add +3 each, levels V-VI add +6 each); players are excluded and undead/arthropods receive no bonus.
+- Regular Slayer and Dominion Slayer now share `#thinity:exclusive_set/slayer`, which also contains Sharpness, Smite, Bane of Arthropods, Impaling, Density and Breach, so the two slayer enchants cannot stack with each other or with vanilla damage enchantments.
+- Low-weight Regular Slayer enchanted book added to the `jiangliww_gear` reward chest.
+
 ## 0.2.22-alpha - 2026-12-25
 
 ### Changed
