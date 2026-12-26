@@ -49,8 +49,8 @@ public class SculkEnchantingTableScreenHandler extends ScreenHandler {
     public static final int TIER_COUNT = 5;
     private static final int BASE_XP_COST = 10;
     private static final int FIRST_TARGET_LEVEL = 2;
-    /** Multi-enchantment rolls start at target enchantment level 3. */
-    private static final int MULTI_ENCHANT_MIN_LEVEL = 3;
+    /** Multi-enchantment rolls start at the third option (30 levels + 3 shards -> level 4). */
+    private static final int MULTI_ENCHANT_MIN_LEVEL = 4;
     private static final float CHANCE_TWO = 0.60F;
     private static final float CHANCE_THREE = 0.45F;
     private static final float CHANCE_FOUR = 0.20F;
@@ -225,7 +225,8 @@ public class SculkEnchantingTableScreenHandler extends ScreenHandler {
     }
 
     /**
-     * Level 2 rolls a single enchantment. From target level 3 onward:
+     * First two options (levels 2-3) roll a single enchantment. From the third
+     * option (30 levels + 3 shards -> level 4) onward:
      * 40% -> 1, 15% -> 2, 25% -> 3, 15% -> 4, 5% -> 5 enchantments
      * (equivalently: 60% at least 2, 45% at least 3, 20% at least 4,
      * 5% at least 5).

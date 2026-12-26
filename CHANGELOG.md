@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.27-alpha - 2026-12-26
+
+### Changed
+
+- Multi-enchantment rolls now start at the third option (30 levels + 3 Echo Shards -> level 4 enchantment) instead of enchantment level 3. The first two options (level 2 and level 3) always give a single enchantment; options 3-5 use the 60%/45%/20%/5% multi-enchantment chances.
+
 ## 0.2.26-alpha - 2026-12-26
 
 ### Changed
