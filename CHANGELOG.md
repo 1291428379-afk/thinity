@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.28-alpha - 2026-12-27
+
+### Added
+
+- Sculk Anvil (`thinity:sculk_anvil`): crafted with 3 Sculk Ingot Blocks + 4 Sculk Ingots using the vanilla anvil pattern. Keeps vanilla anvil combining/repair/rename, XP costs and GUI, but never chips or breaks.
+- Sculk Anvil menu preserves pre-existing level VI enchantments from inputs (level VI book onto gear, 6+5, 6+6 -> VI) while 5+5 remains capped at V, so level VI still only originates from the Sculk Enchanting Table. Includes custom anvil block/texture/model, loot table, recipe and bilingual names.
+
 ## 0.2.27-alpha - 2026-12-26
 
 ### Changed

@@ -42,6 +42,7 @@ public class ModBlocks {
     public static Block SCULK_FURNACE;
     public static Block SCULK_INGOT_BLOCK;
     public static Block SCULK_ENCHANTING_TABLE;
+    public static Block SCULK_ANVIL;
 
     public static void registerModBlocks() {
 
@@ -157,6 +158,15 @@ public class ModBlocks {
                 )
         );
 
+        SCULK_ANVIL = registerBlock("sculk_anvil",
+                new SculkAnvilBlock(AbstractBlock.Settings.create()
+                        .mapColor(MapColor.DARK_AQUA)
+                        .requiresTool()
+                        .strength(5.0F, 6.0F)
+                        .sounds(BlockSoundGroup.ANVIL)
+                )
+        );
+
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(entries -> {
             entries.add(SNAKE_BONE_BLOCK);
             entries.add(SNAKE_GRASS_BLOCK);
@@ -165,6 +175,7 @@ public class ModBlocks {
             entries.add(SEA_FURNACE);
             entries.add(SCULK_FURNACE);
             entries.add(SCULK_ENCHANTING_TABLE);
+            entries.add(SCULK_ANVIL);
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(entries -> {

@@ -169,5 +169,7 @@
   "message.thinity.sculk_enchanting_table.not_enough_levels": "经验等级不足：需要 %s 级。",
   "message.thinity.sculk_enchanting_table.not_enough_shards": "回响碎片不足：需要 %s 个。",
   "message.thinity.sculk_enchanting_table.no_compatible": "没有适合该物品的 %s 级附魔。",
-  "message.thinity.sculk_enchanting_table.success": "附魔成功：%s（消耗 %s 级经验 + %s 个回响碎片）。"
+  "message.thinity.sculk_enchanting_table.success": "附魔成功：%s（消耗 %s 级经验 + %s 个回响碎片）。",
+  "block.thinity.sculk_anvil": "幽匿铁砧",
+  "container.thinity.sculk_anvil": "幽匿铁砧"
 }

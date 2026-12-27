@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    " i ",
+    "iii"
+  ],
+  "key": {
+    "I": {
+      "item": "thinity:sculk_ingot_block"
+    },
+    "i": {
+      "item": "thinity:sculk_ingot"
+    }
+  },
+  "result": {
+    "id": "thinity:sculk_anvil",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "thinity:block/sculk_anvil",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "thinity:block/sculk_anvil",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "thinity:block/sculk_anvil"
+    },
+    "facing=west": {
+      "model": "thinity:block/sculk_anvil",
+      "y": 90
+    }
+  }
+}

@@ -4,7 +4,7 @@ Fabric mod for Minecraft 1.21.1 with a snake-themed dimension, bosses, armor and
 
 ## Version
 
-**Alpha 0.2.27** - technical alpha. Beta work is in progress on `main`.
+**Alpha 0.2.28** - technical alpha. Beta work is in progress on `main`.
 
 This is not a complete 5-boss release. See **Known Issues** below before playing.
 
@@ -22,7 +22,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 
 1. Install Fabric Loader for Minecraft 1.21.1.
 2. Put Fabric API in the `mods` folder.
-3. Put `thinity-0.2.27-alpha.jar` in the `mods` folder.
+3. Put `thinity-0.2.28-alpha.jar` in the `mods` folder.
 4. Start the game with the Fabric 1.21.1 profile.
 
 ## Current Content
@@ -54,6 +54,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 - Regular Slayer (`thinity:regular_slayer`): main-hand weapon enchantment with levels I-VI. Deals extra damage to living mobs that are neither undead nor arthropods: +3 at I, +6 at II, +9 at III, +12 at IV, +18 at V and +24 at VI (levels I-IV add +3 per level, levels V-VI add +6 per level). Player targets are excluded, and undead/arthropods get no bonus. Mutually exclusive with Dominion Slayer, Sharpness, Smite, Bane of Arthropods and other damage enchantments. Normal sources cap it at V; level VI comes from the Sculk Enchanting Table. A low-weight enchanted book is in the `jiangliww_gear` chest.
 - Sculk Ingot Block: 9 Sculk Ingots craft into a storage block (and back into 9 ingots). It replaces obsidian in the enchanting-table recipe.
 - Sculk Enchanting Table: crafted with 1 book, 2 diamonds and 4 Sculk Ingot Blocks in the vanilla enchanting-table shape. It consumes experience levels and Echo Shards instead of lapis, with five choices: (10 levels + 1 shard) -> level 2, (20 + 2) -> level 3, (30 + 3) -> level 4, (40 + 4) -> level 5, (50 + 5) -> level 6. Each click picks a random compatible non-treasure enchantment (weighted by enchantment weight) at that exact level. The table deliberately ignores the normal maximum level, so every eligible enchantment can be applied at levels 2-6; level 6 (and levels above an enchantment's vanilla cap) can only be obtained here. From the third option onward (30 levels + 3 shards -> level 4, and above), one activation can add multiple enchantments: 60% chance of at least 2, 45% at least 3, 20% at least 4, 5% at least 5 (effective distribution: 1 = 40%, 2 = 15%, 3 = 25%, 4 = 15%, 5 = 5%). The first two options (levels 2 and 3) always give a single enchantment. Every added enchantment uses the selected tier level and follows the same compatibility/exclusive-set rules. Existing enchantments and exclusive sets are respected. Echo Shards are consumed from the player's inventory; plain books become enchanted books. The two slayer enchantments were also added to `#minecraft:in_enchanting_table`; their normal maximum outside the table is V.
+- Sculk Anvil: crafted with 3 Sculk Ingot Blocks and 4 Sculk Ingots in the vanilla anvil shape. It has the full vanilla anvil behavior (combine, repair, rename, vanilla XP costs and GUI), but it never chips or breaks and is not part of `#minecraft:anvil`. Its menu preserves level VI enchantments that already exist on an input (6 + 5 -> 6, 6 + 6 -> 6, applying a level VI book -> VI) instead of letting vanilla clamp them to V. Two level V enchantments still produce only V, so level VI continues to come exclusively from the Sculk Enchanting Table.
 - Warden Head: dropped by the Warden at 10% base chance, +10% per Looting level (20% / 30% / 40%). It is a placeable block.
 - Sculk Iron Golem: build it like a vanilla iron golem using 4 Sculk blocks and a Warden Head on top. Player-built golems remember their creator, protect them and attack hostile mobs; village-natural golems are hostile to players. Both use vanilla iron-golem melee plus the Warden's sonic boom. Each underground village keeps one natural golem; it needs at least 7 living Sculk Villagers to spawn and respawns 10 minutes after disappearing (if 7 villagers are still present). Natural villagers now spawn 7-9 Sculk Villagers per village.
 - Captured-serpent chestplate:
