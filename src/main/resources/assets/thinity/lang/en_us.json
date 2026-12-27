@@ -171,5 +171,8 @@
   "message.thinity.sculk_enchanting_table.no_compatible": "No compatible level-%s enchantment is available for this item.",
   "message.thinity.sculk_enchanting_table.success": "Enchanted: %s (cost: %s levels + %s Echo Shards)",
   "block.thinity.sculk_anvil": "Sculk Anvil",
-  "container.thinity.sculk_anvil": "Sculk Anvil"
+  "container.thinity.sculk_anvil": "Sculk Anvil",
+  "item.thinity.sculk_experience": "Sculk Experience",
+  "screen.thinity.sculk_anvil.sculk_experience": "Sculk Experience",
+  "screen.thinity.sculk_anvil.need_experience": "Need Sculk Experience: %s"
 }

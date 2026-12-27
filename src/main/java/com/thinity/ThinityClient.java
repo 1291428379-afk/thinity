@@ -19,6 +19,8 @@ import com.thinity.client.SerpentHud;
 import com.thinity.client.SeaFurnaceScreen;
 import com.thinity.client.SculkFurnaceScreen;
 import com.thinity.client.SculkEnchantingTableScreen;
+import com.thinity.client.SculkAnvilScreen;
+import com.thinity.screen.SculkAnvilScreenHandler;
 import com.thinity.entity.client.SculkVillagerRenderer;
 import com.thinity.entity.client.SculkIronGolemRenderer;
 import com.thinity.entity.client.SculkSnakeRenderer;
@@ -89,6 +91,7 @@ public class ThinityClient implements ClientModInitializer {
         HandledScreens.register(ModScreenHandlers.SEA_FURNACE, SeaFurnaceScreen::new);
         HandledScreens.register(ModScreenHandlers.SCULK_FURNACE, SculkFurnaceScreen::new);
         HandledScreens.register(ModScreenHandlers.SCULK_ENCHANTING_TABLE, SculkEnchantingTableScreen::new);
+        registerSculkAnvilScreen();
 
         EntityRendererRegistry.register(ModEntities.SNAKE, SnakeRenderer::new);
         EntityRendererRegistry.register(ModEntities.SCULK_VILLAGER, SculkVillagerRenderer::new);
@@ -131,5 +134,21 @@ public class ThinityClient implements ClientModInitializer {
                 registrationHelper.register(new CrownHelmetFeatureRenderer(playerRenderer));
             }
         });
+    }
+
+    /**
+     * AnvilScreen is generically bound to the vanilla AnvilScreenHandler, but
+     * our screen only extends it to draw the extra Sculk Experience slot and
+     * to suppress the Too Expensive message. Register the custom screen
+     * handler type with a deliberately raw provider so the same screen can be
+     * used for the SculkAnvilScreenHandler subclass at runtime.
+     */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static void registerSculkAnvilScreen() {
+        HandledScreens.register((net.minecraft.screen.ScreenHandlerType) ModScreenHandlers.SCULK_ANVIL,
+                (HandledScreens.Provider) (handler, inventory, title) ->
+                        new SculkAnvilScreen((SculkAnvilScreenHandler) handler,
+                                (net.minecraft.entity.player.PlayerInventory) inventory,
+                                (net.minecraft.text.Text) title));
     }
 }

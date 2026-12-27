@@ -25,6 +25,7 @@ public class ModItems {
     public static Item WATER_INGOT;
     public static Item DIAMOND_INGOT;
     public static Item SCULK_INGOT;
+    public static Item SCULK_EXPERIENCE;
     public static ArmorItem WATER_HELMET;
     public static ArmorItem WATER_CHESTPLATE;
     public static ArmorItem WATER_LEGGINGS;
@@ -86,6 +87,9 @@ public class ModItems {
 
         SCULK_INGOT = register("sculk_ingot",
                 new Item(new Item.Settings()));
+
+        SCULK_EXPERIENCE = register("sculk_experience",
+                new Item(new Item.Settings().maxCount(16)));
 
         WrittenBookContentComponent guideContent = new WrittenBookContentComponent(
                 RawFilteredPair.of("Snake Realm Guide"),
@@ -300,6 +304,7 @@ public class ModItems {
             entries.add(WATER_INGOT);
             entries.add(DIAMOND_INGOT);
             entries.add(SCULK_INGOT);
+            entries.add(SCULK_EXPERIENCE);
             entries.add(SNAKE_JADE_SMITHING_TEMPLATE);
             entries.add(WATER_SMITHING_TEMPLATE);
             entries.add(GROWTH_STONE);

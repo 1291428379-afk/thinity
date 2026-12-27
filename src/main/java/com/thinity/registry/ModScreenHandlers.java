@@ -4,6 +4,7 @@ import com.thinity.Thinity;
 import com.thinity.screen.SeaFurnaceScreenHandler;
 import com.thinity.screen.SculkFurnaceScreenHandler;
 import com.thinity.screen.SculkEnchantingTableScreenHandler;
+import com.thinity.screen.SculkAnvilScreenHandler;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.resource.featuretoggle.FeatureFlags;
@@ -27,6 +28,11 @@ public final class ModScreenHandlers {
             Registry.register(Registries.SCREEN_HANDLER,
                     Identifier.of(Thinity.MOD_ID, "sculk_enchanting_table"),
                     new ScreenHandlerType<>(SculkEnchantingTableScreenHandler::new, FeatureFlags.VANILLA_FEATURES));
+
+    public static final ScreenHandlerType<SculkAnvilScreenHandler> SCULK_ANVIL =
+            Registry.register(Registries.SCREEN_HANDLER,
+                    Identifier.of(Thinity.MOD_ID, "sculk_anvil"),
+                    new ScreenHandlerType<>(SculkAnvilScreenHandler::new, FeatureFlags.VANILLA_FEATURES));
 
     private ModScreenHandlers() {
     }

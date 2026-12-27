@@ -171,5 +171,8 @@
   "message.thinity.sculk_enchanting_table.no_compatible": "没有适合该物品的 %s 级附魔。",
   "message.thinity.sculk_enchanting_table.success": "附魔成功：%s（消耗 %s 级经验 + %s 个回响碎片）。",
   "block.thinity.sculk_anvil": "幽匿铁砧",
-  "container.thinity.sculk_anvil": "幽匿铁砧"
+  "container.thinity.sculk_anvil": "幽匿铁砧",
+  "item.thinity.sculk_experience": "幽匿经验",
+  "screen.thinity.sculk_anvil.sculk_experience": "幽匿经验",
+  "screen.thinity.sculk_anvil.need_experience": "需要幽匿经验：%s"
 }

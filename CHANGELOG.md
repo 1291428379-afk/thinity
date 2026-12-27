@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.29-alpha - 2026-12-27
+
+### Added
+
+- Sculk Experience (`thinity:sculk_experience`, stacks to 16): shapeless recipe of 1 Bottle o' Enchanting + 1 Echo Shard + 1 Sculk -> 2. Original glowing-orb item texture.
+
+### Changed
+
+- Sculk Anvil now has a third, Sculk Experience-only slot (left of the first input) on a custom screen and no longer has the vanilla "Too Expensive" 40-level limit: costs can exceed 40 and are paid normally when the player has enough levels; the screen shows the real cost and never displays "Too Expensive".
+- Two equal level-V enchantments (5+5) now become VI when the extra slot has one Sculk Experience per newly created VI enchantment; the items are consumed when the result is taken. Without enough Sculk Experience the result stays V. Existing VI from inputs is still preserved (VI book -> VI, 6+5 -> VI, 6+6 -> VI). The screen shows a live "Need Sculk Experience: N" indicator when 5+5 could create VI.
+
 ## 0.2.28-alpha - 2026-12-27
 
 ### Added
