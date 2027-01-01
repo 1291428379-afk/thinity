@@ -1,0 +1,18 @@
+{
+  "category": "thinity:sculk",
+  "icon": "minecraft:enchanted_book",
+  "sortnum": 2,
+  "name": "Slayer Enchantments",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Dominion Slayer",
+      "text": "Main-hand weapon enchantment, levels I-VI.\nAgainst undead and arthropods: +2.5 / +5 / +7.5 / +10 / +15 / +20 damage; arthropods also get Slowness IV (like Bane of Arthropods).\n\nExclusive with Sharpness, Smite, Bane of Arthropods, Impaling, Density, Breach and Regular Slayer."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Regular Slayer",
+      "text": "Main-hand weapon enchantment, levels I-VI.\nAgainst ordinary living mobs that are neither undead nor arthropods: +3 / +6 / +9 / +12 / +18 / +24 damage; players are excluded.\nExclusive with Dominion Slayer and all damage enchantments.\n\nHow to get:\n• Normal sources cap at V; level VI only comes from the Sculk Enchanting Table.\n• Enchanted books can rarely be found in the Sculk vault / gear chests.\n• Main-hand weapons only (swords/axes etc.); bows and the scepter are not supported."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "category": "thinity:sculk",
+  "icon": "thinity:sculk_sword",
+  "sortnum": 4,
+  "name": "Sculk Gear, Bow & Scepter",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Sculk Armor & Tools",
+      "text": "All four Sculk armor pieces are crafted from Sculk Ingots; tools (sword/pickaxe/axe/shovel/hoe) use Sculk Ingots with a diamond handle.\n\nTools: 2000 durability, mining speed 9.5, attack +4, enchantability 18, repaired with Sculk Ingots.\nArmor: defense 4/9/7/4, toughness 4, knockback resistance 0.15, enchantability 18.\nFull set: clears Darkness and Blindness and refreshes Night Vision and Resistance III for 40 ticks."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Sculk Bone Bow",
+      "text": "3 Bones + 2 Sculk Ingots + 3 String (bow shape):\nBone SculkIngot String\nBone           String\nBone SculkIngot String\n\n500 durability, enchantability 12.\nIt fires Sculk Bone Arrows: normal arrow damage + critical roll, plus Poison II for 4s and Darkness for 2s, with soul particles.\nSupports bow enchantments (Power, Punch, Flame, Infinity, Unbreaking, Mending, etc.) and can receive level-VI bow enchantments from the Sculk Enchanting Table."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Sculk Scepter",
+      "text": "1 Warden Head + 6 Sculk Ingots (top centre + two rows of three):\n    Warden Head\nSculk Sculk Sculk\nSculk Sculk Sculk\n\nRight-click to release the Warden's sonic boom:\n• targets the first living entity in sight within 24 blocks (blocked by solid blocks);\n• 10 sonic damage (bypasses armor/shields) + knockback + Warden sonic sound/particles;\n• 6s cooldown; each successful cast costs 4 health directly (ignores armor/Resistance, also in creative; requires >4 health);\n• no target or <=4 health: no health cost and no cooldown."
+    }
+  ]
+}

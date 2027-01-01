@@ -1,0 +1,18 @@
+{
+  "category": "thinity:snake_realm",
+  "icon": "thinity:snake_jade_block",
+  "sortnum": 1,
+  "name": "Snake Realm Ruins & Hatcheries",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Five Ruins + Hatchery",
+      "text": "Sky Ruin (snake_realm_ruin): all nine biomes; Snakestone bricks/pillars/stairs + jade altar; chest snake_realm_ruin.\nJade Shrine (jade_shrine): Jadecore Quarry / Amethyst Sky Isles / Serpentwood Thicket / Snakestone Barrens; jade lamps and altar; chest jade_shrine.\nAshen Watchtower (ashen_watchtower): Cinder Serpent Wastes; broken Ashen Brick tower; chest ashen_watchtower.\nFrost Obelisk (frost_obelisk): Frostscale Expanse; Frost Crystal and Snakestone obelisk; chest frost_obelisk.\nDune Arch (dune_arch): Drifting Dunes; Snakestone arch and fallen pillar; chest dune_arch.\nSerpent Hatchery (serpent_hatchery): all biomes except Amethyst Sky Isles; bone nest, sniffer/turtle eggs; chest serpent_hatchery."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Finding & Loot",
+      "text": "Ruins only start on large islands with enough edge clearance, and are projected onto the island top; they generate in new chunks only.\n\nLocate commands:\n/locate structure thinity:snake_realm_ruin\n/locate structure thinity:serpent_hatchery\n/locate structure thinity:jade_shrine\n/locate structure thinity:ashen_watchtower\n/locate structure thinity:frost_obelisk\n/locate structure thinity:dune_arch\n\nChests usually hold Snake Jade, Sculk Ingots, Echo Shards, Sculk Experience, amethyst and new building blocks; hatcheries may hold rare serpent eggs, Sculk Roast and phantom membranes; ruins rarely hold the Snake Jade template or a Warden Head. Several ruins can occasionally land near the same island; each chest is independent."
+    }
+  ]
+}

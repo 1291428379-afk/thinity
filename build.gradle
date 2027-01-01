@@ -3,7 +3,7 @@ plugins {
 	id 'maven-publish'
 }
 
-version = "0.2.40-alpha"
+version = "0.2.41-alpha"
 group = "com.thinity"
 
 base {

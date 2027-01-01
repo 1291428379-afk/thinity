@@ -1,0 +1,18 @@
+{
+  "category": "thinity:sculk",
+  "icon": "thinity:sculk_furnace",
+  "sortnum": 0,
+  "name": "Sculk Furnace & Ingots",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Sculk Furnace",
+      "text": "Recipe (3x3):\nDeepslate Deepslate Deepslate\nDeepslate Sculk Deepslate\nDeepslate Echo Shard Deepslate\n\nFuel: Sculk Block (1600 ticks) or Echo Shard (2400 ticks).\nAll vanilla furnace recipes run at 2x speed. Hoppers: top input, side fuel, bottom output."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Sculk Ingots",
+      "text": "Diamond Ingot = Iron Ingot + Diamond (shapeless).\nSmelt a Diamond Ingot in the Sculk Furnace for 5s -> Sculk Ingot.\n\nThe furnace also smelts Sculk -> Echo Shard (2.5s).\n9 Sculk Ingots <-> 1 Sculk Ingot Block.\nSculk Ingots are the core material for Sculk armor, tools, the enchanting table, anvil and scepter."
+    }
+  ]
+}

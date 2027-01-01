@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.2.41-alpha - 2027-01-01
+
+### Added
+
+- Expanded the in-game guide book to cover the 0.2.38-0.2.40 content:
+  - Two new Patchouli categories: **Sculk** and **Snake Realm**.
+  - Ten new Patchouli entries per language (17 total): `sculk_furnace`, `sculk_enchanting`, `sculk_slayer`, `sculk_anvil`, `sculk_gear`, `sculk_foods`, `snake_realm_biomes`, `snake_realm_structures`, `snake_realm_mobs`, `snake_realm_blocks`.
+  - A new final page in the `progression` entry ("0.2.40 New Content: Snake Realm & Sculk") and a refreshed landing text.
+  - Sculk entries cover the furnace recipe/fuel/2x smelting/special recipes and XP item; the enchanting table's 10-50 level and 1-5 Echo Shard costs with the level 4-6 multi-enchant odds; Dominion vs Regular Slayer (levels, penalties, exclusivity, VI-only-from-table); the Sculk Anvil's no-Too-Expensive, VI preservation and 5+5->VI rules; the armour/tools/bow/scepter recipes and stats; and the five foods.
+  - Snake Realm entries cover the nine biomes, the six structures with `/locate` ids and loot themes, the three new creatures, and the 13 new building blocks with their recipes.
+- Rebuilt the built-in written guide (fallback when Patchouli is not installed) from 4 to **15 pages** (`book.thinity.snake_guide.page5`..`page15`, English and Chinese), covering the same topics in brief, plus an updated landing text.
+- Patchouli `book.json` version 1 -> 2.
+
+### Verified
+
+- Build clean; 414 JSON valid; server smoke with Patchouli 1.21.1-93-FABRIC present: zero error lines, guide resources loaded. Structural check: 7 categories and 17 entries in both `en_us` and `zh_cn`; all 10 new entries use valid `patchouli:text` pages; built-in pages 1-15 present in both lang files. Patchouli UI was not opened live, and the client-side rendering of the new pages has not been viewed.
+
 ## 0.2.40-alpha - 2027-01-01
 
 ### Added

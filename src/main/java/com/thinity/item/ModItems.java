@@ -112,7 +112,18 @@ public class ModItems {
                         RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page1")),
                         RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page2")),
                         RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page3")),
-                        RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page4"))
+                        RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page4")),
+                        RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page5")),
+                        RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page6")),
+                        RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page7")),
+                        RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page8")),
+                        RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page9")),
+                        RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page10")),
+                        RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page11")),
+                        RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page12")),
+                        RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page13")),
+                        RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page14")),
+                        RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page15"))
                 ),
                 true
         );

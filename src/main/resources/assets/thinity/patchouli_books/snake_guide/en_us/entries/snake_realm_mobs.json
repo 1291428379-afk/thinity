@@ -1,0 +1,18 @@
+{
+  "category": "thinity:snake_realm",
+  "icon": "thinity:gale_serpent_spawn_egg",
+  "sortnum": 2,
+  "name": "Snake Realm Creatures",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Gale Serpent & Amethyst Scarab",
+      "text": "Gale Serpent (gale_serpent): Wind-Serpent Meadow + Amethyst Sky Isles; 18 HP, hovers around its island and dives at players within 16 blocks: 2 damage, knockback, Slowness I 2s; drops 1-3 feathers, 1/3 phantom membrane, 1/8 Sculk Experience.\n\nAmethyst Scarab (amethyst_scarab): Amethyst Sky Isles; 12 HP, 5 armor; bite deals 2.5 damage + Slowness II 3s with amethyst chimes/end-rod sparks; drops 1-2 amethyst shards, 1/8 echo shard.\n\nUnlike silverfish, they do not burrow into stone and vanish."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Blightcap Slime & Others",
+      "text": "Blightcap Slime (blightcap_slime): Venom-Fungus Wilds; 16 base HP, scales with size, splits like a slime; when a player is within 4 blocks it releases spores every 6s: Poison I 4s + Darkness 3s; drops 1-2 Sculk Berries plus possible glow berries/sculk.\n\nAlso present: ordinary snakes in meadow/thicket/dunes/frost/ore/stone biomes and sculk snakes/bats/crawlers/spiders in fungus/cinder/stone areas.\nAll three exclusive mobs have spawn eggs in the Spawn Eggs tab."
+    }
+  ]
+}

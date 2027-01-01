@@ -1,0 +1,18 @@
+{
+  "category": "thinity:snake_realm",
+  "icon": "thinity:snake_jade_block",
+  "sortnum": 1,
+  "name": "蛇界遗迹与蛇蛋巢",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "五座遗迹 + 蛇蛋巢",
+      "text": "浮空遗迹（snake_realm_ruin）：9 群系通用；蛇纹石砖/柱/台阶 + 蛇玉祭台；箱 snake_realm_ruin。\n蛇玉神龛（jade_shrine）：蛇玉矿原/紫晶浮岛/蛇影密林/蛇骨石原；蛇玉灯与祭台；箱 jade_shrine。\n蛇烬哨塔（ashen_watchtower）：蛇烬荒原；蛇烬砖破塔；箱 ashen_watchtower。\n霜晶方尖碑（frost_obelisk）：霜蛇冰原；霜晶与蛇纹石方尖碑；箱 frost_obelisk。\n流沙残拱（dune_arch）：流沙蛇漠；蛇纹石拱门与倒柱；箱 dune_arch。\n蛇蛋巢（serpent_hatchery）：除紫晶浮岛外的群系；骨巢、嗅探兽蛋/海龟蛋；箱 serpent_hatchery。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "寻找与奖励",
+      "text": "遗迹只在大岛、离岛边留足空间的位置生成，并贴合岛面；只在新区块出现。\n\n查找命令：\n/locate structure thinity:snake_realm_ruin\n/locate structure thinity:serpent_hatchery\n/locate structure thinity:jade_shrine\n/locate structure thinity:ashen_watchtower\n/locate structure thinity:frost_obelisk\n/locate structure thinity:dune_arch\n\n箱子通常出蛇玉、幽匿锭、回响碎片、幽匿经验、紫水晶、新建筑方块；蛇蛋巢还可能出稀有蛇蛋、幽匿烤肉、幻翼膜；遗迹低概率出蛇玉模板/监守者头颅。多座遗迹偶尔可能落在同一座岛附近，箱子各自独立。"
+    }
+  ]
+}

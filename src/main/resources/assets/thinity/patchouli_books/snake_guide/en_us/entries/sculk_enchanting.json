@@ -1,0 +1,18 @@
+{
+  "category": "thinity:sculk",
+  "icon": "thinity:sculk_enchanting_table",
+  "sortnum": 1,
+  "name": "Sculk Enchanting Table",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Recipe & Costs",
+      "text": "Recipe (vanilla enchanting-table shape): 1 Book + 2 Diamonds + 4 Sculk Ingot Blocks.\n\nFive options:\n• 10 levels + 1 Echo Shard -> level 2\n• 20 + 2 -> level 3\n• 30 + 3 -> level 4\n• 40 + 4 -> level 5\n• 50 + 5 -> level 6\nEcho Shards come from your inventory; levels are consumed directly.\n\nEach click picks a random compatible non-treasure enchantment (weighted by enchantment weight) at the chosen level. The table ignores the normal maximum level, so level 6 is possible."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Enchantment Rules",
+      "text": "The first two options (levels 2 and 3) always give one enchantment.\nMulti-enchant rolls start at the third option (level 4):\n• Level 4: 1 = 60% / 2 = 25% / 3 = 15%\n• Level 5: 1 = 50% / 2 = 20% / 3 = 20% / 4 = 10%\n• Level 6: 1 = 40% / 2 = 15% / 3 = 25% / 4 = 15% / 5 = 5%\n\nEvery added enchantment uses the chosen tier level, obeys compatibility/exclusive sets and respects existing enchantments.\nPlain books become enchanted books. Level 6 only comes from here (or from preserving an existing level VI input at the Sculk Anvil). Both slayer enchantments are in the pool."
+    }
+  ]
+}

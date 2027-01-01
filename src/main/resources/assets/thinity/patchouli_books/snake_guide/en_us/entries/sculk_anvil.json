@@ -1,0 +1,23 @@
+{
+  "category": "thinity:sculk",
+  "icon": "thinity:sculk_anvil",
+  "sortnum": 3,
+  "name": "Sculk Anvil & Sculk Experience",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Recipe & Behavior",
+      "text": "Recipe (vanilla anvil shape): 3 Sculk Ingot Blocks (top row) + 4 Sculk Ingots.\n\nKeeps vanilla combining, repair, renaming and XP formulas, but:\n• never loses durability and is not in the anvil damage list;\n• has an extra Sculk Experience slot on the left of its screen;\n• has NO Too Expensive limit: costs above 40 levels are shown and paid normally as long as you have the levels."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Level VI Rules",
+      "text": "Existing level VI enchantments are preserved from either input:\n• VI book -> gear: stays VI, no Sculk Experience needed.\n• 6 + 5 -> 6; 6 + 6 -> 6 (never VII).\n• Renaming/repairing a VI item keeps VI.\n\n5 + 5 -> VI:\n• Two equal level-V enchantments normally stay V; only when enough Sculk Experience is in the extra slot do they become VI.\n• Each newly created level-VI enchantment costs 1 Sculk Experience, consumed when the result is taken.\n• With too little Sculk Experience the result stays V and nothing is consumed.\n• 5 + 5 without Sculk Experience never becomes VI; level VI still comes from the table or an existing VI input."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Sculk Experience",
+      "text": "Recipe: 1 Bottle o' Enchanting + 1 Echo Shard + 1 Sculk -> 1 Sculk Experience (shapeless).\nStacks to 16.\n\nUse: place it in the left slot of the Sculk Anvil to pay for newly created level-VI enchantments from 5+5. If no new level-VI enchantment is created, it is neither required nor consumed."
+    }
+  ]
+}

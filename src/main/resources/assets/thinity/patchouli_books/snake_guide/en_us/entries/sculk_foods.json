@@ -1,0 +1,18 @@
+{
+  "category": "thinity:sculk",
+  "icon": "thinity:sculk_stew",
+  "sortnum": 5,
+  "name": "Sculk Foods",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Berries, Stew & Pie",
+      "text": "• Sculk Berries: 1 Sculk + 2 Glow Berries + 2 Sweet Berries -> 2; 2 hunger / 0.3 saturation; Night Vision 20s, fast snack.\n• Sculk Stew: Bowl + 2 Berries + Brown Mushroom + Glow Berries -> 1; 7 hunger / 0.8; Regeneration I 6s + Night Vision 60s; returns the bowl, stacks to 1.\n• Sculk Pie: 3 Berries + Sugar + Wheat + Egg -> 1; 8 hunger / 1.0; Absorption I 8s + Night Vision 30s."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Roast & Echo Brew",
+      "text": "• Sculk Roast: Cooked Beef + 2 Berries + Sculk -> 1; 8 hunger / 1.0; Strength I 20s + Speed I 15s.\n• Sculk Echo Brew: Echo Shard + Honey Bottle + Glow Berries + Berry -> 1; 1 hunger / 0.2; always edible; Night Vision 60s + Regeneration I 6s + Glowing 20s (reveals your position); returns a glass bottle, stacks to 16.\n\nFood effects stack with potions; choose the benefit and the cost."
+    }
+  ]
+}

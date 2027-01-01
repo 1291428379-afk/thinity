@@ -4,7 +4,7 @@ Fabric mod for Minecraft 1.21.1 with a snake-themed dimension, bosses, armor and
 
 ## Version
 
-**Alpha 0.2.40** - technical alpha. Beta work is in progress on `main`.
+**Alpha 0.2.41** - technical alpha. Beta work is in progress on `main`.
 
 This is not a complete 5-boss release. See **Known Issues** below before playing.
 
@@ -22,7 +22,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 
 1. Install Fabric Loader for Minecraft 1.21.1.
 2. Put Fabric API in the `mods` folder.
-3. Put `thinity-0.2.40-alpha.jar` in the `mods` folder.
+3. Put `thinity-0.2.41-alpha.jar` in the `mods` folder.
 4. Start the game with the Fabric 1.21.1 profile.
 
 ## Current Content
@@ -100,8 +100,9 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
   - Growth Stone and Delay Stone
   - Phantom snake skill visual
   - control loss and berserk boss
-- Advancements and an optional Patchouli guide book with a progression chapter
-- A guide book is given automatically on first join: the Patchouli book when Patchouli is installed, otherwise the built-in guide book
+- Advancements and an optional Patchouli guide book (`thinity:snake_guide`): **7 categories / 17 entries** covering basics, the four serpents, the Water Set, serpent souls, the endgame, **Sculk** (furnace, enchanting table, slayer enchants, anvil, gear, foods) and the **Snake Realm** (nine biomes, six structures, creatures, building blocks). Requires Patchouli 1.21.1.
+- A guide book is given automatically on first join: the Patchouli book when Patchouli is installed, otherwise the built-in written book `thinity:snake_guide`, now **15 pages** covering the same topics in brief.
+- The Patchouli book reads the current resource pack, so new chapters appear as soon as the mod updates. The built-in written book is copied into each item, so copies handed out before 0.2.41 keep their old four pages; craft / `/give` a fresh `thinity:snake_guide` to see the new pages.
 - English and Chinese localization
 
 ## Progression

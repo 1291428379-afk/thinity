@@ -28,6 +28,11 @@
       "type": "patchouli:text",
       "title": "Endgame and Rewards",
       "text": "16. Explore the End, Nether, jungle and ocean reward ruins for Growth/Delay Stones, Water Ore and the Water Template.\n17. The current main line ends with Jörmungandr; the Quetzalcoatl altar is planned content."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "0.2.40 New Content: Snake Realm & Sculk",
+      "text": "18. The Snake Realm now has nine biomes: Wind-Serpent Meadow, Amethyst Sky Isles, Venom-Fungus Wilds, Snakestone Barrens, Jadecore Quarry, Serpentwood Thicket, Drifting Dunes, Frostscale Expanse and Cinder Serpent Wastes.\n19. The Sculk line: Sculk Furnace -> Sculk Ingots -> Sculk Enchanting Table (up to level VI) -> Sculk Anvil. The anvil has no Too Expensive cap and preserves existing VI; 5+5 -> VI needs Sculk Experience.\n20. New gear/food: Sculk Bone Bow (poison arrows), Sculk Scepter (sonic boom), five Sculk foods, thirteen Snake Realm building blocks; six structures can be found with /locate structure.\n21. The main line is still 4/5 bosses; the Quetzalcoatl temple and boss are planned."
     }
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "category": "thinity:snake_realm",
+  "icon": "thinity:snakestone_pillar",
+  "sortnum": 3,
+  "name": "Snake Realm Building Blocks",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Snakestone Family",
+      "text": "Snakestone: surface + 20% of the stone interior of Snakestone Barrens; also 4 Stone + 1 Sculk -> 4.\nSnakestone Bricks: 2x2 Snakestone -> 4.\nStairs: 6 bricks -> 4; Slab: 3 bricks -> 6 (double slab drops 2).\nCracked Snakestone Bricks: smelt Snakestone Bricks.\nChiseled Snakestone: 2 vertical brick slabs.\nSnakestone Pillar: 2 vertical Snakestone -> 2; works horizontally too.\nSeven blocks, pickaxe/iron-tool tagged, self-dropping."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Serpentgrass, Jade & Biome Accents",
+      "text": "Serpentgrass Block (serpent_grass_block): Serpentwood Thicket surface; 2 Grass Blocks + 1 Snake Jade -> 2. Note: it is distinct from the older Snake Grass Block.\n\nSnake Jade Block: 3x3 Snake Jade -> 1, reversible into 9 jade.\nSnake Jade Lamp: Snake Jade Block + Shroomlight -> 1, light 15.\nAmethyst-Inlaid Snakestone: 4 Snakestone Bricks + 1 Amethyst Shard -> 4.\nFrost Crystal Block: 4 Packed Ice + 1 Amethyst Shard -> 4, light 4.\nAshen Bricks: 2x2 Blackstone -> 4.\n\nAll 13 blocks are in the Building Blocks and Thinity tabs."
+    }
+  ]
+}

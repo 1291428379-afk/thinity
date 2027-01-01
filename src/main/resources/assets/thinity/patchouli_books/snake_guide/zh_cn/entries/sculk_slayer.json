@@ -1,0 +1,18 @@
+{
+  "category": "thinity:sculk",
+  "icon": "minecraft:enchanted_book",
+  "sortnum": 2,
+  "name": "杀手附魔",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "克制杀手 Dominion Slayer",
+      "text": "主手武器附魔，等级 I–VI。\n对亡灵与节肢动物：+2.5 / +5 / +7.5 / +10 / +15 / +20 伤害；对节肢动物附加缓慢 IV（同原版节肢杀手）。\n\n与锋利、亡灵杀手、节肢杀手、穿刺、致密、破甲、常规杀手互斥。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "常规杀手 Regular Slayer",
+      "text": "主手武器附魔，等级 I–VI。\n对非亡灵、非节肢的普通生物：+3 / +6 / +9 / +12 / +18 / +24 伤害；对玩家无效。\n与克制杀手及所有伤害类附魔互斥。\n\n获取：\n• 通常来源最高 5 级；6 级只能来自幽匿附魔台。\n• 附魔书可在幽匿宝库 / 装备宝箱中低概率开出。\n• 只适用于主手武器（剑/斧等）；弓和权杖不在支持范围。"
+    }
+  ]
+}

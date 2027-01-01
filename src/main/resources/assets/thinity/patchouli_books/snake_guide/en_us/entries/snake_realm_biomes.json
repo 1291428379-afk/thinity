@@ -1,0 +1,18 @@
+{
+  "category": "thinity:snake_realm",
+  "icon": "thinity:serpent_grass_block",
+  "sortnum": 0,
+  "name": "Nine Snake Realm Biomes",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Meadow, Isles, Fungus, Stone, Ore",
+      "text": "Wind-Serpent Meadow: bright cyan sky, cloud wind particles, plains plants; snakes, gale serpents.\nAmethyst Sky Isles: violet sky, crystal sparkles, amethyst islands; snakes, amethyst scarabs, sculk bats.\nVenom-Fungus Wilds: dark teal sky, sculk-soul particles, soul-sand-valley wind; sculk snakes/crawlers/bats/spiders, blightcap slimes.\nSnakestone Barrens: pale grey-blue sky, drifting white ash; surface and 20% of interior are Snakestone; snakes, a few sculk spiders.\nJadecore Quarry: jade-green light, green glow particles; ore islands contain 0.6% Snake Jade Ore; snakes, sculk bats."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Thicket, Dunes, Frost, Cinder",
+      "text": "Serpentwood Thicket: jungle trees, ferns, warm flowers, fireflies; Serpentgrass surface; snakes, sculk bats/crawlers.\nDrifting Dunes: sand/sandstone islands, dead bushes, cacti, dust; snakes, sculk crawlers.\nFrostscale Expanse: snow/packed-ice islands, snowy trees, snowflakes; snakes, amethyst scarabs, sculk bats.\nCinder Serpent Wastes: basalt/blackstone islands, ash and dark smoke, soul-sand-valley wind; sculk snakes/crawlers/bats/spiders.\n\nNote: old saves only generate new biomes in new chunks; use /locate biome thinity:<id> to find one."
+    }
+  ]
+}
