@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.31-alpha - 2027-01-01
+
+### Added
+
+- Sculk Scepter (`thinity:sculk_scepter`): 1 Warden Head above 2x3 Sculk Ingots; custom 16x16 Warden-head scepter texture and handheld model, COMBAT creative tab entry, tooltip and bilingual messages.
+- Right-click sonic boom: targets the first living entity in line of sight within 32 blocks (solid blocks block it); deals 10 sonic-boom damage with the vanilla Warden damage source (bypasses armor/shields), plays the Warden sonic boom sound, draws the sonic boom particle beam, and applies a small knockback.
+- 6-second (120-tick) item cooldown and a 4-health (2 hearts) direct health cost per successful cast; requires more than 4 health. No target or insufficient health means no health cost and no cooldown. Health cost ignores armor/Resistance and also applies in creative.
+
+### Verified
+
+- Server smoke: scepter, Warden Head and 6 Sculk Ingot items register correctly; clean server start. The actual right-click/beam/cooldown/health-cost path needs a live player to verify.
+
 ## 0.2.30-alpha - 2027-01-01
 
 ### Added

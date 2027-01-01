@@ -4,7 +4,7 @@ Fabric mod for Minecraft 1.21.1 with a snake-themed dimension, bosses, armor and
 
 ## Version
 
-**Alpha 0.2.30** - technical alpha. Beta work is in progress on `main`.
+**Alpha 0.2.31** - technical alpha. Beta work is in progress on `main`.
 
 This is not a complete 5-boss release. See **Known Issues** below before playing.
 
@@ -22,7 +22,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 
 1. Install Fabric Loader for Minecraft 1.21.1.
 2. Put Fabric API in the `mods` folder.
-3. Put `thinity-0.2.30-alpha.jar` in the `mods` folder.
+3. Put `thinity-0.2.31-alpha.jar` in the `mods` folder.
 4. Start the game with the Fabric 1.21.1 profile.
 
 ## Current Content
@@ -57,6 +57,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 - Sculk Experience (`thinity:sculk_experience`): craft 2 from 1 Bottle o' Enchanting + 1 Echo Shard + 1 Sculk (stacks to 16). It is placed in the Sculk Anvil's extra slot to allow creating level VI enchantments.
 - Sculk Anvil: crafted with 3 Sculk Ingot Blocks and 4 Sculk Ingots in the vanilla anvil shape. It has the full vanilla anvil behavior (combine, repair, rename, vanilla XP costs), but it never chips or breaks and is not part of `#minecraft:anvil`. Its custom screen adds a Sculk Experience slot to the left of the first input and removes the "Too Expensive" 40-level cap: costs above 40 levels are shown and paid normally as long as the player has enough levels. Existing level VI enchantments on either input are preserved (VI book -> VI, 6+5 -> 6, 6+6 -> 6). Two equal level V enchantments become VI only when the Sculk Experience slot holds one item per newly created VI (consumed on taking the result); without enough Sculk Experience, 5+5 stays V, so level VI still only comes from the Sculk Enchanting Table. The screen shows the current requirement and never shows "Too Expensive".
 - Sculk Bone Bow (`thinity:sculk_bone_bow`): crafted from 3 Bones + 2 Sculk Ingots + 3 String in a bow shape (`BIS / B S / BIS`, B = bone, I = Sculk Ingot, S = string). It is a vanilla-style bow with 600 durability and 18 enchantability, custom four-frame pull textures/models, and full bow behavior (draw speed, arrow consumption, Power/Punch/Flame/Infinity/Unbreaking/Mending support, 6-level bow enchantments from the Sculk Enchanting Table). It fires Sculk Bone Arrows; hitting a living entity deals the normal arrow damage and applies Poison II for 5 seconds plus Darkness for 3 seconds, with soul particles. The arrows reuse vanilla arrow rendering/pickup and are also registered as `thinity:sculk_bone_arrow`.
+- Sculk Scepter (`thinity:sculk_scepter`): crafted with 1 Warden Head above 2 rows of 3 Sculk Ingots (` W / III / III`, 6 ingots total). Right-click unleashes the Warden's sonic boom on the first living entity in your line of sight within 32 blocks (solid blocks stop it): 10 sonic-boom damage using the vanilla Warden damage type (bypasses armor and shields), Warden sonic-boom sound/particles, and a small knockback. Cooldown is 6 seconds (120 ticks); every successful cast costs 4 health (2 hearts) as direct health loss (not reduced by armor or Resistance), and casting requires more than 4 health. With no target or insufficient health nothing is consumed and no cooldown is started. The item has a custom Warden-head scepter texture/model, COMBAT tab entry, tooltip and actionbar feedback messages. The 4-health cost also applies in creative mode.
 - Warden Head: dropped by the Warden at 10% base chance, +10% per Looting level (20% / 30% / 40%). It is a placeable block.
 - Sculk Iron Golem: build it like a vanilla iron golem using 4 Sculk blocks and a Warden Head on top. Player-built golems remember their creator, protect them and attack hostile mobs; village-natural golems are hostile to players. Both use vanilla iron-golem melee plus the Warden's sonic boom. Each underground village keeps one natural golem; it needs at least 7 living Sculk Villagers to spawn and respawns 10 minutes after disappearing (if 7 villagers are still present). Natural villagers now spawn 7-9 Sculk Villagers per village.
 - Captured-serpent chestplate:

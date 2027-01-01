@@ -36,6 +36,7 @@ public class ModItems {
     public static SculkArmorItem SCULK_BOOTS;
     public static SwordItem SCULK_SWORD;
     public static SculkBoneBowItem SCULK_BONE_BOW;
+    public static SculkScepterItem SCULK_SCEPTER;
     public static PickaxeItem SCULK_PICKAXE;
     public static AxeItem SCULK_AXE;
     public static ShovelItem SCULK_SHOVEL;
@@ -199,6 +200,8 @@ public class ModItems {
                 new SculkBoneBowItem(new Item.Settings()
                         .maxDamage(SculkBoneBowItem.DURABILITY)
                         .maxCount(1)));
+        SCULK_SCEPTER = register("sculk_scepter",
+                new SculkScepterItem(new Item.Settings().maxCount(1)));
         SCULK_PICKAXE = register("sculk_pickaxe",
                 new PickaxeItem(ModToolMaterials.SCULK, new Item.Settings()));
         SCULK_AXE = register("sculk_axe",
@@ -340,6 +343,7 @@ public class ModItems {
             entries.add(CROWN_HELMET);
             entries.add(SCULK_SWORD);
             entries.add(SCULK_BONE_BOW);
+            entries.add(SCULK_SCEPTER);
             entries.add(SCULK_HELMET);
             entries.add(SCULK_CHESTPLATE);
             entries.add(SCULK_LEGGINGS);

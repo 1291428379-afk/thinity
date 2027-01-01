@@ -178,5 +178,13 @@
   "item.thinity.sculk_bone_bow": "幽匿骨弓",
   "item.thinity.sculk_bone_bow.tooltip": "命中：中毒 II（5 秒）+ 黑暗（3 秒）",
   "item.thinity.sculk_bone_bow.tooltip2": "幽匿骨箭 · 附骨之毒",
-  "entity.thinity.sculk_bone_arrow": "幽匿骨箭"
+  "entity.thinity.sculk_bone_arrow": "幽匿骨箭",
+  "item.thinity.sculk_scepter": "幽匿权杖",
+  "item.thinity.sculk_scepter.tooltip": "右键：释放监守者音波（10 点音波伤害，无视护甲）",
+  "item.thinity.sculk_scepter.tooltip2": "冷却 6 秒 · 每次消耗 4 点生命",
+  "item.thinity.sculk_scepter.tooltip3": "需要瞄准视线中 32 格内的生物",
+  "message.thinity.sculk_scepter.cast": "幽匿权杖：音波释放（-4 生命）",
+  "message.thinity.sculk_scepter.cooldown": "幽匿权杖冷却中",
+  "message.thinity.sculk_scepter.low_health": "生命不足：释放需要 %s 点生命",
+  "message.thinity.sculk_scepter.no_target": "视线内没有可攻击的目标"
 }
