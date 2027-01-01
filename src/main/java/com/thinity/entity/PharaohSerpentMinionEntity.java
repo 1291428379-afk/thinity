@@ -18,15 +18,22 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.world.World;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.*;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
  * Tomb serpent summoned by {@link PharaohSerpentEntity}. Fast, fragile and
  * short-lived: it expires after one minute so repeated summons cannot pile up
  * into an unkillable mob.
  */
-public class PharaohSerpentMinionEntity extends HostileEntity {
+public class PharaohSerpentMinionEntity extends HostileEntity implements GeoEntity {
 
     private static final int LIFETIME_TICKS = 1200;
+    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
+    private static final RawAnimation BITE = RawAnimation.begin().thenPlay("bite");
+    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
     public PharaohSerpentMinionEntity(EntityType<? extends HostileEntity> entityType, World world) {
         super(entityType, world);
@@ -50,6 +57,33 @@ public class PharaohSerpentMinionEntity extends HostileEntity {
         this.goalSelector.add(5, new LookAroundGoal(this));
 
         this.targetSelector.add(1, new ActiveTargetGoal<>(this, PlayerEntity.class, true));
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<>(this, "controller", 4, this::predicate)
+                .triggerableAnim("bite", BITE));
+    }
+
+    private <E extends GeoEntity> PlayState predicate(AnimationState<E> event) {
+        if (this.isDead()) {
+            return PlayState.STOP;
+        }
+        return event.setAndContinue(IDLE);
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return this.cache;
+    }
+
+    @Override
+    public boolean tryAttack(net.minecraft.entity.Entity target) {
+        boolean hit = super.tryAttack(target);
+        if (hit) {
+            this.triggerAnim("controller", "bite");
+        }
+        return hit;
     }
 
     @Override

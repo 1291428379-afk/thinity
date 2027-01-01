@@ -4,9 +4,9 @@ Fabric mod for Minecraft 1.21.1 with a snake-themed dimension, bosses, armor and
 
 ## Version
 
-**Alpha 0.2.42** - technical alpha. Beta work is in progress on `main`.
+**Alpha 0.2.43** - technical alpha. Beta work is in progress on `main`.
 
-This is not a complete 5-boss release. See **Known Issues** below before playing.
+All five main-line bosses are implemented; this is still a technical alpha. See **Known Issues** below before playing.
 
 ## Requirements
 
@@ -22,7 +22,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 
 1. Install Fabric Loader for Minecraft 1.21.1.
 2. Put Fabric API in the `mods` folder.
-3. Put `thinity-0.2.42-alpha.jar` in the `mods` folder.
+3. Put `thinity-0.2.43-alpha.jar` in the `mods` folder.
 4. Start the game with the Fabric 1.21.1 profile.
 
 ## Current Content
@@ -57,8 +57,8 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 - Snake portal (3x3 bone-block frame, activated with Snake Jade or Flint and Steel)
 - King Cobra boss (swamp temple, `thinity:swamp_king_cobra_temple`)
 - Blaze Serpent King boss (Nether ruin, `thinity:nether_blaze_serpent_ruin`)
-- Pharaoh Serpent boss (desert ruin, `thinity:desert_pharaoh_ruin`), with tomb serpent summons and a weakening roar
-- Jörmungandr boss (End ruin, `thinity:end_jormungandr_ruin`), awakened by using a Dragon Egg on the ruin altar; the egg is returned on defeat
+- Pharaoh Serpent boss (desert ruin, `thinity:desert_pharaoh_ruin`), with tomb serpent summons and a weakening roar. Since 0.2.43 the boss, its tomb-serpent minions and its hatchlings use a new GeckoLib **crowned-cobra** model (flared pharaoh-nemes hood, gold uraeus and hanging lappets, teal/gold scales, amber eyes), a 512x512 texture and `idle` / `summon` / `roar` / `bite` / `walk` animations. The two casts trigger their animations at cast start, melee hits trigger a bite, and phase two plays a roar; minions/hatchlings reuse the same assets at a smaller render scale.
+- Jörmungandr boss (End ruin, `thinity:end_jormungandr_ruin`), awakened by using a Dragon Egg on the ruin altar; the egg is returned on defeat. Since 0.2.43 the boss and its hatchlings use a new GeckoLib **void-serpent** model (obsidian/purple scales, glowing magenta cracks and eyes, crystal dorsal fins, curved horns, forehead void gem and fangs), a 512x512 texture and `idle` / `devour` / `charge` / `bite` / `roar` / `walk` animations. Devour/charge trigger at cast start, melee hits trigger a bite, and phase two plays a roar.
 - **Quetzalcoatl**, the fifth and final boss (Snake Realm sky temple): 320 HP flying GeckoLib feathered serpent with an original 128x128 texture plus custom wing/crest geometry and flight animation. Telegraphed attacks: a dive (12 damage, knockback, Slowness II), a 12-block gale burst (5 damage, knockback, 6s Slow Falling so the push does not drop players into the void) and, from phase two, cosmetic lightning strikes (8 damage, Glowing). At half health it calls two Gale Serpents. Drops `thinity:quetzalcoatl_plume`, 10-16 Snake Jade, 4-8 Sculk Ingots, 2-4 Sculk Experience, 50% Growth/Delay Stones and a 35% Warden Head; the four altar trophies are returned separately. Advancement: **Feathered Storm**. Spawn egg and creative-tab entries are included.
 - Boss trophies, loot tables, snake eggs and hatchlings
 - Water Ore (ocean-only, y <= -20), smelted into Water Ingot in a Sea Furnace (crafted from 8 prismarine) using Water Bucket fuel; Water Smithing Template and the Water armor set (smithing upgrade from diamond armor): fire hits are converted into durability loss, splash particles and double damage plus Drowning on the attacker
@@ -154,8 +154,7 @@ These commands are for testing and may be changed later:
 - JEI / REI / EMI do not display the custom Sea Furnace conversion; standard crafting and smithing recipes are visible.
 - Water armor smithing consumes one template per piece, so a full set needs four Water Templates.
 - Area-skill range, duration and damage values are a first pass and have not had a full balance pass.
-- The Pharaoh Serpent uses a black-purple block placeholder until its geo, animation and texture are supplied.
-- Jörmungandr uses a black obsidian block placeholder; its dedicated model and texture are still needed. The End ruin structure is in place; its altar awakens the boss with a Dragon Egg and returns it on defeat.
+- The new Pharaoh Serpent and Jörmungandr models (including hatchlings and tomb-serpent minions), their cast animation triggers and fight balance are a first pass: server spawning/phase transitions were smoke-tested and offline preview renders were checked, but the models and animations have not been viewed live on a client.
 - The 3D Snake Helmet is unfinished and lives on the `helmet-3d` branch; the Beta mainline renders the helmet with the vanilla snake jade armor layer.
 - The Quetzalcoatl sky temple is rare and only appears in newly generated Snake Realm chunks; existing worlds need unexplored areas or a new world.
 - Boss combat has not had a full survival balance pass.

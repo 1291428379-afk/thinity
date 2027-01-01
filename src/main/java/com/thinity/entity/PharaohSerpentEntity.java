@@ -29,16 +29,25 @@ import net.minecraft.text.Text;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.*;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
  * Pharaoh Serpent. Desert pyramid boss built around two telegraphed casts:
  * summoning tomb serpents and a weakening roar. Phase two at 50% health raises
  * the summon count and adds blindness to the roar.
  *
- * <p>The visual is a black-purple placeholder cube until dedicated geo/texture
- * assets arrive; only this class and the client renderer need to change then.
+ * <p>The visual is a gold-and-teal cobra with a pharaoh headdress, custom
+ * GeckoLib geometry/animation and a dedicated 512x512 texture.
  */
-public class PharaohSerpentEntity extends HostileEntity {
+public class PharaohSerpentEntity extends HostileEntity implements GeoEntity {
+
+    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
+    private static final RawAnimation SUMMON = RawAnimation.begin().thenPlay("summon");
+    private static final RawAnimation ROAR = RawAnimation.begin().thenPlay("roar");
+    private static final RawAnimation BITE = RawAnimation.begin().thenPlay("bite");
 
     private static final int SUMMON_CAST_TICKS = 30;
     private static final int ROAR_CAST_TICKS = 34;
@@ -63,6 +72,7 @@ public class PharaohSerpentEntity extends HostileEntity {
             BossBar.Color.YELLOW,
             BossBar.Style.PROGRESS
     );
+    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
     private boolean secondPhase = false;
     private boolean casting = false;
@@ -98,6 +108,26 @@ public class PharaohSerpentEntity extends HostileEntity {
         this.goalSelector.add(5, new LookAroundGoal(this));
 
         this.targetSelector.add(1, new ActiveTargetGoal<>(this, PlayerEntity.class, true));
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<>(this, "controller", 5, this::predicate)
+                .triggerableAnim("summon", SUMMON)
+                .triggerableAnim("roar", ROAR)
+                .triggerableAnim("bite", BITE));
+    }
+
+    private <E extends GeoEntity> PlayState predicate(AnimationState<E> event) {
+        if (this.isDead()) {
+            return PlayState.STOP;
+        }
+        return event.setAndContinue(IDLE);
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return this.cache;
     }
 
     @Override
@@ -180,6 +210,7 @@ public class PharaohSerpentEntity extends HostileEntity {
         this.playSound(roar ? SoundEvents.ENTITY_ENDER_DRAGON_GROWL : ModSounds.SNAKE_HISS,
                 roar ? 2.0F : 1.4F, roar ? 0.55F : 1.0F);
         this.spawnCastTelegraph(roar);
+        this.triggerAnim("controller", roar ? "roar" : "summon");
     }
 
     private void finishCast() {
@@ -316,6 +347,9 @@ public class PharaohSerpentEntity extends HostileEntity {
 
         this.summonMinions(2);
         this.playSound(SoundEvents.ENTITY_ENDER_DRAGON_GROWL, 2.5F, 0.5F);
+        if (!this.casting) {
+            this.triggerAnim("controller", "roar");
+        }
 
         if (this.getWorld() instanceof ServerWorld server) {
             server.spawnParticles(ParticleTypes.WITCH,
@@ -329,7 +363,11 @@ public class PharaohSerpentEntity extends HostileEntity {
         if (this.casting) {
             return false;
         }
-        return super.tryAttack(target);
+        boolean hit = super.tryAttack(target);
+        if (hit) {
+            this.triggerAnim("controller", "bite");
+        }
+        return hit;
     }
 
     // Tomb serpents do not outlive their summoner.

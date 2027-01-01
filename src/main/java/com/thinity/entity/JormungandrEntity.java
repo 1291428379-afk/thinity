@@ -35,6 +35,10 @@ import net.minecraft.util.math.Box;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.*;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -48,12 +52,19 @@ import java.util.UUID;
  * devour (pulls players in, then bites) and charge (straight dash that launches
  * players). Phase two leaves lingering void zones after each charge.
  *
- * <p>The current visual is a black obsidian placeholder cube; the End arena is a
- * simple placeholder platform until dedicated structure/art assets are supplied.
+ * <p>The visual is a giant void-serpent with obsidian/purple scales, glowing
+ * magenta cracks, crystal dorsal fins and horns, driven by custom GeckoLib
+ * geometry, animation and a 512x512 texture.
  */
-public class JormungandrEntity extends HostileEntity {
+public class JormungandrEntity extends HostileEntity implements GeoEntity {
 
     private enum Cast { NONE, DEVOUR, CHARGE }
+
+    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
+    private static final RawAnimation DEVOUR = RawAnimation.begin().thenPlay("devour");
+    private static final RawAnimation CHARGE = RawAnimation.begin().thenPlay("charge");
+    private static final RawAnimation BITE = RawAnimation.begin().thenPlay("bite");
+    private static final RawAnimation ROAR = RawAnimation.begin().thenPlay("roar");
 
     private static final int DEVOUR_CAST_TICKS = 40;
     private static final int CHARGE_CAST_TICKS = 12;
@@ -77,6 +88,7 @@ public class JormungandrEntity extends HostileEntity {
             BossBar.Color.PURPLE,
             BossBar.Style.PROGRESS
     );
+    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
     private boolean secondPhase = false;
     private Cast cast = Cast.NONE;
@@ -121,6 +133,27 @@ public class JormungandrEntity extends HostileEntity {
         this.goalSelector.add(5, new LookAroundGoal(this));
 
         this.targetSelector.add(1, new ActiveTargetGoal<>(this, PlayerEntity.class, true));
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<>(this, "controller", 5, this::predicate)
+                .triggerableAnim("devour", DEVOUR)
+                .triggerableAnim("charge", CHARGE)
+                .triggerableAnim("bite", BITE)
+                .triggerableAnim("roar", ROAR));
+    }
+
+    private <E extends GeoEntity> PlayState predicate(AnimationState<E> event) {
+        if (this.isDead()) {
+            return PlayState.STOP;
+        }
+        return event.setAndContinue(IDLE);
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return this.cache;
     }
 
     @Override
@@ -206,6 +239,7 @@ public class JormungandrEntity extends HostileEntity {
     private void startCast(Cast type) {
         this.cast = type;
         this.getNavigation().stop();
+        this.triggerAnim("controller", type == Cast.CHARGE ? "charge" : "devour");
 
         if (type == Cast.CHARGE) {
             LivingEntity target = this.getTarget();
@@ -419,6 +453,9 @@ public class JormungandrEntity extends HostileEntity {
 
     private void enterSecondPhase() {
         this.secondPhase = true;
+        if (this.cast == Cast.NONE) {
+            this.triggerAnim("controller", "roar");
+        }
         this.getAttributeInstance(EntityAttributes.GENERIC_MOVEMENT_SPEED).setBaseValue(0.35D);
         this.getAttributeInstance(EntityAttributes.GENERIC_ATTACK_DAMAGE).setBaseValue(18.0D);
         this.cooldownTicks = 40;
@@ -437,7 +474,11 @@ public class JormungandrEntity extends HostileEntity {
         if (this.cast != Cast.NONE) {
             return false;
         }
-        return super.tryAttack(target);
+        boolean hit = super.tryAttack(target);
+        if (hit) {
+            this.triggerAnim("controller", "bite");
+        }
+        return hit;
     }
 
     public void setAnchor(BlockPos pos) {

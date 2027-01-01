@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.2.43-alpha - 2027-01-01
+
+### Added
+
+- Replaced the two remaining placeholder boss visuals with original GeckoLib models, animations and 512x512 textures:
+  - **Pharaoh Serpent** (boss, tomb-serpent minions and hatchlings): a crowned cobra with a wide pharaoh-nemes hood (gold/indigo/turquoise stripes), rearing gold uraeus, hanging lappets, gold headband, teal/gold scales, sand belly, crimson jaw and amber eyes. New geo has 11 bones and 15 cubes; animations: `idle` (loop), `summon` (1.5 s), `roar` (1.7 s), `bite` (0.45 s) and `walk` (1.0 s, reused by hatchlings).
+  - **Jormungandr** (boss and hatchlings): a giant void serpent with obsidian/purple scales, glowing magenta cracks, pale lavender belly, crystal dorsal fins, curved crystal horns, a forehead void gem, magenta eyes and ivory fangs. New geo has 10 bones and 28 cubes; animations: `idle` (loop), `devour` (2.0 s), `charge` (0.7 s), `bite` (0.45 s), `roar` (1.2 s) and `walk` (1.0 s, reused by hatchlings).
+- Boss animation controllers:
+  - `PharaohSerpentEntity` now implements `GeoEntity`: idle loop plus triggerable `summon` / `roar` / `bite`; casts trigger `summon` or `roar` in `startCast`, successful melee calls trigger `bite`, and the phase-two transition triggers `roar` when not casting.
+  - `JormungandrEntity` now implements `GeoEntity`: idle loop plus triggerable `devour` / `charge` / `bite` / `roar`; `startCast` triggers `devour` or `charge`, successful melee calls trigger `bite`, and the phase-two transition triggers `roar` when not casting.
+  - `PharaohSerpentMinionEntity` now implements `GeoEntity` with an idle loop and a `bite` trigger on successful melee hits (used by the tomb-serpent minions).
+- Client rendering: new `PharaohSerpentModel`/`PharaohSerpentRenderer` (scale 2.2), `JormungandrModel`/`JormungandrRenderer` (scale 2.6), plus hatchling and tomb-serpent models/renderers that reuse the adult assets at smaller scales. The former obsidian/crying-obsidian block placeholders are no longer registered; the boss bar and all combat logic are unchanged.
+- README/art-source notes updated; version bumped to 0.2.43-alpha. Guide content is unchanged from 0.2.42 (7 categories / 18 entries, 17 built-in pages).
+
+### Verified
+
+- Build clean; 435 JSON valid.
+- Server smoke: summoned `thinity:pharaoh_serpent` (200 HP), `thinity:jormungandr` (200 HP), a tomb serpent and both hatchlings; all remained alive with no server errors. Lowering each boss to 90 HP triggered phase two: Pharaoh Serpent summoned tomb serpents (and the phase-two `roar` animation trigger ran) and Jormungandr's phase-two trigger ran; killing both bosses discarded the tomb serpents and produced no errors. Gameplay values and egg/altar flows were not changed.
+- Offline preview renders of both models from front/back/side were generated from the actual geo+texture to check silhouettes, faces, eyes and texture mapping.
+- Not live-viewed: client-side model/texture loading, animation playback and blending (idle/cast/phase/bite), hitbox-to-model alignment, hatchling/minion visuals and melee feel. These remain a first pass and need an in-game look.
+
 ## 0.2.42-alpha - 2027-01-01
 
 ### Added

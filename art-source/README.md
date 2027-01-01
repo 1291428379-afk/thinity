@@ -10,7 +10,7 @@
 ```
 <id>.geo.json
 ```
-id 约定：`pharaoh_serpent` / `jormungandr` / `quetzalcoatl` / `king_cobra`（眼镜王蛇现缺纹理，模型已有；`quetzalcoatl` 的 geo/动画/贴图已由代码生成，见 `src/main/resources/assets/thinity`）
+id 约定：`pharaoh_serpent` / `jormungandr` / `quetzalcoatl` / `king_cobra`（`pharaoh_serpent`、`jormungandr`、`quetzalcoatl` 的 geo/动画/贴图均已由代码生成，见 `src/main/resources/assets/thinity`；`king_cobra` 现缺纹理，模型已有）
 另外 `blaze_serpent_king` 已有模型。
 
 ### animations/
@@ -28,7 +28,7 @@ id 约定：`pharaoh_serpent` / `jormungandr` / `quetzalcoatl` / `king_cobra`（
 ```
 <id>.png
 ```
-需要：`king_cobra.png`、`pharaoh_serpent.png`、`jormungandr.png`（`quetzalcoatl.png` 已生成：128×128 羽蛇贴图，含翅膀与羽冠 UV）。
+需要：`king_cobra.png`（其余 Boss 贴图均已生成：`pharaoh_serpent.png`、`jormungandr.png`、`quetzalcoatl.png`）。
 
 ### textures/item/
 16×16 或 32×32 PNG，建议：
