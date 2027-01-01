@@ -21,6 +21,10 @@ import net.minecraft.world.gen.GenerationStep;
 public class ModWorldGeneration {
 
     public static void register() {
+        Registry.register(Registries.STRUCTURE_PLACEMENT,
+                Identifier.of(Thinity.MOD_ID, "snake_island_spread"),
+                SnakeIslandStructurePlacement.TYPE);
+
         Registry.register(Registries.BIOME_SOURCE,
                 Identifier.of(Thinity.MOD_ID, "snake_islands"),
                 SnakeIslandBiomeSource.CODEC);

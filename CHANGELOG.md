@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.37-alpha - 2027-01-01
+
+### Added
+
+- Snake Realm structure generation:
+  - Sky Ruin (`thinity:snake_realm_ruin`, 13x9x13 NBT template): broken stone-brick/quartz ruin, four unequal pillars, shroomlight braziers, sculk-altar with jade crown and a chest; all five Snake Realm biomes.
+  - Serpent Hatchery (`thinity:serpent_hatchery`, 11x7x11 NBT template): bone-ribbed nest, sniffer egg + turtle eggs, shroomlights and a chest; Wind-Serpent Meadow, Venom-Fungus Wilds, Snakestone Barrens and Jadecore Quarry.
+  - Custom `thinity:snake_island_spread` structure placement: random-spread candidates are rejected unless the chunk centre lies on an island of radius >= 20 with at least 9 blocks of clearance from the edge; uses `WORLD_SURFACE_WG` projection onto the island top. Registered via `Registries.STRUCTURE_PLACEMENT`.
+  - Structure JSON, template pools, structure sets, biome tags and two chest loot tables (`thinity:chests/snake_realm_ruin`, `thinity:chests/serpent_hatchery`). Loot uses existing materials (Snake Jade, Sculk Ingots, Echo Shards, Sculk Experience, amethyst, bone, food) plus rare templates/Warden Head and rare serpent eggs; no new gear.
+
+### Verified
+
+- Build clean; 294 JSON valid; zero server errors. `/locate structure` finds both structures in `thinity:snake_dimension`; actual forceload generation produced both chests; `/place template` confirms the ruin chest binds `thinity:chests/snake_realm_ruin`; `/loot spawn` works for both tables (5-8 / 5-7 items). Client-side look, random rotation/overlap and live chest opening not yet viewed.
+
 ## 0.2.36-alpha - 2027-01-01
 
 ### Balance pass (recent content)

@@ -232,6 +232,22 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
         };
     }
 
+    /**
+     * Whether a structure can sit at this position: the point must be on an
+     * island that is at least minRadius wide and at least margin blocks from
+     * the island's edge (so the template footprint does not hang over void).
+     */
+    public static boolean isStructureSite(double x, double z, double minRadius, double margin) {
+        Island island = findIsland(x, z);
+        if (island == null || island.radius() < minRadius) {
+            return false;
+        }
+        double usable = Math.max(0.0D, island.radius() - margin);
+        double dx = x - island.centerX();
+        double dz = z - island.centerZ();
+        return dx * dx + dz * dz <= usable * usable;
+    }
+
     // Large groups take priority; scatter islands fill the gaps.
     private static Island findIsland(double x, double z) {
         Island groupIsland = findGroupIsland(x, z);

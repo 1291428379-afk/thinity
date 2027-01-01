@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "thinity:serpent_hatchery",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "thinity:snake_island_spread",
+    "spacing": 8,
+    "separation": 2,
+    "salt": 247810152
+  }
+}

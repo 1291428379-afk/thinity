@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "thinity:snake_realm_ruin",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "thinity:snake_island_spread",
+    "spacing": 7,
+    "separation": 2,
+    "salt": 247810151
+  }
+}
