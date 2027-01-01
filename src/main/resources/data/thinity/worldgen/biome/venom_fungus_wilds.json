@@ -55,7 +55,7 @@
       },
       {
         "type": "thinity:blightcap_slime",
-        "weight": 5,
+        "weight": 4,
         "minCount": 1,
         "maxCount": 1
       }

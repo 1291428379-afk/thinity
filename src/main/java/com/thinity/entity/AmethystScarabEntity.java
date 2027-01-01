@@ -5,9 +5,16 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.ai.goal.ActiveTargetGoal;
+import net.minecraft.entity.ai.goal.LookAroundGoal;
+import net.minecraft.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.entity.ai.goal.RevengeGoal;
+import net.minecraft.entity.ai.goal.SwimGoal;
+import net.minecraft.entity.ai.goal.WanderAroundFarGoal;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.SilverfishEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
@@ -29,8 +36,24 @@ public class AmethystScarabEntity extends SilverfishEntity {
         return SilverfishEntity.createSilverfishAttributes()
                 .add(EntityAttributes.GENERIC_MAX_HEALTH, 12.0D)
                 .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 2.5D)
-                .add(EntityAttributes.GENERIC_ARMOR, 6.0D)
+                .add(EntityAttributes.GENERIC_ARMOR, 5.0D)
                 .add(EntityAttributes.GENERIC_FOLLOW_RANGE, 16.0D);
+    }
+
+    /**
+     * Deliberately does NOT use SilverfishEntity's WanderAndInfestGoal: a
+     * scarab that burrows into stone and vanishes would be a poor biome
+     * encounter (and would infest the floating islands' stone). It keeps
+     * normal hunting, melee, wandering and look goals instead.
+     */
+    @Override
+    protected void initGoals() {
+        this.goalSelector.add(1, new SwimGoal(this));
+        this.goalSelector.add(4, new MeleeAttackGoal(this, 1.0D, false));
+        this.goalSelector.add(6, new WanderAroundFarGoal(this, 0.9D));
+        this.goalSelector.add(8, new LookAroundGoal(this));
+        this.targetSelector.add(1, new RevengeGoal(this));
+        this.targetSelector.add(2, new ActiveTargetGoal<>(this, PlayerEntity.class, true));
     }
 
     @Override

@@ -51,9 +51,9 @@
       },
       {
         "type": "thinity:amethyst_scarab",
-        "weight": 8,
-        "minCount": 2,
-        "maxCount": 4
+        "weight": 7,
+        "minCount": 1,
+        "maxCount": 3
       }
     ]
   },

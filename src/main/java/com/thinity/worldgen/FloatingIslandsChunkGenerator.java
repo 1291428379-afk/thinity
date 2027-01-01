@@ -413,7 +413,8 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
 
         int oreScale = type == IslandType.ORE ? 5 : 1;
         // Snake Jade Ore is a Snake Realm mineral: only ORE islands yield it.
-        if (type == IslandType.ORE && roll < 8) return ModBlocks.SNAKE_JADE_ORE.getDefaultState();
+        // 0.6% of ORE-island stone (the old 0.8% made Jadecore Quarry too rich).
+        if (type == IslandType.ORE && roll < 6) return ModBlocks.SNAKE_JADE_ORE.getDefaultState();
         if (roll < 10 * oreScale) return Blocks.COAL_ORE.getDefaultState();
         if (roll < 18 * oreScale) return Blocks.COPPER_ORE.getDefaultState();
         if (roll < 28 * oreScale) return Blocks.IRON_ORE.getDefaultState();

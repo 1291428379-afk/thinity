@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.2.36-alpha - 2027-01-01
+
+### Balance pass (recent content)
+
+- Sculk Enchanting Table: multi-enchant chance now scales with the tier instead of the old flat 60% multi rate from level 4 onward. Level 4: 60% x1 / 25% x2 / 15% x3 (was 40/15/25/15/5). Level 5: 50% x1 / 20% x2 / 20% x3 / 10% x4 (was 40/15/25/15/5). Level 6 keeps the exciting 40% x1 / 15% x2 / 25% x3 / 15% x4 / 5% x5 distribution. Costs, 6-level exclusivity and multi-enchant start at the third option are unchanged.
+- Sculk Experience recipe: 1 Bottle o' Enchanting + 1 Echo Shard + 1 Sculk now yields 1 (was 2), making 5+5 -> VI promotions and extra VI levels a real choice.
+- Sculk Bone Bow: durability 600 -> 500, enchantability 18 -> 12; arrows now apply Poison II for 4s + Darkness for 2s (was 5s + 3s). Poison-arrow identity is unchanged.
+- Sculk Scepter: targeting range 32 -> 24 blocks. The explicit 10 sonic damage / 6s cooldown / 4-health cost are unchanged.
+- Sculk Pie: Absorption I 10s -> 8s (Night Vision 30s unchanged).
+- Sculk Roast: 9 hunger / 1.2 saturation -> 8 hunger / 1.0 saturation; Strength I 30s -> 20s, Speed I 20s -> 15s.
+- Sculk Echo Brew: Night Vision 90s -> 60s, Regeneration I 8s -> 6s; Glowing 20s (the drawback) unchanged.
+- Snake Realm mobs: Amethyst Scarab armour 6 -> 5, spawn weight 8 -> 7 and group size 2-4 -> 1-3, echo shard chance 1/6 -> 1/8; it also no longer inherits the silverfish burrow-and-vanish goal (it keeps melee, targeting and wandering instead of disappearing into stone). Blightcap Slime spore cooldown 5s -> 6s and radius 4.5 -> 4.0 blocks, spawn weight 5 -> 4; Gale Serpent Sculk Experience chance 1/6 -> 1/8.
+- Snake Jade Ore in ORE islands: 0.8% -> 0.6% of ore-island stone (still a real Snake Realm source).
+- Deliberately unchanged: Sculk Anvil has no "Too Expensive" cap and the same 5+5->VI / existing-VI rules; Sculk Scepter's 10 damage, 6s cooldown and 4-health cost; level 6 still comes only from the Sculk Enchanting Table / VI books; no changes to older bosses, Snake Jade set or enchantments.
+
+### Verified
+
+- Build clean; JSON validation passes. No live combat/table roll test was performed; the above are data/constant changes.
+
 ## 0.2.35-alpha - 2027-01-01
 
 ### Added

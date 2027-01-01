@@ -241,7 +241,7 @@ public class ModItems {
         FoodComponent pieFood = new FoodComponent.Builder()
                 .nutrition(8)
                 .saturationModifier(1.0F)
-                .statusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, 200), 1.0F)
+                .statusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, 160), 1.0F)
                 .statusEffect(new StatusEffectInstance(StatusEffects.NIGHT_VISION, 600), 1.0F)
                 .build();
         SCULK_PIE = register("sculk_pie",
@@ -249,10 +249,10 @@ public class ModItems {
                         "item.thinity.sculk_pie.tooltip"));
 
         FoodComponent roastFood = new FoodComponent.Builder()
-                .nutrition(9)
-                .saturationModifier(1.2F)
-                .statusEffect(new StatusEffectInstance(StatusEffects.STRENGTH, 600), 1.0F)
-                .statusEffect(new StatusEffectInstance(StatusEffects.SPEED, 400), 1.0F)
+                .nutrition(8)
+                .saturationModifier(1.0F)
+                .statusEffect(new StatusEffectInstance(StatusEffects.STRENGTH, 400), 1.0F)
+                .statusEffect(new StatusEffectInstance(StatusEffects.SPEED, 300), 1.0F)
                 .build();
         SCULK_ROAST = register("sculk_roast",
                 new SculkFoodItem(new Item.Settings().food(roastFood), false,
@@ -262,8 +262,8 @@ public class ModItems {
                 .nutrition(1)
                 .saturationModifier(0.2F)
                 .alwaysEdible()
-                .statusEffect(new StatusEffectInstance(StatusEffects.NIGHT_VISION, 1800), 1.0F)
-                .statusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 160), 1.0F)
+                .statusEffect(new StatusEffectInstance(StatusEffects.NIGHT_VISION, 1200), 1.0F)
+                .statusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 120), 1.0F)
                 .statusEffect(new StatusEffectInstance(StatusEffects.GLOWING, 400), 1.0F)
                 .usingConvertsTo(Items.GLASS_BOTTLE)
                 .build();

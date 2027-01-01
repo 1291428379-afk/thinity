@@ -51,10 +51,13 @@ public class SculkEnchantingTableScreenHandler extends ScreenHandler {
     private static final int FIRST_TARGET_LEVEL = 2;
     /** Multi-enchantment rolls start at the third option (30 levels + 3 shards -> level 4). */
     private static final int MULTI_ENCHANT_MIN_LEVEL = 4;
-    private static final float CHANCE_TWO = 0.60F;
-    private static final float CHANCE_THREE = 0.45F;
-    private static final float CHANCE_FOUR = 0.20F;
-    private static final float CHANCE_FIVE = 0.05F;
+    // Indexed by target level - FIRST_TARGET_LEVEL (levels 2..6).
+    // Multi-enchant probability now scales with the tier; level 4 and 5 no
+    // longer share the old top-tier 60% multi-roll rate.
+    private static final float[] CHANCE_TWO = {0.0F, 0.0F, 0.40F, 0.50F, 0.60F};
+    private static final float[] CHANCE_THREE = {0.0F, 0.0F, 0.15F, 0.30F, 0.45F};
+    private static final float[] CHANCE_FOUR = {0.0F, 0.0F, 0.0F, 0.10F, 0.20F};
+    private static final float[] CHANCE_FIVE = {0.0F, 0.0F, 0.0F, 0.0F, 0.05F};
 
     private final Inventory inventory;
     @Nullable
@@ -225,27 +228,31 @@ public class SculkEnchantingTableScreenHandler extends ScreenHandler {
     }
 
     /**
-     * First two options (levels 2-3) roll a single enchantment. From the third
-     * option (30 levels + 3 shards -> level 4) onward:
-     * 40% -> 1, 15% -> 2, 25% -> 3, 15% -> 4, 5% -> 5 enchantments
-     * (equivalently: 60% at least 2, 45% at least 3, 20% at least 4,
-     * 5% at least 5).
+     * First two options (levels 2-3) roll a single enchantment. Multi-enchant
+     * rolls still start at the third option (level 4), but the chance scales
+     * with the chosen tier:
+     * <ul>
+     *   <li>level 4: 60% x1, 25% x2, 15% x3</li>
+     *   <li>level 5: 50% x1, 20% x2, 20% x3, 10% x4</li>
+     *   <li>level 6: 40% x1, 15% x2, 25% x3, 15% x4, 5% x5</li>
+     * </ul>
      */
     private static int rollEnchantCount(ServerWorld world, int targetLevel) {
-        if (targetLevel < MULTI_ENCHANT_MIN_LEVEL) {
+        if (targetLevel < MULTI_ENCHANT_MIN_LEVEL || targetLevel > 6) {
             return 1;
         }
+        int index = targetLevel - FIRST_TARGET_LEVEL;
         float roll = world.getRandom().nextFloat();
-        if (roll < CHANCE_FIVE) {
+        if (roll < CHANCE_FIVE[index]) {
             return 5;
         }
-        if (roll < CHANCE_FOUR) {
+        if (roll < CHANCE_FOUR[index]) {
             return 4;
         }
-        if (roll < CHANCE_THREE) {
+        if (roll < CHANCE_THREE[index]) {
             return 3;
         }
-        if (roll < CHANCE_TWO) {
+        if (roll < CHANCE_TWO[index]) {
             return 2;
         }
         return 1;

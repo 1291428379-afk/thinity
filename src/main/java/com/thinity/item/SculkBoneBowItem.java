@@ -20,8 +20,8 @@ import java.util.List;
  */
 public class SculkBoneBowItem extends BowItem {
 
-    public static final int DURABILITY = 600;
-    public static final int ENCHANTABILITY = 18;
+    public static final int DURABILITY = 500;
+    public static final int ENCHANTABILITY = 12;
 
     public SculkBoneBowItem(Settings settings) {
         super(settings);

@@ -26,7 +26,7 @@ import java.util.List;
 
 /**
  * Sculk Scepter: right-click to unleash the Warden's sonic boom at the first
- * living entity in your line of sight (up to 32 blocks, not through blocks).
+ * living entity in your line of sight (up to 24 blocks, not through blocks).
  *
  * <p>The sonic boom deals 10 sonic-boom damage (the vanilla Warden damage
  * type, so it bypasses armor and shields), applies a small knockback, and
@@ -39,7 +39,7 @@ public class SculkScepterItem extends Item {
     public static final int COOLDOWN_TICKS = 120; // 6 seconds
     public static final float HEALTH_COST = 4.0F; // 2 hearts
     public static final float SONIC_BOOM_DAMAGE = 10.0F;
-    public static final double TARGET_RANGE = 32.0D;
+    public static final double TARGET_RANGE = 24.0D;
 
     public SculkScepterItem(Settings settings) {
         super(settings);

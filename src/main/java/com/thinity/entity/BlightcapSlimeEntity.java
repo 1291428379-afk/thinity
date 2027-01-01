@@ -51,7 +51,7 @@ public class BlightcapSlimeEntity extends SlimeEntity {
 
         boolean pulsed = false;
         for (PlayerEntity player : serverWorld.getEntitiesByClass(PlayerEntity.class,
-                this.getBoundingBox().expand(4.5D),
+                this.getBoundingBox().expand(4.0D),
                 player -> player.isAlive() && !player.isCreative() && !player.isSpectator())) {
             player.addStatusEffect(new StatusEffectInstance(StatusEffects.POISON, 80, 0));
             player.addStatusEffect(new StatusEffectInstance(StatusEffects.DARKNESS, 60, 0));
@@ -63,7 +63,7 @@ public class BlightcapSlimeEntity extends SlimeEntity {
                     SoundEvents.ENTITY_SLIME_JUMP, SoundCategory.HOSTILE, 0.9F, 0.65F);
             serverWorld.spawnParticles(ParticleTypes.SCULK_SOUL,
                     this.getX(), this.getBodyY(0.5D), this.getZ(), 20, 1.3D, 0.5D, 1.3D, 0.02D);
-            this.sporeCooldown = 100;
+            this.sporeCooldown = 120;
         } else {
             this.sporeCooldown = 20;
         }

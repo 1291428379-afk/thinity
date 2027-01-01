@@ -13,13 +13,13 @@ import net.minecraft.world.World;
 /**
  * Projectile fired by the Sculk Bone Bow. Reuses vanilla arrow physics,
  * rendering and pickup; on hitting a living entity it applies Poison II for
- * 5 seconds and Darkness for 3 seconds.
+ * 4 seconds and Darkness for 2 seconds.
  */
 public class SculkBoneArrowEntity extends ArrowEntity {
 
-    public static final int POISON_TICKS = 100;
+    public static final int POISON_TICKS = 80;
     public static final int POISON_AMPLIFIER = 1;
-    public static final int DARKNESS_TICKS = 60;
+    public static final int DARKNESS_TICKS = 40;
 
     public SculkBoneArrowEntity(EntityType<? extends SculkBoneArrowEntity> entityType, World world) {
         super(entityType, world);
