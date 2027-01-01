@@ -1,5 +1,6 @@
 package com.thinity.worldgen;
 
+import com.thinity.block.ModBlocks;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.block.BlockState;
@@ -53,6 +54,14 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
     // Sparse standalone islands fill the gaps between groups.
     private static final int SCATTER_SPACING_BLOCKS = 6 * 16;
     private static final float SCATTER_CHANCE = 0.7F;
+
+    // Order must match dimension/snake_dimension.json and SnakeIslandBiomeSource.
+    public static final int BIOME_COUNT = 5;
+    public static final int BIOME_WIND_MEADOW = 0;
+    public static final int BIOME_AMETHYST_SKY_ISLES = 1;
+    public static final int BIOME_VENOM_FUNGUS_WILDS = 2;
+    public static final int BIOME_SNAKESTONE_BARRENS = 3;
+    public static final int BIOME_JADECORE_QUARRY = 4;
 
     // Every column used to recompute these layouts (and the islands inside them).
     // The values only depend on the cell coordinates, so they are safe to cache.
@@ -197,6 +206,30 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
     public static double[] getGroupCenter(long cellX, long cellZ) {
         GroupLayout layout = layoutFor(cellX, cellZ);
         return new double[]{layout.center().centerX(), layout.center().centerZ()};
+    }
+
+    /**
+     * The Snake Realm biome index for a block position. On an island this is
+     * the island's type; in the void it falls back to the nearest group centre
+     * island's type.
+     */
+    public static int getBiomeIndexAt(double x, double z) {
+        Island island = findIsland(x, z);
+        IslandType type;
+        if (island != null) {
+            type = island.type();
+        } else {
+            long cellX = Math.round(x / GROUP_SPACING_BLOCKS);
+            long cellZ = Math.round(z / GROUP_SPACING_BLOCKS);
+            type = layoutFor(cellX, cellZ).center().type();
+        }
+        return switch (type) {
+            case GRASS -> BIOME_WIND_MEADOW;
+            case CRYSTAL -> BIOME_AMETHYST_SKY_ISLES;
+            case MUSHROOM -> BIOME_VENOM_FUNGUS_WILDS;
+            case STONE -> BIOME_SNAKESTONE_BARRENS;
+            case ORE -> BIOME_JADECORE_QUARRY;
+        };
     }
 
     // Large groups take priority; scatter islands fill the gaps.
@@ -379,6 +412,8 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
         }
 
         int oreScale = type == IslandType.ORE ? 5 : 1;
+        // Snake Jade Ore is a Snake Realm mineral: only ORE islands yield it.
+        if (type == IslandType.ORE && roll < 8) return ModBlocks.SNAKE_JADE_ORE.getDefaultState();
         if (roll < 10 * oreScale) return Blocks.COAL_ORE.getDefaultState();
         if (roll < 18 * oreScale) return Blocks.COPPER_ORE.getDefaultState();
         if (roll < 28 * oreScale) return Blocks.IRON_ORE.getDefaultState();

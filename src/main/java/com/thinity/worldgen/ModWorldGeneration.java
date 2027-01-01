@@ -21,6 +21,10 @@ import net.minecraft.world.gen.GenerationStep;
 public class ModWorldGeneration {
 
     public static void register() {
+        Registry.register(Registries.BIOME_SOURCE,
+                Identifier.of(Thinity.MOD_ID, "snake_islands"),
+                SnakeIslandBiomeSource.CODEC);
+
         Registry.register(Registries.CHUNK_GENERATOR,
                 Identifier.of(Thinity.MOD_ID, "floating_islands"),
                 FloatingIslandsChunkGenerator.CODEC);

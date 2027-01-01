@@ -3,8 +3,14 @@
   "generator": {
     "type": "thinity:floating_islands",
     "biome_source": {
-      "type": "minecraft:fixed",
-      "biome": "thinity:floating_islands"
+      "type": "thinity:snake_islands",
+      "biomes": [
+        "thinity:wind_serpent_meadow",
+        "thinity:amethyst_sky_isles",
+        "thinity:venom_fungus_wilds",
+        "thinity:snakestone_barrens",
+        "thinity:jadecore_quarry"
+      ]
     }
   }
 }

@@ -197,5 +197,10 @@
   "item.thinity.sculk_roast.tooltip": "When eaten: Strength I 30s · Speed I 20s",
   "item.thinity.sculk_echo_brew": "Sculk Echo Brew",
   "item.thinity.sculk_echo_brew.tooltip": "When drunk: Night Vision 90s · Regeneration I 8s · Glowing 20s",
-  "item.thinity.sculk_echo_brew.tooltip2": "Echoes will reveal your position"
+  "item.thinity.sculk_echo_brew.tooltip2": "Echoes will reveal your position",
+  "biome.thinity.wind_serpent_meadow": "Wind-Serpent Meadow",
+  "biome.thinity.amethyst_sky_isles": "Amethyst Sky Isles",
+  "biome.thinity.venom_fungus_wilds": "Venom-Fungus Wilds",
+  "biome.thinity.snakestone_barrens": "Snakestone Barrens",
+  "biome.thinity.jadecore_quarry": "Jadecore Quarry"
 }

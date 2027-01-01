@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.2.34-alpha - 2027-01-01
+
+### Added
+
+- Five Snake Realm biomes driven by a new custom `thinity:snake_islands` biome source (per-island-type selection; void falls back to the nearest group-centre island type):
+  - Wind-Serpent Meadow (`wind_serpent_meadow`): grass islands, bright cyan sky, cloud wind particles, snake herds (2-5), occasional snake hiss, plains vegetation.
+  - Amethyst Sky Isles (`amethyst_sky_isles`): crystal islands, violet sky/fog, end-rod sparkles, amethyst chime additions, snakes + sculk bats.
+  - Venom-Fungus Wilds (`venom_fungus_wilds`): mushroom islands, dark teal sky/fog, sculk-soul particles, soul-sand-valley wind loop, hisses, sculk snakes/crawlers/bats/spiders.
+  - Snakestone Barrens (`snakestone_barrens`): stone islands, pale grey-blue sky, drifting white ash, snakes + rare sculk spiders.
+  - Jadecore Quarry (`jadecore_quarry`): ore islands, jade-green sky/fog, glow particles, chimes, snakes + sculk bats.
+- Each biome has its own sky/fog/water/grass/foliage colours, ambient loop + mood/additions sounds and particle config. Existing Snake Realm portal/dimension type are unchanged.
+- Snake Jade Ore now generates in Snake Realm ORE islands (0.8% of ORE-island stone, replacing some plain stone before the vanilla ore rolls; existing vanilla ores remain).
+- Bilingual biome names.
+
+### Verified
+
+- Server smoke: custom biome source loads cleanly; all five biomes can be located in `thinity:snake_dimension`; a 32x32x100 sample of the ORE group-centre island replaced 346 Snake Jade Ore blocks; zero server errors. Client-side sky/fog colours, particles, ambient sounds and natural spawn tables still need an in-game look.
+
 ## 0.2.33-alpha - 2027-01-01
 
 ### Added

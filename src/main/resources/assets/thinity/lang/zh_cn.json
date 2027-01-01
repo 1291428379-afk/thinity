@@ -197,5 +197,10 @@
   "item.thinity.sculk_roast.tooltip": "食用：力量 I 30 秒 · 速度 I 20 秒",
   "item.thinity.sculk_echo_brew": "幽匿回响饮",
   "item.thinity.sculk_echo_brew.tooltip": "饮用：夜视 90 秒 · 再生 I 8 秒 · 发光 20 秒",
-  "item.thinity.sculk_echo_brew.tooltip2": "回响会暴露你的位置 20 秒"
+  "item.thinity.sculk_echo_brew.tooltip2": "回响会暴露你的位置 20 秒",
+  "biome.thinity.wind_serpent_meadow": "风蛇草甸",
+  "biome.thinity.amethyst_sky_isles": "紫晶浮岛",
+  "biome.thinity.venom_fungus_wilds": "蚀蛇菌原",
+  "biome.thinity.snakestone_barrens": "蛇骨石原",
+  "biome.thinity.jadecore_quarry": "蛇玉矿原"
 }
