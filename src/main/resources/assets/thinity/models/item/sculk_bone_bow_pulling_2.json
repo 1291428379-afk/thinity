@@ -1,0 +1,6 @@
+{
+  "parent": "thinity:item/sculk_bone_bow",
+  "textures": {
+    "layer0": "thinity:item/sculk_bone_bow_pulling_2"
+  }
+}

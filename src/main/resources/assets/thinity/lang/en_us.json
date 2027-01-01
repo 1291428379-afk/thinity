@@ -174,5 +174,9 @@
   "container.thinity.sculk_anvil": "Sculk Anvil",
   "item.thinity.sculk_experience": "Sculk Experience",
   "screen.thinity.sculk_anvil.sculk_experience": "Sculk Experience",
-  "screen.thinity.sculk_anvil.need_experience": "Need Sculk Experience: %s"
+  "screen.thinity.sculk_anvil.need_experience": "Need Sculk Experience: %s",
+  "item.thinity.sculk_bone_bow": "Sculk Bone Bow",
+  "item.thinity.sculk_bone_bow.tooltip": "On hit: Poison II (5s) + Darkness (3s)",
+  "item.thinity.sculk_bone_bow.tooltip2": "Sculk arrows of bone and venom",
+  "entity.thinity.sculk_bone_arrow": "Sculk Bone Arrow"
 }

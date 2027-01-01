@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.30-alpha - 2027-01-01
+
+### Added
+
+- Sculk Bone Bow (`thinity:sculk_bone_bow`): 3 Bones + 2 Sculk Ingots + 3 String in a bow shape; 600 durability, 18 enchantability, custom pull-state textures/models, COMBAT creative tab entry, bow-enchantment and durability tags so it works with the Sculk Enchanting Table, Sculk Anvil and vanilla bow enchantments.
+- Sculk Bone Arrow (`thinity:sculk_bone_arrow`): projectile fired by the bow; on hitting a living entity applies Poison II for 5 seconds and Darkness for 3 seconds, with soul particles. Reuses vanilla arrow physics, renderer and pickup.
+- Bilingual item/entity names and item tooltip (Poison II 5s + Darkness 3s).
+
+### Verified
+
+- Server test: arrow hit a cow and applied poison (amplifier 1) and darkness; cow took arrow damage; item registration and server start clean.
+
 ## 0.2.29-alpha - 2026-12-27
 
 ### Added

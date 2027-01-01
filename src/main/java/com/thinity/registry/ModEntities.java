@@ -20,6 +20,7 @@ import com.thinity.entity.SculkSnakeEntity;
 import com.thinity.entity.SculkBatEntity;
 import com.thinity.entity.SculkCrawlerEntity;
 import com.thinity.entity.SculkSpiderEntity;
+import com.thinity.entity.SculkBoneArrowEntity;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
@@ -173,6 +174,15 @@ public class ModEntities {
             Identifier.of(Thinity.MOD_ID, "sculk_spider"),
             EntityType.Builder.create(SculkSpiderEntity::new, SpawnGroup.MONSTER)
                     .dimensions(1.4F, 0.9F)
+                    .build()
+    );
+
+    /** Projectile fired by the Sculk Bone Bow. */
+    public static final EntityType<SculkBoneArrowEntity> SCULK_BONE_ARROW = Registry.register(
+            Registries.ENTITY_TYPE,
+            Identifier.of(Thinity.MOD_ID, "sculk_bone_arrow"),
+            EntityType.Builder.<SculkBoneArrowEntity>create(SculkBoneArrowEntity::new, SpawnGroup.MISC)
+                    .dimensions(0.5F, 0.5F)
                     .build()
     );
 

@@ -42,6 +42,7 @@ import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
 import net.minecraft.client.render.entity.PlayerEntityRenderer;
 import net.minecraft.client.gui.screen.ingame.HandledScreens;
+import net.minecraft.client.render.entity.ArrowEntityRenderer;
 
 /**
  * Client-only renderer setup. Kept separate from the common initializer so a
@@ -100,6 +101,7 @@ public class ThinityClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.SCULK_BAT, SculkBatRenderer::new);
         EntityRendererRegistry.register(ModEntities.SCULK_CRAWLER, SculkCrawlerRenderer::new);
         EntityRendererRegistry.register(ModEntities.SCULK_SPIDER, SculkSpiderRenderer::new);
+        EntityRendererRegistry.register(ModEntities.SCULK_BONE_ARROW, ArrowEntityRenderer::new);
         EntityRendererRegistry.register(ModEntities.SNAKE_PHANTOM, SnakePhantomRenderer::new);
 
         EntityRendererRegistry.register(ModEntities.BLAZE_SERPENT_KING, BlazeSerpentKingRenderer::new);
