@@ -4,7 +4,7 @@ Fabric mod for Minecraft 1.21.1 with a snake-themed dimension, bosses, armor and
 
 ## Version
 
-**Alpha 0.2.39** - technical alpha. Beta work is in progress on `main`.
+**Alpha 0.2.40** - technical alpha. Beta work is in progress on `main`.
 
 This is not a complete 5-boss release. See **Known Issues** below before playing.
 
@@ -22,7 +22,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 
 1. Install Fabric Loader for Minecraft 1.21.1.
 2. Put Fabric API in the `mods` folder.
-3. Put `thinity-0.2.39-alpha.jar` in the `mods` folder.
+3. Put `thinity-0.2.40-alpha.jar` in the `mods` folder.
 4. Start the game with the Fabric 1.21.1 profile.
 
 ## Current Content
@@ -40,10 +40,15 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
   - **Amethyst-Inlaid Snakestone** (4 Snakestone Bricks + 1 Amethyst Shard -> 4), **Frost Crystal Block** (4 Packed Ice + 1 Amethyst Shard -> 4, light level 4), **Ashen Bricks** (2x2 Blackstone -> 4).
   - New original 16x16 textures: snakestone scales, bricks, cracked bricks, chiseled serpent glyph, fluted pillar, serpent grass top/side, jade block, jade lamp, amethyst inlays, frost crystals, ember-lit ashen bricks.
 - Snake Realm structures (newly generated chunks only; use `/locate structure thinity:snake_realm_ruin` / `thinity:serpent_hatchery`):
-  - **Sky Ruin** (`thinity:snake_realm_ruin`): a 13x9x13 broken stone-brick/quartz ruin with four varying corner pillars, shroomlight braziers, a sculk-ingot/jade altar and a loot chest. Can appear on large enough islands in all nine Snake Realm biomes.
+  - **Sky Ruin** (`thinity:snake_realm_ruin`, rebuilt with the new Snake Realm building set): a 13x9x13 broken Snakestone Brick ruin with cracked/chiseled Snakestone, four unequal Snakestone Pillar corners, Snakestone Brick Stair/Slab steps, Amethyst-Inlaid Snakestone floor inlays, a Snake Jade Block altar with a Snake Jade Lamp, and a loot chest. Can appear on large enough islands in all nine Snake Realm biomes.
   - **Serpent Hatchery** (`thinity:serpent_hatchery`): an 11x7x11 bone-ribbed nest with sniffer/turtle eggs, shroomlights and a loot chest. Appears in all Snake Realm biomes except Amethyst Sky Isles.
+  - Four new biome-themed ruins built from the new block set (each has its own chest and loot table):
+    - **Jade Shrine** (`thinity:jade_shrine`, 9x8x9): four Snakestone Pillar corners with Snake Jade Lamp tops, a Snake Jade Block/Lamp altar, Amethyst-Inlaid Snakestone and a chest; Jadecore Quarry, Amethyst Sky Isles, Serpentwood Thicket and Snakestone Barrens. Loot: `thinity:chests/jade_shrine`.
+    - **Ashen Watchtower** (`thinity:ashen_watchtower`, 9x11x9): a broken Ashen Brick tower with Snakestone Pillar spines, doorway, windows, battlements, broken cross-beams and a Snake Jade Lamp; Cinder Serpent Wastes. Loot: `thinity:chests/ashen_watchtower`.
+    - **Frost Obelisk** (`thinity:frost_obelisk`, 7x12x7): a Frost Crystal and Snakestone Pillar obelisk on a stepped Snakestone/Amethyst-Inlaid pedestal, with side crystals and Snake Jade Lamp; Frostscale Expanse. Loot: `thinity:chests/frost_obelisk`.
+    - **Dune Arch** (`thinity:dune_arch`, 9x7x9): a Snakestone Brick arch on two Snakestone Pillar legs with Chiseled Snakestone keystone, Amethyst-Inlaid accents, a fallen pillar and lamp posts; Drifting Dunes. Loot: `thinity:chests/dune_arch`.
   - A custom `thinity:snake_island_spread` placement only accepts candidate chunks on islands at least 20 blocks in radius and keeps the template footprint 9 blocks clear of the edge, so structures do not start in void or hang off small islands; `WORLD_SURFACE_WG` projects them onto the island top.
-  - Structure chests (5-8 rolls for ruins, 5-7 for hatcheries): Snake Jade, Sculk Ingots, Echo Shards, Sculk Experience, diamonds/gold, amethyst, bone, Sculk Berries, rare Snake Jade Smithing Template/Warden Head; hatcheries also carry feathers, phantom membranes, Sculk Roast and rare serpent eggs (King Cobra, Blaze Serpent, Pharaoh Serpent, Jormungandr).
+  - Structure chests (4-7 rolls for jade shrine / watchtower / obelisk / dune arch; 5-8 for ruins, 5-7 for hatcheries): Snake Jade, Sculk Ingots, Echo Shards, Sculk Experience, diamonds/gold, amethyst, bone, Sculk Berries and the new building blocks; rare Snake Jade Smithing Template/Warden Head; hatcheries also carry feathers, phantom membranes, Sculk Roast and rare serpent eggs (King Cobra, Blaze Serpent, Pharaoh Serpent, Jormungandr).
 - Snake Realm exclusive creatures (all have spawn eggs in the Spawn Eggs tab and natural biome spawns):
   - Gale Serpent (`thinity:gale_serpent`, Wind-Serpent Meadow + Amethyst Sky Isles): a hovering wind serpent with 18 HP. It circles its home island, dives at survival players within 16 blocks for 2 damage, knockback and Slowness I (2s), with cloud/white-ash particles and a phantom swoop. Drops 1-3 feathers, a 1/3 chance of a phantom membrane, and a 1/8 chance of Sculk Experience. Spawn weight 6 (1-2) in the meadow, 3 (1) in the sky isles.
   - Amethyst Scarab (`thinity:amethyst_scarab`, Amethyst Sky Isles): a crystal-armoured silverfish relative with 12 HP, 5 armour and a 2.5-damage bite that applies Slowness II for 3s with amethyst chimes and end-rod sparks. Drops 1-2 amethyst shards and a 1/8 chance of an echo shard. Spawn weight 7 (1-3).

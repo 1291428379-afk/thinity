@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "thinity:jade_shrine",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "thinity:snake_island_spread",
+    "spacing": 9,
+    "separation": 3,
+    "salt": 247810161
+  }
+}

@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.40-alpha - 2027-01-01
+
+### Added
+
+- Rebuilt the Sky Ruin (`snake_realm_ruin`, 13x9x13) using the new block set: Snakestone Bricks/cracked/chiseled, Snakestone Pillar corners, Brick Stair/Slab steps, Amethyst-Inlaid floor inlays, Snake Jade Block/Lamp altar and chest; same loot table.
+- Four new biome-themed ruins (NBT templates, structure JSON, template pools, structure sets, custom island placement, biome tags and chest loot tables):
+  - Jade Shrine (`jade_shrine`, 9x8x9; Jadecore Quarry / Amethyst Sky Isles / Serpentwood Thicket / Snakestone Barrens): pillar-ringed jade altar, Snake Jade Lamps, Amethyst-Inlaid accents, chest `thinity:chests/jade_shrine`.
+  - Ashen Watchtower (`ashen_watchtower`, 9x11x9; Cinder Serpent Wastes): broken Ashen Brick tower with doorway, windows, battlements, Snakestone Pillar spines, cross-beams and lamp; chest `thinity:chests/ashen_watchtower`.
+  - Frost Obelisk (`frost_obelisk`, 7x12x7; Frostscale Expanse): stepped Snakestone/Amethyst-Inlaid pedestal with a Frost Crystal + Snakestone Pillar obelisk, side crystals and Snake Jade Lamp; chest `thinity:chests/frost_obelisk`.
+  - Dune Arch (`dune_arch`, 9x7x9; Drifting Dunes): Snakestone arch with pillar legs, Chiseled Snakestone keystone, Amethyst-Inlaid accents, fallen pillar and lamp posts; chest `thinity:chests/dune_arch`.
+- New chest loot tables (4-7 uniform rolls) reusing existing Snake Realm materials, rare templates/Warden Head, and new building blocks (Jade Shrine: jade block/template; Ashen Watchtower: ashen bricks; Frost Obelisk: frost crystal blocks; Dune Arch: inlaid snakestone).
+
+### Verified
+
+- Build clean; 390 JSON valid; zero server errors. `/place template` confirmed all five ruin chests bind the right LootTables; `/loot spawn` works for all four new tables (4-5 items); `/locate structure` finds all four new ruins in `thinity:snake_dimension`; actual forceload generation produced one chest from each new ruin (broader Y scan); rebuilt Sky Ruin template chest also confirmed. Client-side visuals/rotation overlap not viewed.
+
 ## 0.2.39-alpha - 2027-01-01
 
 ### Added
