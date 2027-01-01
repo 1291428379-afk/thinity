@@ -208,5 +208,9 @@
   "entity.thinity.amethyst_scarab": "紫晶甲虫",
   "item.thinity.amethyst_scarab_spawn_egg": "紫晶甲虫刷怪蛋",
   "entity.thinity.blightcap_slime": "蚀菌史莱姆",
-  "item.thinity.blightcap_slime_spawn_egg": "蚀菌史莱姆刷怪蛋"
+  "item.thinity.blightcap_slime_spawn_egg": "蚀菌史莱姆刷怪蛋",
+  "biome.thinity.serpentwood_thicket": "蛇影密林",
+  "biome.thinity.drifting_dunes": "流沙蛇漠",
+  "biome.thinity.frostscale_expanse": "霜蛇冰原",
+  "biome.thinity.cinder_serpent_wastes": "蛇烬荒原"
 }

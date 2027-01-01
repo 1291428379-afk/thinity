@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.2.38-alpha - 2027-01-01
+
+### Added
+
+- Four new Snake Realm biomes with matching new floating-island types (`BIOME_COUNT` 5 -> 9; order in dimension JSON: wind meadow, amethyst sky isles, venom-fungus wilds, snakestone barrens, jadecore quarry, serpentwood thicket, drifting dunes, frostscale expanse, cinder serpent wastes):
+  - Serpentwood Thicket (`serpentwood_thicket`, JUNGLE): grass/dirt islands, jungle trees + warm flowers + ferns as features, green glow firefly particles, basalt-deltas wind loop, snake hisses, snakes (14, 2-4) + sculk bats/crawlers; random ferns on top.
+  - Drifting Dunes (`drifting_dunes`, DESERT): sand/sandstone islands, dead bushes and cacti features, warm dune sky/fog, white-ash dust, hisses, snakes (9, 1-3) + sculk crawlers; random dead bushes on top.
+  - Frostscale Expanse (`frostscale_expanse`, FROST): snow/packed-ice islands, snowy trees/flowers, snowflake particles, hisses, snakes (7, 1-3) + amethyst scarabs/sculk bats; random thin snow layers on top.
+  - Cinder Serpent Wastes (`cinder_serpent_wastes`, ASHEN): basalt/blackstone islands, smoky dark sky/fog, ash particles, soul-sand-valley loop, hisses, sculk snakes/crawlers/bats/spiders (no passive snakes); no vegetation.
+- Island-type roll rebalanced to 9 types while keeping ORE exactly on the old 65..79 range (existing Jadecore Quarry large islands and 0.6% Snake Jade Ore stay in place): GRASS 0-29, JUNGLE 30-42, STONE 43-52, DESERT 53-64, ORE 65-79, CRYSTAL 80-85, FROST 86-89, MUSHROOM 90-94, ASHEN 95-99.
+- Sky Ruin now allowed in all nine biomes; Serpent Hatchery allowed in all except Amethyst Sky Isles.
+- Bilingual names for the four new biomes.
+
+### Verified
+
+- Build clean; 298 JSON valid; zero server errors. `/locate biome` finds all nine Snake Realm biomes in `thinity:snake_dimension`; Snake Jade Ore still generates on the Jadecore Quarry sample (254 replaced blocks in the 32x32x100 sample). Client-side sky/fog/particles/sounds, tree/fern/cactus growth and natural spawn tables not yet viewed live.
+
 ## 0.2.37-alpha - 2027-01-01
 
 ### Added

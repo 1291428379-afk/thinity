@@ -1,0 +1,73 @@
+{
+  "temperature": 1.0,
+  "downfall": 0.2,
+  "has_precipitation": false,
+  "effects": {
+    "sky_color": 3810336,
+    "fog_color": 4860706,
+    "water_color": 5913386,
+    "water_fog_color": 2365203,
+    "grass_color": 8018746,
+    "foliage_color": 7031346,
+    "particle": {
+      "options": {
+        "type": "minecraft:ash"
+      },
+      "probability": 0.03
+    },
+    "ambient_sound": "minecraft:ambient.soul_sand_valley.loop",
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 4800,
+      "offset": 2.0,
+      "block_search_extent": 8
+    },
+    "additions_sound": {
+      "sound": "thinity:entity.snake.hiss",
+      "tick_chance": 0.001
+    }
+  },
+  "spawners": {
+    "monster": [
+      {
+        "type": "thinity:sculk_snake",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "thinity:sculk_crawler",
+        "weight": 6,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "thinity:sculk_spider",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "thinity:sculk_bat",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ]
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ]
+}

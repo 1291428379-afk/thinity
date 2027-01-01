@@ -56,12 +56,16 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
     private static final float SCATTER_CHANCE = 0.7F;
 
     // Order must match dimension/snake_dimension.json and SnakeIslandBiomeSource.
-    public static final int BIOME_COUNT = 5;
+    public static final int BIOME_COUNT = 9;
     public static final int BIOME_WIND_MEADOW = 0;
     public static final int BIOME_AMETHYST_SKY_ISLES = 1;
     public static final int BIOME_VENOM_FUNGUS_WILDS = 2;
     public static final int BIOME_SNAKESTONE_BARRENS = 3;
     public static final int BIOME_JADECORE_QUARRY = 4;
+    public static final int BIOME_SERPENTWOOD_THICKET = 5;
+    public static final int BIOME_DRIFTING_DUNES = 6;
+    public static final int BIOME_FROSTSCALE_EXPANSE = 7;
+    public static final int BIOME_CINDER_SERPENT_WASTES = 8;
 
     // Every column used to recompute these layouts (and the islands inside them).
     // The values only depend on the cell coordinates, so they are safe to cache.
@@ -136,6 +140,12 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
                             chunk.setBlockState(pos, mushroom, false);
                         } else if (island.type() == IslandType.CRYSTAL) {
                             chunk.setBlockState(pos, Blocks.AMETHYST_CLUSTER.getDefaultState(), false);
+                        } else if (island.type() == IslandType.JUNGLE) {
+                            chunk.setBlockState(pos, Blocks.FERN.getDefaultState(), false);
+                        } else if (island.type() == IslandType.DESERT) {
+                            chunk.setBlockState(pos, Blocks.DEAD_BUSH.getDefaultState(), false);
+                        } else if (island.type() == IslandType.FROST) {
+                            chunk.setBlockState(pos, Blocks.SNOW.getDefaultState(), false);
                         }
                     }
                 }
@@ -229,6 +239,10 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
             case MUSHROOM -> BIOME_VENOM_FUNGUS_WILDS;
             case STONE -> BIOME_SNAKESTONE_BARRENS;
             case ORE -> BIOME_JADECORE_QUARRY;
+            case JUNGLE -> BIOME_SERPENTWOOD_THICKET;
+            case DESERT -> BIOME_DRIFTING_DUNES;
+            case FROST -> BIOME_FROSTSCALE_EXPANSE;
+            case ASHEN -> BIOME_CINDER_SERPENT_WASTES;
         };
     }
 
@@ -410,11 +424,17 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
 
     private static IslandType randomIslandType(Random random) {
         int roll = random.nextInt(100);
-        if (roll < 45) return IslandType.GRASS;
-        if (roll < 65) return IslandType.STONE;
+        // ORE stays on the 65..79 roll so existing large ore islands remain in
+        // the same places; the other new island types fill the freed ranges.
+        if (roll < 30) return IslandType.GRASS;
+        if (roll < 43) return IslandType.JUNGLE;
+        if (roll < 53) return IslandType.STONE;
+        if (roll < 65) return IslandType.DESERT;
         if (roll < 80) return IslandType.ORE;
-        if (roll < 92) return IslandType.CRYSTAL;
-        return IslandType.MUSHROOM;
+        if (roll < 86) return IslandType.CRYSTAL;
+        if (roll < 90) return IslandType.FROST;
+        if (roll < 95) return IslandType.MUSHROOM;
+        return IslandType.ASHEN;
     }
 
     // ORE islands have a much higher ore density than normal islands.
@@ -453,7 +473,11 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
         STONE(Blocks.STONE, Blocks.STONE, false),
         ORE(Blocks.STONE, Blocks.STONE, false),
         CRYSTAL(Blocks.AMETHYST_BLOCK, Blocks.CALCITE, false),
-        MUSHROOM(Blocks.MYCELIUM, Blocks.DIRT, true);
+        MUSHROOM(Blocks.MYCELIUM, Blocks.DIRT, true),
+        JUNGLE(Blocks.GRASS_BLOCK, Blocks.DIRT, true),
+        DESERT(Blocks.SAND, Blocks.SANDSTONE, true),
+        FROST(Blocks.SNOW_BLOCK, Blocks.PACKED_ICE, true),
+        ASHEN(Blocks.BASALT, Blocks.BLACKSTONE, true);
 
         private final BlockState topBlock;
         private final BlockState fillerBlock;

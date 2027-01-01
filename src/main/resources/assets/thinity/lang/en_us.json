@@ -208,5 +208,9 @@
   "entity.thinity.amethyst_scarab": "Amethyst Scarab",
   "item.thinity.amethyst_scarab_spawn_egg": "Amethyst Scarab Spawn Egg",
   "entity.thinity.blightcap_slime": "Blightcap Slime",
-  "item.thinity.blightcap_slime_spawn_egg": "Blightcap Slime Spawn Egg"
+  "item.thinity.blightcap_slime_spawn_egg": "Blightcap Slime Spawn Egg",
+  "biome.thinity.serpentwood_thicket": "Serpentwood Thicket",
+  "biome.thinity.drifting_dunes": "Drifting Dunes",
+  "biome.thinity.frostscale_expanse": "Frostscale Expanse",
+  "biome.thinity.cinder_serpent_wastes": "Cinder Serpent Wastes"
 }
