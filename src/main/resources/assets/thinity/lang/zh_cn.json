@@ -202,5 +202,11 @@
   "biome.thinity.amethyst_sky_isles": "紫晶浮岛",
   "biome.thinity.venom_fungus_wilds": "蚀蛇菌原",
   "biome.thinity.snakestone_barrens": "蛇骨石原",
-  "biome.thinity.jadecore_quarry": "蛇玉矿原"
+  "biome.thinity.jadecore_quarry": "蛇玉矿原",
+  "entity.thinity.gale_serpent": "风蛇",
+  "item.thinity.gale_serpent_spawn_egg": "风蛇刷怪蛋",
+  "entity.thinity.amethyst_scarab": "紫晶甲虫",
+  "item.thinity.amethyst_scarab_spawn_egg": "紫晶甲虫刷怪蛋",
+  "entity.thinity.blightcap_slime": "蚀菌史莱姆",
+  "item.thinity.blightcap_slime_spawn_egg": "蚀菌史莱姆刷怪蛋"
 }

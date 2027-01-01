@@ -21,6 +21,9 @@ import com.thinity.entity.SculkBatEntity;
 import com.thinity.entity.SculkCrawlerEntity;
 import com.thinity.entity.SculkSpiderEntity;
 import com.thinity.entity.SculkBoneArrowEntity;
+import com.thinity.entity.GaleSerpentEntity;
+import com.thinity.entity.AmethystScarabEntity;
+import com.thinity.entity.BlightcapSlimeEntity;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
@@ -177,6 +180,33 @@ public class ModEntities {
                     .build()
     );
 
+    /** Snake Realm exclusive: wind serpent of the meadows and sky isles. */
+    public static final EntityType<GaleSerpentEntity> GALE_SERPENT = Registry.register(
+            Registries.ENTITY_TYPE,
+            Identifier.of(Thinity.MOD_ID, "gale_serpent"),
+            EntityType.Builder.<GaleSerpentEntity>create(GaleSerpentEntity::new, SpawnGroup.MONSTER)
+                    .dimensions(0.9F, 0.6F)
+                    .build()
+    );
+
+    /** Snake Realm exclusive: crystal-armoured bug of the Amethyst Sky Isles. */
+    public static final EntityType<AmethystScarabEntity> AMETHYST_SCARAB = Registry.register(
+            Registries.ENTITY_TYPE,
+            Identifier.of(Thinity.MOD_ID, "amethyst_scarab"),
+            EntityType.Builder.<AmethystScarabEntity>create(AmethystScarabEntity::new, SpawnGroup.MONSTER)
+                    .dimensions(0.4F, 0.3F)
+                    .build()
+    );
+
+    /** Snake Realm exclusive: spore-cloud slime of the Venom-Fungus Wilds. */
+    public static final EntityType<BlightcapSlimeEntity> BLIGHTCAP_SLIME = Registry.register(
+            Registries.ENTITY_TYPE,
+            Identifier.of(Thinity.MOD_ID, "blightcap_slime"),
+            EntityType.Builder.<BlightcapSlimeEntity>create(BlightcapSlimeEntity::new, SpawnGroup.MONSTER)
+                    .dimensions(2.04F, 2.04F)
+                    .build()
+    );
+
     /** Projectile fired by the Sculk Bone Bow. */
     public static final EntityType<SculkBoneArrowEntity> SCULK_BONE_ARROW = Registry.register(
             Registries.ENTITY_TYPE,
@@ -204,5 +234,8 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(SCULK_BAT, SculkBatEntity.createSculkBatAttributes());
         FabricDefaultAttributeRegistry.register(SCULK_CRAWLER, SculkCrawlerEntity.createSculkCrawlerAttributes());
         FabricDefaultAttributeRegistry.register(SCULK_SPIDER, SculkSpiderEntity.createSculkSpiderAttributes());
+        FabricDefaultAttributeRegistry.register(GALE_SERPENT, GaleSerpentEntity.createGaleSerpentAttributes());
+        FabricDefaultAttributeRegistry.register(AMETHYST_SCARAB, AmethystScarabEntity.createAmethystScarabAttributes());
+        FabricDefaultAttributeRegistry.register(BLIGHTCAP_SLIME, BlightcapSlimeEntity.createBlightcapSlimeAttributes());
     }
 }

@@ -77,6 +77,9 @@ public class ModItems {
     public static SpawnEggItem SCULK_BAT_SPAWN_EGG;
     public static SpawnEggItem SCULK_CRAWLER_SPAWN_EGG;
     public static SpawnEggItem SCULK_SPIDER_SPAWN_EGG;
+    public static SpawnEggItem GALE_SERPENT_SPAWN_EGG;
+    public static SpawnEggItem AMETHYST_SCARAB_SPAWN_EGG;
+    public static SpawnEggItem BLIGHTCAP_SLIME_SPAWN_EGG;
     public static WardenHeadItem WARDEN_HEAD;
     public static Item PHARAOH_GOLDEN_CROWN;
     public static Item WORLD_SERPENT_SCALE;
@@ -371,6 +374,18 @@ public class ModItems {
                 new SpawnEggItem(ModEntities.SCULK_SPIDER, 0xFF0B2428, 0xFF3FC9BE,
                         new Item.Settings()));
 
+        GALE_SERPENT_SPAWN_EGG = register("gale_serpent_spawn_egg",
+                new SpawnEggItem(ModEntities.GALE_SERPENT, 0xFFE8FAF3, 0xFF7BE0D2,
+                        new Item.Settings()));
+
+        AMETHYST_SCARAB_SPAWN_EGG = register("amethyst_scarab_spawn_egg",
+                new SpawnEggItem(ModEntities.AMETHYST_SCARAB, 0xFF2A1840, 0xFFE1AEFF,
+                        new Item.Settings()));
+
+        BLIGHTCAP_SLIME_SPAWN_EGG = register("blightcap_slime_spawn_egg",
+                new SpawnEggItem(ModEntities.BLIGHTCAP_SLIME, 0xFF0E2E2A, 0xFF89E8C8,
+                        new Item.Settings()));
+
         WARDEN_HEAD = register("warden_head",
                 new WardenHeadItem(ModBlocks.WARDEN_HEAD, new Item.Settings()));
 
@@ -444,6 +459,9 @@ public class ModItems {
             entries.add(SCULK_BAT_SPAWN_EGG);
             entries.add(SCULK_CRAWLER_SPAWN_EGG);
             entries.add(SCULK_SPIDER_SPAWN_EGG);
+            entries.add(GALE_SERPENT_SPAWN_EGG);
+            entries.add(AMETHYST_SCARAB_SPAWN_EGG);
+            entries.add(BLIGHTCAP_SLIME_SPAWN_EGG);
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(entries -> {

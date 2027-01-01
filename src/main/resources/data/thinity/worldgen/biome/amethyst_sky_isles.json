@@ -42,6 +42,18 @@
         "weight": 7,
         "minCount": 1,
         "maxCount": 3
+      },
+      {
+        "type": "thinity:gale_serpent",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "thinity:amethyst_scarab",
+        "weight": 8,
+        "minCount": 2,
+        "maxCount": 4
       }
     ]
   },

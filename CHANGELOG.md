@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.35-alpha - 2027-01-01
+
+### Added
+
+- Three Snake Realm exclusive creatures, each with a spawn egg in the Spawn Eggs tab, custom texture, renderer, loot table and biome spawner entry:
+  - Gale Serpent (`gale_serpent`; Wind-Serpent Meadow + Amethyst Sky Isles): 18 HP hovering wind serpent. Custom flight AI circles its home island, dives at survival players within 16 blocks for 2 melee damage, 0.8 knockback and Slowness I for 2s; cloud/white-ash particles and phantom swoop sound. Drops 1-3 feathers, 1/3 phantom membrane and 1/6 Sculk Experience.
+  - Amethyst Scarab (`amethyst_scarab`; Amethyst Sky Isles): 12 HP, 6 armour silverfish relative; 2.5-damage bite applies Slowness II for 3s, with amethyst chime and end-rod sparks. Drops 1-2 amethyst shards and 1/6 echo shard.
+  - Blightcap Slime (`blightcap_slime`; Venom-Fungus Wilds): 16 base HP fungal slime; every 5s (when a survival player is within 4.5 blocks) it releases a spore cloud applying Poison I for 4s + Darkness for 3s, with soul particles and slime-jump sound. Drops 1-2 Sculk Berries plus glow berries or sculk; splits like a vanilla slime.
+- Custom textures: pale wind serpent, amethyst scarab, dark teal blightcap slime; Gale Serpent reuses the snake GeoModel/animation with a new model class and renderer.
+- Biomes updated: gale serpents added to Wind-Serpent Meadow and Amethyst Sky Isles, amethyst scarabs to Amethyst Sky Isles, blightcap slimes to Venom-Fungus Wilds.
+
+### Verified
+
+- Server smoke: all three entity types register, attributes load, spawn eggs register, summoned mobs tick without errors; Gale Serpent hovered/moved from its spawn point and health values read 18 (gale serpent), 12 (amethyst scarab) and 4 (size-1 blightcap slime); zero server errors. Client rendering, dive/bite/spore combat, natural biome spawn rates and loot drops still need a live player test.
+
 ## 0.2.34-alpha - 2027-01-01
 
 ### Added

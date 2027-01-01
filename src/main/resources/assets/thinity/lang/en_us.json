@@ -202,5 +202,11 @@
   "biome.thinity.amethyst_sky_isles": "Amethyst Sky Isles",
   "biome.thinity.venom_fungus_wilds": "Venom-Fungus Wilds",
   "biome.thinity.snakestone_barrens": "Snakestone Barrens",
-  "biome.thinity.jadecore_quarry": "Jadecore Quarry"
+  "biome.thinity.jadecore_quarry": "Jadecore Quarry",
+  "entity.thinity.gale_serpent": "Gale Serpent",
+  "item.thinity.gale_serpent_spawn_egg": "Gale Serpent Spawn Egg",
+  "entity.thinity.amethyst_scarab": "Amethyst Scarab",
+  "item.thinity.amethyst_scarab_spawn_egg": "Amethyst Scarab Spawn Egg",
+  "entity.thinity.blightcap_slime": "Blightcap Slime",
+  "item.thinity.blightcap_slime_spawn_egg": "Blightcap Slime Spawn Egg"
 }

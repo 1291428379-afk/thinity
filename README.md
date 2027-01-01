@@ -4,7 +4,7 @@ Fabric mod for Minecraft 1.21.1 with a snake-themed dimension, bosses, armor and
 
 ## Version
 
-**Alpha 0.2.34** - technical alpha. Beta work is in progress on `main`.
+**Alpha 0.2.35** - technical alpha. Beta work is in progress on `main`.
 
 This is not a complete 5-boss release. See **Known Issues** below before playing.
 
@@ -22,7 +22,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 
 1. Install Fabric Loader for Minecraft 1.21.1.
 2. Put Fabric API in the `mods` folder.
-3. Put `thinity-0.2.34-alpha.jar` in the `mods` folder.
+3. Put `thinity-0.2.35-alpha.jar` in the `mods` folder.
 4. Start the game with the Fabric 1.21.1 profile.
 
 ## Current Content
@@ -33,6 +33,10 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 - Snake Realm dimension and floating islands
 - Snake Realm biomes and ambience: the floating islands now select a biome from the island type using a custom `thinity:snake_islands` biome source. Wind-Serpent Meadow (grass: bright cyan sky, cloud wind particles, snake herds, occasional hiss, plains vegetation), Amethyst Sky Isles (crystal: violet sky/fog, end-rod sparkles, amethyst chime additions, snakes + sculk bats), Venom-Fungus Wilds (mushroom: dark teal sky/fog, soul particles, soul-sand-valley wind loop, hisses, sculk snakes/crawlers/bats/spiders), Snakestone Barrens (stone: pale grey-blue sky, drifting white ash, snakes + rare sculk spiders), and Jadecore Quarry (ore: jade-green sky/fog, glow particles, chimes, snakes + sculk bats). Each biome has its own grass/foliage/water colours, ambient sound/mood/addition sounds, particle config and spawn table.
 - Snake Jade Ore now generates inside Snake Realm ORE islands (the Jadecore Quarry biome): 0.8% of ORE-island stone, on top of the existing vanilla ores. Snake Realm is now a formal Snake Jade source.
+- Snake Realm exclusive creatures (all have spawn eggs in the Spawn Eggs tab and natural biome spawns):
+  - Gale Serpent (`thinity:gale_serpent`, Wind-Serpent Meadow + Amethyst Sky Isles): a hovering wind serpent with 18 HP. It circles its home island, dives at survival players within 16 blocks for 2 damage, knockback and Slowness I (2s), with cloud/white-ash particles and a phantom swoop. Drops 1-3 feathers, a 1/3 chance of a phantom membrane, and a 1/6 chance of Sculk Experience. Spawn weight 6 (1-2) in the meadow, 3 (1) in the sky isles.
+  - Amethyst Scarab (`thinity:amethyst_scarab`, Amethyst Sky Isles): a crystal-armoured silverfish relative with 12 HP, 6 armour and a 2.5-damage bite that applies Slowness II for 3s with amethyst chimes and end-rod sparks. Drops 1-2 amethyst shards and a 1/6 chance of an echo shard. Spawn weight 8 (2-4).
+  - Blightcap Slime (`thinity:blightcap_slime`, Venom-Fungus Wilds): a fungal slime with 16 base HP that releases a spore cloud every few seconds when a survival player is within 4.5 blocks: Poison I (4s) + Darkness (3s), soul particles and a squelching burst. Drops 1-2 Sculk Berries plus glow berries or sculk; splits like a normal slime. Spawn weight 5 (1).
 - Snake portal (3x3 bone-block frame, activated with Snake Jade or Flint and Steel)
 - King Cobra boss (swamp temple, `thinity:swamp_king_cobra_temple`)
 - Blaze Serpent King boss (Nether ruin, `thinity:nether_blaze_serpent_ruin`)

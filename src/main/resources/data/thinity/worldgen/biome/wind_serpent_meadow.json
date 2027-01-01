@@ -35,6 +35,14 @@
         "minCount": 2,
         "maxCount": 5
       }
+    ],
+    "monster": [
+      {
+        "type": "thinity:gale_serpent",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 2
+      }
     ]
   },
   "spawn_costs": {
