@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.2.42-alpha - 2027-01-01
+
+### Added
+
+- **Quetzalcoatl**, the fifth and final main-line boss, completing the 5/5 boss line:
+  - New airborne GeckoLib boss (320 HP, 6 armour, 1500 XP): custom flight/hover movement, a telegraphed dive (12 damage, knockback, Slowness II), a 12-block gale burst (5 damage, knockback, 6 s Slow Falling) and, in phase two, cosmetic lightning strikes (8 damage, Glowing; 12-tick warning sparks). At half health it calls two Gale Serpents. No vanilla melee; all damage comes from the custom attacks.
+  - New model, animation and 128x128 texture: feathered serpent with added wing and crest geometry on an emerald/gold/crimson palette, plus an original 16x16 Quetzalcoatl Plume item texture and spawn egg.
+- **Quetzalcoatl Sky Temple** (`thinity:quetzalcoatl_temple`): a 19x16x19 open-air Snakestone / Amethyst-Inlaid / Snake Jade temple with four pillar spires, four crystal braziers, a stepped dais, entrance stairs, a Quetzalcoatl Altar at the centre and two chests. Template + structure JSON + template pool + structure set (`thinity:snake_island_spread`, spacing 20, separation 6, salt 247810165) + biome tag (Wind-Serpent Meadow, Amethyst Sky Isles, Snakestone Barrens, Serpentwood Thicket); locate with `/locate structure thinity:quetzalcoatl_temple`.
+- **Quetzalcoatl Altar** (`thinity:quetzalcoatl_altar` + block entity): accepts the four boss trophies (King Cobra Venom Sac, Blaze Serpent Reverse Scale, Pharaoh's Golden Serpent Crown, World Serpent Scale) in any order via right-click; each consumes one in survival and shows progress. The fourth starts a 3-second cosmetic thunder ritual with a block-entity ticker, then summons Quetzalcoatl above the altar. On defeat the four trophies are returned to the activator (or dropped beside the altar if the player is offline/full) and the altar resets, so the fight is repeatable. New altar side/top/bottom/active textures, blockstate and active model.
+- New items and creative-tab entries: `thinity:quetzalcoatl_plume` (final-boss trophy, also the advancement icon), `thinity:quetzalcoatl_spawn_egg`, and the Quetzalcoatl Altar.
+- New loot: `thinity:chests/quetzalcoatl_temple` (4-7 rolls: Snake Jade, Sculk Ingots, Amethyst Shards, Sculk Experience, Snake Jade Blocks, Frost Crystal Blocks, Growth/Delay Stones and a rare Warden Head) and `thinity:entities/quetzalcoatl` (Quetzalcoatl Plume, 10-16 Snake Jade, 4-8 Sculk Ingots, 2-4 Sculk Experience, 50% Growth Stone, 50% Delay Stone, 35% Warden Head).
+- Advancement **Feathered Storm** (`thinity:quetzalcoatl`), parent `thinity:end`.
+- Guide updates: new Patchouli entry `quetzalcoatl` (3 pages) under a renamed "Serpent Kings and Quetzalcoatl" bosses category; progression now describes the 5/5 main line; book version 2 -> 3; built-in book grew from 15 to **17 pages** (`page16` temple/ritual, `page17` fight/rewards) with an updated `page15` and landing text; Patchouli is now 7 categories / 18 entries per language.
+
+### Verified
+
+- Build clean; 431 JSON valid; server smoke with Patchouli 1.21.1-93-FABRIC present: zero error lines.
+- `/place template thinity:quetzalcoatl_temple` placed the altar at the expected position and both chests bound to `thinity:chests/quetzalcoatl_temple`; `/loot spawn` works for the chest loot (4 items) and the boss loot (6 items).
+- Ritual ticker/spawn path exercised by injecting `Trophies=15, RitualTicks=20` into the placed altar block entity: Quetzalcoatl spawned above the altar with 320 HP and remained alive; a boss bar and no-target hover ran without errors. Lowering its health to 100 triggered phase two and summoned 2 Gale Serpents. `/kill` dropped `thinity:quetzalcoatl_plume` and the other loot, returned all four trophies as item entities near the altar, and reset the block entity (`Trophies: 0, BossSpawned: 0b`).
+- `/locate structure thinity:quetzalcoatl_temple` works in `thinity:snake_dimension`; an actual forceloaded generated temple was found and contained 1 Quetzalcoatl Altar (Y 160-169 slice at the located site).
+- Not live-viewed: the client-side model/texture/wings/animation, flight and attack feel, boss bar rendering, and the player right-click trophy insertion were not clicked in a live client (the countdown/spawn/death path was exercised through block-entity state injection). Balance is a first pass.
+
 ## 0.2.41-alpha - 2027-01-01
 
 ### Added

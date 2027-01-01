@@ -7,6 +7,7 @@ import com.thinity.entity.client.CrownHelmetFeatureRenderer;
 import com.thinity.entity.client.KingCobraHatchlingRenderer;
 import com.thinity.entity.client.KingCobraRenderer;
 import com.thinity.entity.client.PlaceholderBlockRenderer;
+import com.thinity.entity.client.QuetzalcoatlRenderer;
 import com.thinity.entity.client.SnakeRenderer;
 import com.thinity.entity.client.SnakePhantomRenderer;
 import com.thinity.entity.JormungandrEntity;
@@ -98,6 +99,7 @@ public class ThinityClient implements ClientModInitializer {
         registerSculkAnvilScreen();
 
         EntityRendererRegistry.register(ModEntities.SNAKE, SnakeRenderer::new);
+        EntityRendererRegistry.register(ModEntities.QUETZALCOATL, QuetzalcoatlRenderer::new);
         EntityRendererRegistry.register(ModEntities.SCULK_VILLAGER, SculkVillagerRenderer::new);
         EntityRendererRegistry.register(ModEntities.SCULK_IRON_GOLEM, SculkIronGolemRenderer::new);
         EntityRendererRegistry.register(ModEntities.SCULK_SNAKE, SculkSnakeRenderer::new);

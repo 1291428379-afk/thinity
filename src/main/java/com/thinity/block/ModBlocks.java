@@ -37,6 +37,8 @@ public class ModBlocks {
     public static Block SEA_FURNACE;
     // End ruin activation altar; unbreakable and placed by the structure anchor.
     public static Block JORMUNGANDR_ALTAR;
+    // Snake Realm sky-temple altar for the Quetzalcoatl ritual.
+    public static Block QUETZALCOATL_ALTAR;
     // Warden Head used to build a player-owned Sculk Iron Golem.
     public static Block WARDEN_HEAD;
     // Hidden per-village marker driving the natural Sculk Iron Golem.
@@ -125,6 +127,15 @@ public class ModBlocks {
                         .mapColor(MapColor.PURPLE)
                         .strength(-1.0F, 3600000.0F)
                         .luminance(state -> state.get(JormungandrAltarBlock.ACTIVE) ? 12 : 5)
+                        .sounds(BlockSoundGroup.STONE)
+                )
+        );
+
+        QUETZALCOATL_ALTAR = registerBlock("quetzalcoatl_altar",
+                new QuetzalcoatlAltarBlock(AbstractBlock.Settings.create()
+                        .mapColor(MapColor.YELLOW)
+                        .strength(-1.0F, 3600000.0F)
+                        .luminance(state -> state.get(QuetzalcoatlAltarBlock.ACTIVE) ? 14 : 6)
                         .sounds(BlockSoundGroup.STONE)
                 )
         );

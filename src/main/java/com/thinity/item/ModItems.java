@@ -85,6 +85,8 @@ public class ModItems {
     public static Item WORLD_SERPENT_SCALE;
     public static Item KING_COBRA_VENOM_SAC;
     public static Item BLAZE_SERPENT_REVERSE_SCALE;
+    public static Item QUETZALCOATL_PLUME;
+    public static SpawnEggItem QUETZALCOATL_SPAWN_EGG;
 
     public static void registerAll() {
 
@@ -123,7 +125,9 @@ public class ModItems {
                         RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page12")),
                         RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page13")),
                         RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page14")),
-                        RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page15"))
+                        RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page15")),
+                        RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page16")),
+                        RawFilteredPair.of(Text.translatable("book.thinity.snake_guide.page17"))
                 ),
                 true
         );
@@ -309,7 +313,8 @@ public class ModItems {
         JORMUNGANDR_EGG = register("jormungandr_egg",
                 new SnakeEggItem(ModEntities.JORMUNGANDR_HATCHLING, new Item.Settings()));
 
-        // Altar trophies; four boss trophies will unlock the Quetzalcoatl ritual later.
+        // Altar trophies; the four boss trophies unlock the Quetzalcoatl ritual
+        // at the Snake Realm sky temple.
         PHARAOH_GOLDEN_CROWN = register("pharaoh_golden_crown",
                 new Item(new Item.Settings()));
 
@@ -320,6 +325,10 @@ public class ModItems {
                 new Item(new Item.Settings()));
 
         BLAZE_SERPENT_REVERSE_SCALE = register("blaze_serpent_reverse_scale",
+                new Item(new Item.Settings()));
+
+        // Final boss trophy; also the memento of the completed 5-boss main line.
+        QUETZALCOATL_PLUME = register("quetzalcoatl_plume",
                 new Item(new Item.Settings()));
 
         GROWTH_STONE = register("growth_stone",
@@ -351,6 +360,10 @@ public class ModItems {
 
         JORMUNGANDR_SPAWN_EGG = register("jormungandr_spawn_egg",
                 new SpawnEggItem(ModEntities.JORMUNGANDR, 0xFF120A1E, 0xFF5B2C8C,
+                        new Item.Settings()));
+
+        QUETZALCOATL_SPAWN_EGG = register("quetzalcoatl_spawn_egg",
+                new SpawnEggItem(ModEntities.QUETZALCOATL, 0xFFF2E6B0, 0xFF2FAF8F,
                         new Item.Settings()));
 
         JORMUNGANDR_HATCHLING_SPAWN_EGG = register("jormungandr_hatchling_spawn_egg",
@@ -414,6 +427,7 @@ public class ModItems {
             entries.add(WORLD_SERPENT_SCALE);
             entries.add(KING_COBRA_VENOM_SAC);
             entries.add(BLAZE_SERPENT_REVERSE_SCALE);
+            entries.add(QUETZALCOATL_PLUME);
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entries -> {
@@ -461,6 +475,7 @@ public class ModItems {
             entries.add(KING_COBRA_SPAWN_EGG);
             entries.add(PHARAOH_SERPENT_SPAWN_EGG);
             entries.add(JORMUNGANDR_SPAWN_EGG);
+            entries.add(QUETZALCOATL_SPAWN_EGG);
             entries.add(KING_COBRA_HATCHLING_SPAWN_EGG);
             entries.add(BLAZE_SERPENT_HATCHLING_SPAWN_EGG);
             entries.add(PHARAOH_SERPENT_HATCHLING_SPAWN_EGG);

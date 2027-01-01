@@ -2,6 +2,7 @@ package com.thinity.registry;
 
 import com.thinity.Thinity;
 import com.thinity.block.JormungandrAltarBlockEntity;
+import com.thinity.block.QuetzalcoatlAltarBlockEntity;
 import com.thinity.block.ModBlocks;
 import com.thinity.block.SeaFurnaceBlockEntity;
 import com.thinity.block.SculkVillageAnchorBlockEntity;
@@ -20,6 +21,12 @@ public final class ModBlockEntities {
                     Identifier.of(Thinity.MOD_ID, "jormungandr_altar"),
                     BlockEntityType.Builder.create(JormungandrAltarBlockEntity::new,
                             ModBlocks.JORMUNGANDR_ALTAR).build());
+
+    public static final BlockEntityType<QuetzalcoatlAltarBlockEntity> QUETZALCOATL_ALTAR =
+            Registry.register(Registries.BLOCK_ENTITY_TYPE,
+                    Identifier.of(Thinity.MOD_ID, "quetzalcoatl_altar"),
+                    BlockEntityType.Builder.create(QuetzalcoatlAltarBlockEntity::new,
+                            ModBlocks.QUETZALCOATL_ALTAR).build());
 
     public static final BlockEntityType<SeaFurnaceBlockEntity> SEA_FURNACE =
             Registry.register(Registries.BLOCK_ENTITY_TYPE,

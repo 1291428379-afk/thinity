@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "thinity:quetzalcoatl_temple",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "thinity:snake_island_spread",
+    "spacing": 20,
+    "separation": 6,
+    "salt": 247810165
+  }
+}

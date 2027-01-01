@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "thinity:block/quetzalcoatl_altar_top_active",
+    "bottom": "thinity:block/quetzalcoatl_altar_bottom",
+    "side": "thinity:block/quetzalcoatl_altar_side"
+  }
+}

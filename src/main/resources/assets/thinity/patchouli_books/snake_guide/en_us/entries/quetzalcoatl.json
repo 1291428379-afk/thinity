@@ -1,0 +1,23 @@
+{
+  "category": "thinity:bosses",
+  "icon": "thinity:quetzalcoatl_plume",
+  "sortnum": 5,
+  "name": "Quetzalcoatl: End of the Main Line",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Sky Temple and the Storm Ritual",
+      "text": "Quetzalcoatl is the fifth and final main-line boss, found in the Snake Realm sky temple.\n\nThe temple can appear in Wind-Serpent Meadow, Amethyst Sky Isles, Snakestone Barrens and Serpentwood Thicket. Find it with /locate structure thinity:quetzalcoatl_temple.\n\nAt the Quetzalcoatl Altar in the temple centre, right-click to offer the four serpent trophies in any order:\n- King Cobra Venom Sac (King Cobra)\n- Blaze Serpent Reverse Scale (Blaze Serpent King)\n- Pharaoh's Golden Serpent Crown (Pharaoh Serpent)\n- World Serpent Scale (Joermungandr)\n\nWhen all four are offered, a storm gathers for about 3 seconds and Quetzalcoatl descends. Defeating it returns all four trophies (or drops them by the altar if your inventory is full), so you can repeat the fight."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Fight: Dive, Gale and Thunder",
+      "text": "Quetzalcoatl has 320 HP and hovers in the air out of melee reach; strike while it dives or use ranged attacks.\n\n- Dive: a ring of electric sparks warns you, then it lunges in a straight line. Hitting you for 12 damage, knockback and Slowness II for 3 s; step sideways.\n- Gale burst: after a wind-up it blasts players within 12 blocks for 5 damage and strong knockback. You get Slow Falling for 6 s, so the push will not simply drop you into the void.\n- Thunder (phase two only): the strike point sparks, then lightning lands about 0.6 s later for 8 damage and 5 s of Glowing within 3.5 blocks. Keep moving.\n\nAt half health it enters phase two: shorter attack cooldown and two Gale Serpents join the fight. Kill them first or ignore them and burn the boss."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Rewards",
+      "text": "First-kill drops:\n- Quetzalcoatl Plume (final-boss trophy)\n- 10-16 Snake Jade\n- 4-8 Sculk Ingots\n- 2-4 Sculk Experience\n- 50% Growth Stone, 50% Delay Stone\n- 35% Warden Head\n\nThe four boss trophies are returned separately and are not part of the loot table.\n\nThe two temple chests (thinity:chests/quetzalcoatl_temple) can also hold Snake Jade, Sculk Ingots, Amethyst Shards, Sculk Experience, Growth/Delay Stones and a rare Warden Head.\n\nAdvancement: Feathered Storm. With this, the 5/5 main line is complete."
+    }
+  ]
+}

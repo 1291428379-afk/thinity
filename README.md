@@ -4,7 +4,7 @@ Fabric mod for Minecraft 1.21.1 with a snake-themed dimension, bosses, armor and
 
 ## Version
 
-**Alpha 0.2.41** - technical alpha. Beta work is in progress on `main`.
+**Alpha 0.2.42** - technical alpha. Beta work is in progress on `main`.
 
 This is not a complete 5-boss release. See **Known Issues** below before playing.
 
@@ -22,7 +22,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 
 1. Install Fabric Loader for Minecraft 1.21.1.
 2. Put Fabric API in the `mods` folder.
-3. Put `thinity-0.2.41-alpha.jar` in the `mods` folder.
+3. Put `thinity-0.2.42-alpha.jar` in the `mods` folder.
 4. Start the game with the Fabric 1.21.1 profile.
 
 ## Current Content
@@ -49,6 +49,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
     - **Dune Arch** (`thinity:dune_arch`, 9x7x9): a Snakestone Brick arch on two Snakestone Pillar legs with Chiseled Snakestone keystone, Amethyst-Inlaid accents, a fallen pillar and lamp posts; Drifting Dunes. Loot: `thinity:chests/dune_arch`.
   - A custom `thinity:snake_island_spread` placement only accepts candidate chunks on islands at least 20 blocks in radius and keeps the template footprint 9 blocks clear of the edge, so structures do not start in void or hang off small islands; `WORLD_SURFACE_WG` projects them onto the island top.
   - Structure chests (4-7 rolls for jade shrine / watchtower / obelisk / dune arch; 5-8 for ruins, 5-7 for hatcheries): Snake Jade, Sculk Ingots, Echo Shards, Sculk Experience, diamonds/gold, amethyst, bone, Sculk Berries and the new building blocks; rare Snake Jade Smithing Template/Warden Head; hatcheries also carry feathers, phantom membranes, Sculk Roast and rare serpent eggs (King Cobra, Blaze Serpent, Pharaoh Serpent, Jormungandr).
+  - **Quetzalcoatl Sky Temple** (`thinity:quetzalcoatl_temple`, arena for the fifth and final boss): a 19x16x19 open-air Snakestone / Amethyst-Inlaid / Snake Jade temple with four tall pillar spires, four crystal braziers, a stepped dais with the Quetzalcoatl Altar, and two loot chests (`thinity:chests/quetzalcoatl_temple`). Generates on large islands in Wind-Serpent Meadow, Amethyst Sky Isles, Snakestone Barrens and Serpentwood Thicket (spacing 20, separation 6); locate it with `/locate structure thinity:quetzalcoatl_temple`. The altar accepts the four boss trophies in any order; the fourth starts a ~3-second thunder ritual and summons Quetzalcoatl. All four trophies are returned (or dropped beside the altar) when the boss dies, so the fight can be repeated.
 - Snake Realm exclusive creatures (all have spawn eggs in the Spawn Eggs tab and natural biome spawns):
   - Gale Serpent (`thinity:gale_serpent`, Wind-Serpent Meadow + Amethyst Sky Isles): a hovering wind serpent with 18 HP. It circles its home island, dives at survival players within 16 blocks for 2 damage, knockback and Slowness I (2s), with cloud/white-ash particles and a phantom swoop. Drops 1-3 feathers, a 1/3 chance of a phantom membrane, and a 1/8 chance of Sculk Experience. Spawn weight 6 (1-2) in the meadow, 3 (1) in the sky isles.
   - Amethyst Scarab (`thinity:amethyst_scarab`, Amethyst Sky Isles): a crystal-armoured silverfish relative with 12 HP, 5 armour and a 2.5-damage bite that applies Slowness II for 3s with amethyst chimes and end-rod sparks. Drops 1-2 amethyst shards and a 1/8 chance of an echo shard. Spawn weight 7 (1-3).
@@ -58,6 +59,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 - Blaze Serpent King boss (Nether ruin, `thinity:nether_blaze_serpent_ruin`)
 - Pharaoh Serpent boss (desert ruin, `thinity:desert_pharaoh_ruin`), with tomb serpent summons and a weakening roar
 - Jörmungandr boss (End ruin, `thinity:end_jormungandr_ruin`), awakened by using a Dragon Egg on the ruin altar; the egg is returned on defeat
+- **Quetzalcoatl**, the fifth and final boss (Snake Realm sky temple): 320 HP flying GeckoLib feathered serpent with an original 128x128 texture plus custom wing/crest geometry and flight animation. Telegraphed attacks: a dive (12 damage, knockback, Slowness II), a 12-block gale burst (5 damage, knockback, 6s Slow Falling so the push does not drop players into the void) and, from phase two, cosmetic lightning strikes (8 damage, Glowing). At half health it calls two Gale Serpents. Drops `thinity:quetzalcoatl_plume`, 10-16 Snake Jade, 4-8 Sculk Ingots, 2-4 Sculk Experience, 50% Growth/Delay Stones and a 35% Warden Head; the four altar trophies are returned separately. Advancement: **Feathered Storm**. Spawn egg and creative-tab entries are included.
 - Boss trophies, loot tables, snake eggs and hatchlings
 - Water Ore (ocean-only, y <= -20), smelted into Water Ingot in a Sea Furnace (crafted from 8 prismarine) using Water Bucket fuel; Water Smithing Template and the Water armor set (smithing upgrade from diamond armor): fire hits are converted into durability loss, splash particles and double damage plus Drowning on the attacker
 - Reward ruins in the End, Nether, jungle and ocean with custom loot chests, plus the desert pyramid ruin (`thinity:desert_pyramid_ruin`)
@@ -100,9 +102,9 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
   - Growth Stone and Delay Stone
   - Phantom snake skill visual
   - control loss and berserk boss
-- Advancements and an optional Patchouli guide book (`thinity:snake_guide`): **7 categories / 17 entries** covering basics, the four serpents, the Water Set, serpent souls, the endgame, **Sculk** (furnace, enchanting table, slayer enchants, anvil, gear, foods) and the **Snake Realm** (nine biomes, six structures, creatures, building blocks). Requires Patchouli 1.21.1.
-- A guide book is given automatically on first join: the Patchouli book when Patchouli is installed, otherwise the built-in written book `thinity:snake_guide`, now **15 pages** covering the same topics in brief.
-- The Patchouli book reads the current resource pack, so new chapters appear as soon as the mod updates. The built-in written book is copied into each item, so copies handed out before 0.2.41 keep their old four pages; craft / `/give` a fresh `thinity:snake_guide` to see the new pages.
+- Advancements and an optional Patchouli guide book (`thinity:snake_guide`): **7 categories / 18 entries** covering basics, the five bosses (including Quetzalcoatl), the Water Set, serpent souls, the endgame, **Sculk** (furnace, enchanting table, slayer enchants, anvil, gear, foods) and the **Snake Realm** (nine biomes, seven structures, creatures, building blocks). Requires Patchouli 1.21.1.
+- A guide book is given automatically on first join: the Patchouli book when Patchouli is installed, otherwise the built-in written book `thinity:snake_guide`, now **17 pages** covering the same topics in brief.
+- The Patchouli book reads the current resource pack, so new chapters appear as soon as the mod updates. The built-in written book is copied into each item, so copies handed out before 0.2.42 keep their old page count; craft / `/give` a fresh `thinity:snake_guide` to see the new pages.
 - English and Chinese localization
 
 ## Progression
@@ -116,6 +118,9 @@ Mine Snake Jade
 -> enter the Snake Realm
 -> defeat bosses
 -> collect eggs and capture baby snakes
+-> collect the four boss trophies
+-> offer them at the Quetzalcoatl Altar in the sky temple
+-> defeat Quetzalcoatl
 ```
 
 ## Controls
@@ -144,7 +149,7 @@ These commands are for testing and may be changed later:
 
 ## Known Issues / Not Finished
 
-- Only **4 of 5 bosses** are implemented. Quetzalcoatl is not in this build.
+- Quetzalcoatl's model, texture, flight animation, attack telegraphs and fight balance are a first pass; the altar/ritual/boss-flow was server-tested, but the fight has not been viewed or played live on a client.
 - The Patchouli guide is optional and requires Patchouli 1.21.1; it was smoke-tested with `Patchouli 1.21.1-93-FABRIC`.
 - JEI / REI / EMI do not display the custom Sea Furnace conversion; standard crafting and smithing recipes are visible.
 - Water armor smithing consumes one template per piece, so a full set needs four Water Templates.
@@ -152,7 +157,7 @@ These commands are for testing and may be changed later:
 - The Pharaoh Serpent uses a black-purple block placeholder until its geo, animation and texture are supplied.
 - Jörmungandr uses a black obsidian block placeholder; its dedicated model and texture are still needed. The End ruin structure is in place; its altar awakens the boss with a Dragon Egg and returns it on defeat.
 - The 3D Snake Helmet is unfinished and lives on the `helmet-3d` branch; the Beta mainline renders the helmet with the vanilla snake jade armor layer.
-- The final Quetzalcoatl altar and its lightning ritual are not implemented.
+- The Quetzalcoatl sky temple is rare and only appears in newly generated Snake Realm chunks; existing worlds need unexplored areas or a new world.
 - Boss combat has not had a full survival balance pass.
 - Reward ruin loot tables are a first pass and have not been survival-tested.
 - The complete survival loop (mining -> template -> smithing -> portal -> boss) still needs a full manual test.

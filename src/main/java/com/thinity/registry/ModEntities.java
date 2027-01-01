@@ -12,6 +12,7 @@ import com.thinity.entity.JormungandrHatchlingEntity;
 import com.thinity.entity.KingCobraEntity;
 import com.thinity.entity.KingCobraHatchlingEntity;
 import com.thinity.entity.PharaohSerpentEntity;
+import com.thinity.entity.QuetzalcoatlEntity;
 import com.thinity.entity.PharaohSerpentHatchlingEntity;
 import com.thinity.entity.PharaohSerpentMinionEntity;
 import com.thinity.entity.SculkVillagerEntity;
@@ -105,6 +106,14 @@ public class ModEntities {
             Identifier.of(Thinity.MOD_ID, "jormungandr"),
             EntityType.Builder.create(JormungandrEntity::new, SpawnGroup.MONSTER)
                     .dimensions(4.0F, 5.0F)
+                    .build()
+    );
+
+    public static final EntityType<QuetzalcoatlEntity> QUETZALCOATL = Registry.register(
+            Registries.ENTITY_TYPE,
+            Identifier.of(Thinity.MOD_ID, "quetzalcoatl"),
+            EntityType.Builder.create(QuetzalcoatlEntity::new, SpawnGroup.MONSTER)
+                    .dimensions(5.0F, 4.0F)
                     .build()
     );
 
@@ -227,6 +236,7 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(PHARAOH_SERPENT_MINION, PharaohSerpentMinionEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(PHARAOH_SERPENT_HATCHLING, BossHatchlingEntity.createHatchlingAttributes());
         FabricDefaultAttributeRegistry.register(JORMUNGANDR, JormungandrEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(QUETZALCOATL, QuetzalcoatlEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(JORMUNGANDR_HATCHLING, BossHatchlingEntity.createHatchlingAttributes());
         FabricDefaultAttributeRegistry.register(SCULK_VILLAGER, SculkVillagerEntity.createSculkVillagerAttributes());
         FabricDefaultAttributeRegistry.register(SCULK_IRON_GOLEM, SculkIronGolemEntity.createSculkIronGolemAttributes());

@@ -52,6 +52,9 @@ public class ModItemGroups {
                             entries.add(ModBlocks.AMETHYST_INLAID_SNAKESTONE);
                             entries.add(ModBlocks.FROST_CRYSTAL_BLOCK);
                             entries.add(ModBlocks.ASHEN_BRICKS);
+                            entries.add(ModBlocks.QUETZALCOATL_ALTAR);
+                            entries.add(ModItems.QUETZALCOATL_PLUME);
+                            entries.add(ModItems.QUETZALCOATL_SPAWN_EGG);
                         })
                         .build());
 
