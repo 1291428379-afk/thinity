@@ -5,6 +5,9 @@ import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.MapColor;
+import net.minecraft.block.PillarBlock;
+import net.minecraft.block.SlabBlock;
+import net.minecraft.block.StairsBlock;
 import net.minecraft.block.piston.PistonBehavior;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
@@ -43,6 +46,20 @@ public class ModBlocks {
     public static Block SCULK_INGOT_BLOCK;
     public static Block SCULK_ENCHANTING_TABLE;
     public static Block SCULK_ANVIL;
+    // Snake Realm building set.
+    public static Block SNAKESTONE;
+    public static Block SNAKESTONE_BRICKS;
+    public static Block CRACKED_SNAKESTONE_BRICKS;
+    public static Block CHISELED_SNAKESTONE;
+    public static Block SNAKESTONE_PILLAR;
+    public static Block SNAKESTONE_BRICK_STAIRS;
+    public static Block SNAKESTONE_BRICK_SLAB;
+    public static Block SERPENT_GRASS_BLOCK;
+    public static Block SNAKE_JADE_BLOCK;
+    public static Block SNAKE_JADE_LAMP;
+    public static Block AMETHYST_INLAID_SNAKESTONE;
+    public static Block FROST_CRYSTAL_BLOCK;
+    public static Block ASHEN_BRICKS;
 
     public static void registerModBlocks() {
 
@@ -167,6 +184,127 @@ public class ModBlocks {
                 )
         );
 
+        // Snake Realm building blocks: snakestone family, serpent grass, snake
+        // jade, crystal/frost and ashen accents. Purely decorative/building;
+        // no stat or progression changes.
+        SNAKESTONE = registerBlock("snakestone",
+                new Block(AbstractBlock.Settings.create()
+                        .mapColor(MapColor.STONE_GRAY)
+                        .requiresTool()
+                        .strength(1.5F, 6.0F)
+                        .sounds(BlockSoundGroup.STONE)
+                )
+        );
+
+        SNAKESTONE_BRICKS = registerBlock("snakestone_bricks",
+                new Block(AbstractBlock.Settings.create()
+                        .mapColor(MapColor.STONE_GRAY)
+                        .requiresTool()
+                        .strength(1.5F, 6.0F)
+                        .sounds(BlockSoundGroup.STONE)
+                )
+        );
+
+        CRACKED_SNAKESTONE_BRICKS = registerBlock("cracked_snakestone_bricks",
+                new Block(AbstractBlock.Settings.create()
+                        .mapColor(MapColor.STONE_GRAY)
+                        .requiresTool()
+                        .strength(1.5F, 6.0F)
+                        .sounds(BlockSoundGroup.STONE)
+                )
+        );
+
+        CHISELED_SNAKESTONE = registerBlock("chiseled_snakestone",
+                new Block(AbstractBlock.Settings.create()
+                        .mapColor(MapColor.STONE_GRAY)
+                        .requiresTool()
+                        .strength(1.5F, 6.0F)
+                        .sounds(BlockSoundGroup.STONE)
+                )
+        );
+
+        SNAKESTONE_PILLAR = registerBlock("snakestone_pillar",
+                new PillarBlock(AbstractBlock.Settings.create()
+                        .mapColor(MapColor.STONE_GRAY)
+                        .requiresTool()
+                        .strength(1.5F, 6.0F)
+                        .sounds(BlockSoundGroup.STONE)
+                )
+        );
+
+        SNAKESTONE_BRICK_STAIRS = registerBlock("snakestone_brick_stairs",
+                new StairsBlock(SNAKESTONE_BRICKS.getDefaultState(), AbstractBlock.Settings.create()
+                        .mapColor(MapColor.STONE_GRAY)
+                        .requiresTool()
+                        .strength(1.5F, 6.0F)
+                        .sounds(BlockSoundGroup.STONE)
+                )
+        );
+
+        SNAKESTONE_BRICK_SLAB = registerBlock("snakestone_brick_slab",
+                new SlabBlock(AbstractBlock.Settings.create()
+                        .mapColor(MapColor.STONE_GRAY)
+                        .requiresTool()
+                        .strength(1.5F, 6.0F)
+                        .sounds(BlockSoundGroup.STONE)
+                )
+        );
+
+        SERPENT_GRASS_BLOCK = registerBlock("serpent_grass_block",
+                new Block(AbstractBlock.Settings.create()
+                        .mapColor(MapColor.GREEN)
+                        .strength(0.6F)
+                        .sounds(BlockSoundGroup.GRASS)
+                )
+        );
+
+        SNAKE_JADE_BLOCK = registerBlock("snake_jade_block",
+                new Block(AbstractBlock.Settings.create()
+                        .mapColor(MapColor.DARK_AQUA)
+                        .requiresTool()
+                        .strength(4.0F, 6.0F)
+                        .sounds(BlockSoundGroup.METAL)
+                )
+        );
+
+        SNAKE_JADE_LAMP = registerBlock("snake_jade_lamp",
+                new Block(AbstractBlock.Settings.create()
+                        .mapColor(MapColor.DARK_AQUA)
+                        .requiresTool()
+                        .strength(3.0F, 6.0F)
+                        .luminance(state -> 15)
+                        .sounds(BlockSoundGroup.STONE)
+                )
+        );
+
+        AMETHYST_INLAID_SNAKESTONE = registerBlock("amethyst_inlaid_snakestone",
+                new Block(AbstractBlock.Settings.create()
+                        .mapColor(MapColor.PURPLE)
+                        .requiresTool()
+                        .strength(1.8F, 6.0F)
+                        .sounds(BlockSoundGroup.STONE)
+                )
+        );
+
+        FROST_CRYSTAL_BLOCK = registerBlock("frost_crystal_block",
+                new Block(AbstractBlock.Settings.create()
+                        .mapColor(MapColor.LIGHT_BLUE)
+                        .requiresTool()
+                        .strength(1.5F, 6.0F)
+                        .luminance(state -> 4)
+                        .sounds(BlockSoundGroup.STONE)
+                )
+        );
+
+        ASHEN_BRICKS = registerBlock("ashen_bricks",
+                new Block(AbstractBlock.Settings.create()
+                        .mapColor(MapColor.BLACK)
+                        .requiresTool()
+                        .strength(2.0F, 6.0F)
+                        .sounds(BlockSoundGroup.STONE)
+                )
+        );
+
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(entries -> {
             entries.add(SNAKE_BONE_BLOCK);
             entries.add(SNAKE_GRASS_BLOCK);
@@ -176,12 +314,27 @@ public class ModBlocks {
             entries.add(SCULK_FURNACE);
             entries.add(SCULK_ENCHANTING_TABLE);
             entries.add(SCULK_ANVIL);
+            entries.add(SERPENT_GRASS_BLOCK);
+            entries.add(SNAKESTONE);
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(entries -> {
             entries.add(SNAKE_BONE_BLOCK);
             entries.add(SNAKE_JADE_ORE);
             entries.add(SCULK_INGOT_BLOCK);
+            entries.add(SNAKESTONE);
+            entries.add(SNAKESTONE_BRICKS);
+            entries.add(CRACKED_SNAKESTONE_BRICKS);
+            entries.add(CHISELED_SNAKESTONE);
+            entries.add(SNAKESTONE_PILLAR);
+            entries.add(SNAKESTONE_BRICK_STAIRS);
+            entries.add(SNAKESTONE_BRICK_SLAB);
+            entries.add(SERPENT_GRASS_BLOCK);
+            entries.add(SNAKE_JADE_BLOCK);
+            entries.add(SNAKE_JADE_LAMP);
+            entries.add(AMETHYST_INLAID_SNAKESTONE);
+            entries.add(FROST_CRYSTAL_BLOCK);
+            entries.add(ASHEN_BRICKS);
         });
 
     }

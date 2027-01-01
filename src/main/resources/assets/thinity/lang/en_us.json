@@ -212,5 +212,18 @@
   "biome.thinity.serpentwood_thicket": "Serpentwood Thicket",
   "biome.thinity.drifting_dunes": "Drifting Dunes",
   "biome.thinity.frostscale_expanse": "Frostscale Expanse",
-  "biome.thinity.cinder_serpent_wastes": "Cinder Serpent Wastes"
+  "biome.thinity.cinder_serpent_wastes": "Cinder Serpent Wastes",
+  "block.thinity.snakestone": "Snakestone",
+  "block.thinity.snakestone_bricks": "Snakestone Bricks",
+  "block.thinity.cracked_snakestone_bricks": "Cracked Snakestone Bricks",
+  "block.thinity.chiseled_snakestone": "Chiseled Snakestone",
+  "block.thinity.snakestone_pillar": "Snakestone Pillar",
+  "block.thinity.snakestone_brick_stairs": "Snakestone Brick Stairs",
+  "block.thinity.snakestone_brick_slab": "Snakestone Brick Slab",
+  "block.thinity.serpent_grass_block": "Serpentgrass Block",
+  "block.thinity.snake_jade_block": "Snake Jade Block",
+  "block.thinity.snake_jade_lamp": "Snake Jade Lamp",
+  "block.thinity.amethyst_inlaid_snakestone": "Amethyst-Inlaid Snakestone",
+  "block.thinity.frost_crystal_block": "Frost Crystal Block",
+  "block.thinity.ashen_bricks": "Ashen Bricks"
 }

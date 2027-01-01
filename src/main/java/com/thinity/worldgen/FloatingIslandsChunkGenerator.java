@@ -447,6 +447,9 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
             return Blocks.BUDDING_AMETHYST.getDefaultState();
         }
 
+        // Snakestone Barrens are made of snakestone rather than plain stone.
+        if (type == IslandType.STONE && roll < 200) return ModBlocks.SNAKESTONE.getDefaultState();
+
         int oreScale = type == IslandType.ORE ? 5 : 1;
         // Snake Jade Ore is a Snake Realm mineral: only ORE islands yield it.
         // 0.6% of ORE-island stone (the old 0.8% made Jadecore Quarry too rich).
@@ -545,6 +548,8 @@ public class FloatingIslandsChunkGenerator extends ChunkGenerator {
 
         BlockState stateAt(int y, int top, Random random) {
             if (y == top) {
+                if (type == IslandType.JUNGLE) return ModBlocks.SERPENT_GRASS_BLOCK.getDefaultState();
+                if (type == IslandType.STONE) return ModBlocks.SNAKESTONE.getDefaultState();
                 return type.topBlock();
             }
             if (type.hasDirt() && y > top - dirtDepth) {

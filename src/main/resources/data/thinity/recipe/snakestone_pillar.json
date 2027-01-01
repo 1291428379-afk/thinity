@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "item": "thinity:snakestone"
+    }
+  },
+  "result": {
+    "id": "thinity:snakestone_pillar",
+    "count": 2
+  }
+}

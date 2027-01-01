@@ -4,7 +4,7 @@ Fabric mod for Minecraft 1.21.1 with a snake-themed dimension, bosses, armor and
 
 ## Version
 
-**Alpha 0.2.38** - technical alpha. Beta work is in progress on `main`.
+**Alpha 0.2.39** - technical alpha. Beta work is in progress on `main`.
 
 This is not a complete 5-boss release. See **Known Issues** below before playing.
 
@@ -22,7 +22,7 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 
 1. Install Fabric Loader for Minecraft 1.21.1.
 2. Put Fabric API in the `mods` folder.
-3. Put `thinity-0.2.38-alpha.jar` in the `mods` folder.
+3. Put `thinity-0.2.39-alpha.jar` in the `mods` folder.
 4. Start the game with the Fabric 1.21.1 profile.
 
 ## Current Content
@@ -33,6 +33,12 @@ GeckoLib 4.7.2 is bundled as Jar-in-Jar; players do not need to install it separ
 - Snake Realm dimension and floating islands
 - Snake Realm biomes and ambience: the floating islands select a biome from the island type using a custom `thinity:snake_islands` biome source. The dimension now has nine biomes. Original five: Wind-Serpent Meadow (grass: bright cyan sky, cloud wind particles, snake herds, occasional hiss, plains vegetation), Amethyst Sky Isles (crystal: violet sky/fog, end-rod sparkles, amethyst chime additions, snakes + sculk bats), Venom-Fungus Wilds (mushroom: dark teal sky/fog, soul particles, soul-sand-valley wind loop, hisses, sculk snakes/crawlers/bats/spiders), Snakestone Barrens (stone: pale grey-blue sky, drifting white ash, snakes + rare sculk spiders), and Jadecore Quarry (ore: jade-green sky/fog, glow particles, chimes, snakes + sculk bats). Four new biomes use new island types: Serpentwood Thicket (JUNGLE: grass/dirt, jungle trees, ferns, warm flowers, green firefly `glow` particles, hisses, snakes + sculk bats/crawlers), Drifting Dunes (DESERT: sand/sandstone, dead bushes, cacti, warm dune sky, white-ash dust, snakes + sculk crawlers), Frostscale Expanse (FROST: snow/packed-ice, snowy trees, snowflake particles, snakes + amethyst scarabs/sculk bats), and Cinder Serpent Wastes (ASHEN: basalt/blackstone, smoky dark sky, ash particles, soul-sand-valley loop, sculk snakes/crawlers/bats/spiders). Each biome has its own grass/foliage/water colours, ambient sound/mood/addition sounds, particle config, spawn table and vegetation features. The island-type roll keeps ORE on 65..79 so Jadecore Quarry placement is unchanged; new island types fill the freed ranges.
 - Snake Jade Ore now generates inside Snake Realm ORE islands (the Jadecore Quarry biome): 0.6% of ORE-island stone, on top of the existing vanilla ores. Snake Realm is now a formal Snake Jade source.
+- Snake Realm building blocks (all in the Building Blocks tab and the custom Thinity tab, with recipes, self-drop loot tables and pickaxe/iron-tool tags; no stats or progression changes):
+  - Snakestone family: **Snakestone** (natural in Snakestone Barrens: island top + 20% of stone interior), **Snakestone Bricks** (2x2 snakestone -> 4), **Cracked Snakestone Bricks** (smelt bricks), **Chiseled Snakestone** (2 vertical brick slabs), **Snakestone Pillar** (2 vertical snakestone -> 2, axis block), **Snakestone Brick Stairs** (6 bricks -> 4) and **Snakestone Brick Slab** (3 bricks -> 6, double slab drops 2). Snakestone can also be crafted from 4 Stone + 1 Sculk -> 4.
+  - **Serpentgrass Block** (`thinity:serpent_grass_block`): the new top block of Serpentwood Thicket islands (distinct from the older Snake Grass Block `snake_grass_block`); craft 2 Grass Blocks + 1 Snake Jade -> 2. Mineable with a shovel; added to the dirt tag.
+  - **Snake Jade Block** (3x3 Snake Jade; reverses to 9) and **Snake Jade Lamp** (Snake Jade Block + Shroomlight, light level 15).
+  - **Amethyst-Inlaid Snakestone** (4 Snakestone Bricks + 1 Amethyst Shard -> 4), **Frost Crystal Block** (4 Packed Ice + 1 Amethyst Shard -> 4, light level 4), **Ashen Bricks** (2x2 Blackstone -> 4).
+  - New original 16x16 textures: snakestone scales, bricks, cracked bricks, chiseled serpent glyph, fluted pillar, serpent grass top/side, jade block, jade lamp, amethyst inlays, frost crystals, ember-lit ashen bricks.
 - Snake Realm structures (newly generated chunks only; use `/locate structure thinity:snake_realm_ruin` / `thinity:serpent_hatchery`):
   - **Sky Ruin** (`thinity:snake_realm_ruin`): a 13x9x13 broken stone-brick/quartz ruin with four varying corner pillars, shroomlight braziers, a sculk-ingot/jade altar and a loot chest. Can appear on large enough islands in all nine Snake Realm biomes.
   - **Serpent Hatchery** (`thinity:serpent_hatchery`): an 11x7x11 bone-ribbed nest with sniffer/turtle eggs, shroomlights and a loot chest. Appears in all Snake Realm biomes except Amethyst Sky Isles.

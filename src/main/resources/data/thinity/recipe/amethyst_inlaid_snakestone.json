@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "thinity:snakestone_bricks"
+    },
+    {
+      "item": "thinity:snakestone_bricks"
+    },
+    {
+      "item": "thinity:snakestone_bricks"
+    },
+    {
+      "item": "thinity:snakestone_bricks"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    }
+  ],
+  "result": {
+    "id": "thinity:amethyst_inlaid_snakestone",
+    "count": 4
+  }
+}

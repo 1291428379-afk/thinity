@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "thinity:block/snakestone_brick_slab"
+    },
+    "type=double": {
+      "model": "thinity:block/snakestone_bricks"
+    },
+    "type=top": {
+      "model": "thinity:block/snakestone_brick_slab_top"
+    }
+  }
+}

@@ -4,6 +4,18 @@
     "thinity:water_ore",
     "thinity:sculk_ingot_block",
     "thinity:sculk_enchanting_table",
-    "thinity:sculk_anvil"
+    "thinity:sculk_anvil",
+    "thinity:snakestone",
+    "thinity:snakestone_bricks",
+    "thinity:cracked_snakestone_bricks",
+    "thinity:chiseled_snakestone",
+    "thinity:snake_jade_block",
+    "thinity:snake_jade_lamp",
+    "thinity:amethyst_inlaid_snakestone",
+    "thinity:frost_crystal_block",
+    "thinity:ashen_bricks",
+    "thinity:snakestone_pillar",
+    "thinity:snakestone_brick_stairs",
+    "thinity:snakestone_brick_slab"
   ]
 }

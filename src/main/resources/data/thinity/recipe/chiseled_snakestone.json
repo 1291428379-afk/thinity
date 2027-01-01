@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "item": "thinity:snakestone_brick_slab"
+    }
+  },
+  "result": {
+    "id": "thinity:chiseled_snakestone",
+    "count": 1
+  }
+}

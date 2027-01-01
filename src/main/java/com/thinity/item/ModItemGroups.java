@@ -39,6 +39,19 @@ public class ModItemGroups {
                             entries.add(ModItems.PHARAOH_GOLDEN_CROWN);
                             entries.add(ModItems.JORMUNGANDR_EGG);
                             entries.add(ModItems.WORLD_SERPENT_SCALE);
+                            entries.add(ModBlocks.SNAKESTONE);
+                            entries.add(ModBlocks.SNAKESTONE_BRICKS);
+                            entries.add(ModBlocks.CRACKED_SNAKESTONE_BRICKS);
+                            entries.add(ModBlocks.CHISELED_SNAKESTONE);
+                            entries.add(ModBlocks.SNAKESTONE_PILLAR);
+                            entries.add(ModBlocks.SNAKESTONE_BRICK_STAIRS);
+                            entries.add(ModBlocks.SNAKESTONE_BRICK_SLAB);
+                            entries.add(ModBlocks.SERPENT_GRASS_BLOCK);
+                            entries.add(ModBlocks.SNAKE_JADE_BLOCK);
+                            entries.add(ModBlocks.SNAKE_JADE_LAMP);
+                            entries.add(ModBlocks.AMETHYST_INLAID_SNAKESTONE);
+                            entries.add(ModBlocks.FROST_CRYSTAL_BLOCK);
+                            entries.add(ModBlocks.ASHEN_BRICKS);
                         })
                         .build());
 

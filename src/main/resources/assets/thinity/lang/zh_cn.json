@@ -212,5 +212,18 @@
   "biome.thinity.serpentwood_thicket": "蛇影密林",
   "biome.thinity.drifting_dunes": "流沙蛇漠",
   "biome.thinity.frostscale_expanse": "霜蛇冰原",
-  "biome.thinity.cinder_serpent_wastes": "蛇烬荒原"
+  "biome.thinity.cinder_serpent_wastes": "蛇烬荒原",
+  "block.thinity.snakestone": "蛇纹石",
+  "block.thinity.snakestone_bricks": "蛇纹石砖",
+  "block.thinity.cracked_snakestone_bricks": "裂纹蛇纹石砖",
+  "block.thinity.chiseled_snakestone": "雕纹蛇纹石",
+  "block.thinity.snakestone_pillar": "蛇纹石柱",
+  "block.thinity.snakestone_brick_stairs": "蛇纹石砖楼梯",
+  "block.thinity.snakestone_brick_slab": "蛇纹石砖台阶",
+  "block.thinity.serpent_grass_block": "蛇影草方块",
+  "block.thinity.snake_jade_block": "蛇玉块",
+  "block.thinity.snake_jade_lamp": "蛇玉灯",
+  "block.thinity.amethyst_inlaid_snakestone": "紫晶嵌纹蛇纹石",
+  "block.thinity.frost_crystal_block": "霜晶块",
+  "block.thinity.ashen_bricks": "蛇烬砖"
 }

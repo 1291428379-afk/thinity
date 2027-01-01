@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "thinity:block/frost_crystal_block"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "thinity:block/snakestone_pillar_top",
+    "side": "thinity:block/snakestone_pillar"
+  }
+}

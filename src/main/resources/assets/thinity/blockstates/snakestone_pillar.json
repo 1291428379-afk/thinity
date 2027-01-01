@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "thinity:block/snakestone_pillar_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "thinity:block/snakestone_pillar"
+    },
+    "axis=z": {
+      "model": "thinity:block/snakestone_pillar_horizontal",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "minecraft:grass_block"
+    },
+    {
+      "item": "minecraft:grass_block"
+    },
+    {
+      "item": "thinity:snake_jade"
+    }
+  ],
+  "result": {
+    "id": "thinity:serpent_grass_block",
+    "count": 2
+  }
+}

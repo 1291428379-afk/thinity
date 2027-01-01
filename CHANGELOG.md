@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.39-alpha - 2027-01-01
+
+### Added
+
+- Snake Realm building block set (13 blocks; 16x16 original textures, blockstates/models/item models, loot tables, recipes, bilingual names, Building Blocks + Thinity tabs):
+  - Snakestone, Snakestone Bricks, Cracked Snakestone Bricks, Chiseled Snakestone, Snakestone Pillar (axis), Snakestone Brick Stairs, Snakestone Brick Slab (vanilla-style double-slab drop).
+  - Serpentgrass Block (`serpent_grass_block`) distinct from the existing Snake Grass Block; now the top block of Serpentwood Thicket (JUNGLE) islands.
+  - Snake Jade Block (9 jade <-> block), Snake Jade Lamp (light 15; jade block + shroomlight).
+  - Amethyst-Inlaid Snakestone, Frost Crystal Block (light 4), Ashen Bricks.
+- Worldgen hookup: Snakestone Barrens (STONE) island tops become Snakestone and 20% of their stone interior becomes Snakestone (ores unchanged); Serpentwood (JUNGLE) island tops become Serpentgrass Block. Both are natural sources for the new building set.
+- Recipes (Snakestone from 4 Stone + 1 Sculk; brick/stairs/slab variants; cracked by smelting; chiseled from two slabs; pillar; serpent grass from 2 Grass + 1 Snake Jade; jade block/lamp; inlaid/frost/ashen blocks), mineable/pickaxe + needs_iron_tool tags for the 12 stone-like blocks, shovel/dirt tags for Serpentgrass, and creative-tab entries.
+
+### Verified
+
+- Build clean; 370 JSON valid; zero server errors. Placed and state-checked Snakestone, stairs, slab, pillar (axis=x), Jade Lamp, Serpentgrass, inlaid, frost and ashen blocks; stairs/slab loot dropped correctly; generation sample found 321 Serpentgrass blocks on the JUNGLE satellite at (-116, 12) and 2336 Snakestone blocks on the STONE group centre at (-80, -73); no errors. Client-side textures/models and crafting UI not live-viewed.
+
 ## 0.2.38-alpha - 2027-01-01
 
 ### Added

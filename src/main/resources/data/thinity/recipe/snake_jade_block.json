@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "JJJ",
+    "JJJ",
+    "JJJ"
+  ],
+  "key": {
+    "J": {
+      "item": "thinity:snake_jade"
+    }
+  },
+  "result": {
+    "id": "thinity:snake_jade_block",
+    "count": 1
+  }
+}
