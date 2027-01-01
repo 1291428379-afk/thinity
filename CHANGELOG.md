@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.33-alpha - 2027-01-01
+
+### Added
+
+- Sculk food series, five custom food/drink items with 16x16 textures, models, effect tooltips and Food & Drinks tab entries:
+  - Sculk Berries (snack, 2 hunger, Night Vision 20s)
+  - Sculk Stew (7 hunger, Regeneration I 6s + Night Vision 60s, bowl returned, stacks to 1)
+  - Sculk Pie (8 hunger, Absorption I 10s + Night Vision 30s)
+  - Sculk Roast (9 hunger, Strength I 30s + Speed I 20s)
+  - Sculk Echo Brew (drink, always edible, Night Vision 90s + Regeneration I 8s + Glowing 20s, glass bottle returned, stacks to 16)
+- Five shapeless recipes using Sculk, sculpt berries, vanilla berries, mushroom, sugar/wheat/egg, cooked beef, honey bottle and echo shard.
+
+### Verified
+
+- Server smoke: all five foods register and load cleanly; recipes resources validate. Actual eating, effects, container return and drinking animation need a live player to verify.
+
 ## 0.2.32-alpha - 2027-01-01
 
 ### Changed

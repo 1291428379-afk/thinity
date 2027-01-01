@@ -6,7 +6,10 @@ import com.thinity.registry.ModEntities;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.item.*;
 import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.FoodComponent;
 import net.minecraft.component.type.WrittenBookContentComponent;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.text.RawFilteredPair;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
@@ -37,6 +40,11 @@ public class ModItems {
     public static SwordItem SCULK_SWORD;
     public static SculkBoneBowItem SCULK_BONE_BOW;
     public static SculkScepterItem SCULK_SCEPTER;
+    public static SculkFoodItem SCULK_BERRIES;
+    public static SculkFoodItem SCULK_STEW;
+    public static SculkFoodItem SCULK_PIE;
+    public static SculkFoodItem SCULK_ROAST;
+    public static SculkFoodItem SCULK_ECHO_BREW;
     public static PickaxeItem SCULK_PICKAXE;
     public static AxeItem SCULK_AXE;
     public static ShovelItem SCULK_SHOVEL;
@@ -202,6 +210,65 @@ public class ModItems {
                         .maxCount(1)));
         SCULK_SCEPTER = register("sculk_scepter",
                 new SculkScepterItem(new Item.Settings().maxCount(1)));
+
+        // Sculk food series. Effects are applied by the vanilla FoodComponent
+        // when consumed; the tooltips below mirror the same durations.
+        FoodComponent berriesFood = new FoodComponent.Builder()
+                .nutrition(2)
+                .saturationModifier(0.3F)
+                .snack()
+                .statusEffect(new StatusEffectInstance(StatusEffects.NIGHT_VISION, 400), 1.0F)
+                .build();
+        SCULK_BERRIES = register("sculk_berries",
+                new SculkFoodItem(new Item.Settings().food(berriesFood), false,
+                        "item.thinity.sculk_berries.tooltip"));
+
+        FoodComponent stewFood = new FoodComponent.Builder()
+                .nutrition(7)
+                .saturationModifier(0.8F)
+                .statusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 120), 1.0F)
+                .statusEffect(new StatusEffectInstance(StatusEffects.NIGHT_VISION, 1200), 1.0F)
+                .usingConvertsTo(Items.BOWL)
+                .build();
+        SCULK_STEW = register("sculk_stew",
+                new SculkFoodItem(new Item.Settings().food(stewFood).maxCount(1)
+                        .recipeRemainder(Items.BOWL), false,
+                        "item.thinity.sculk_stew.tooltip"));
+
+        FoodComponent pieFood = new FoodComponent.Builder()
+                .nutrition(8)
+                .saturationModifier(1.0F)
+                .statusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, 200), 1.0F)
+                .statusEffect(new StatusEffectInstance(StatusEffects.NIGHT_VISION, 600), 1.0F)
+                .build();
+        SCULK_PIE = register("sculk_pie",
+                new SculkFoodItem(new Item.Settings().food(pieFood), false,
+                        "item.thinity.sculk_pie.tooltip"));
+
+        FoodComponent roastFood = new FoodComponent.Builder()
+                .nutrition(9)
+                .saturationModifier(1.2F)
+                .statusEffect(new StatusEffectInstance(StatusEffects.STRENGTH, 600), 1.0F)
+                .statusEffect(new StatusEffectInstance(StatusEffects.SPEED, 400), 1.0F)
+                .build();
+        SCULK_ROAST = register("sculk_roast",
+                new SculkFoodItem(new Item.Settings().food(roastFood), false,
+                        "item.thinity.sculk_roast.tooltip"));
+
+        FoodComponent echoBrewFood = new FoodComponent.Builder()
+                .nutrition(1)
+                .saturationModifier(0.2F)
+                .alwaysEdible()
+                .statusEffect(new StatusEffectInstance(StatusEffects.NIGHT_VISION, 1800), 1.0F)
+                .statusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 160), 1.0F)
+                .statusEffect(new StatusEffectInstance(StatusEffects.GLOWING, 400), 1.0F)
+                .usingConvertsTo(Items.GLASS_BOTTLE)
+                .build();
+        SCULK_ECHO_BREW = register("sculk_echo_brew",
+                new SculkFoodItem(new Item.Settings().food(echoBrewFood).maxCount(16)
+                        .recipeRemainder(Items.GLASS_BOTTLE), true,
+                        "item.thinity.sculk_echo_brew.tooltip",
+                        "item.thinity.sculk_echo_brew.tooltip2"));
         SCULK_PICKAXE = register("sculk_pickaxe",
                 new PickaxeItem(ModToolMaterials.SCULK, new Item.Settings()));
         SCULK_AXE = register("sculk_axe",
@@ -348,6 +415,14 @@ public class ModItems {
             entries.add(SCULK_CHESTPLATE);
             entries.add(SCULK_LEGGINGS);
             entries.add(SCULK_BOOTS);
+        });
+
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.FOOD_AND_DRINK).register(entries -> {
+            entries.add(SCULK_BERRIES);
+            entries.add(SCULK_STEW);
+            entries.add(SCULK_PIE);
+            entries.add(SCULK_ROAST);
+            entries.add(SCULK_ECHO_BREW);
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS).register(entries -> {

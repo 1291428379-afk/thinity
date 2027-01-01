@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thinity:sculk_berries"
+    },
+    {
+      "item": "thinity:sculk_berries"
+    },
+    {
+      "item": "thinity:sculk_berries"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:egg"
+    }
+  ],
+  "result": {
+    "id": "thinity:sculk_pie",
+    "count": 1
+  }
+}

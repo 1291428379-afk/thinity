@@ -186,5 +186,16 @@
   "message.thinity.sculk_scepter.cast": "Sculk Scepter: sonic boom unleashed (-4 health)",
   "message.thinity.sculk_scepter.cooldown": "Sculk Scepter is cooling down",
   "message.thinity.sculk_scepter.low_health": "Not enough health: casting costs %s HP",
-  "message.thinity.sculk_scepter.no_target": "No target in sight"
+  "message.thinity.sculk_scepter.no_target": "No target in sight",
+  "item.thinity.sculk_berries": "Sculk Berries",
+  "item.thinity.sculk_berries.tooltip": "When eaten: Night Vision 20s",
+  "item.thinity.sculk_stew": "Sculk Stew",
+  "item.thinity.sculk_stew.tooltip": "When eaten: Regeneration I 6s · Night Vision 60s",
+  "item.thinity.sculk_pie": "Sculk Pie",
+  "item.thinity.sculk_pie.tooltip": "When eaten: Absorption I 10s · Night Vision 30s",
+  "item.thinity.sculk_roast": "Sculk Roast",
+  "item.thinity.sculk_roast.tooltip": "When eaten: Strength I 30s · Speed I 20s",
+  "item.thinity.sculk_echo_brew": "Sculk Echo Brew",
+  "item.thinity.sculk_echo_brew.tooltip": "When drunk: Night Vision 90s · Regeneration I 8s · Glowing 20s",
+  "item.thinity.sculk_echo_brew.tooltip2": "Echoes will reveal your position"
 }

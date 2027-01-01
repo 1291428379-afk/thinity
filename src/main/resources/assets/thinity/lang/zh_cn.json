@@ -186,5 +186,16 @@
   "message.thinity.sculk_scepter.cast": "幽匿权杖：音波释放（-4 生命）",
   "message.thinity.sculk_scepter.cooldown": "幽匿权杖冷却中",
   "message.thinity.sculk_scepter.low_health": "生命不足：释放需要 %s 点生命",
-  "message.thinity.sculk_scepter.no_target": "视线内没有可攻击的目标"
+  "message.thinity.sculk_scepter.no_target": "视线内没有可攻击的目标",
+  "item.thinity.sculk_berries": "幽匿浆果",
+  "item.thinity.sculk_berries.tooltip": "食用：夜视 20 秒",
+  "item.thinity.sculk_stew": "幽匿炖汤",
+  "item.thinity.sculk_stew.tooltip": "食用：再生 I 6 秒 · 夜视 60 秒",
+  "item.thinity.sculk_pie": "幽匿派",
+  "item.thinity.sculk_pie.tooltip": "食用：伤害吸收 I 10 秒 · 夜视 30 秒",
+  "item.thinity.sculk_roast": "幽匿烤肉",
+  "item.thinity.sculk_roast.tooltip": "食用：力量 I 30 秒 · 速度 I 20 秒",
+  "item.thinity.sculk_echo_brew": "幽匿回响饮",
+  "item.thinity.sculk_echo_brew.tooltip": "饮用：夜视 90 秒 · 再生 I 8 秒 · 发光 20 秒",
+  "item.thinity.sculk_echo_brew.tooltip2": "回响会暴露你的位置 20 秒"
 }

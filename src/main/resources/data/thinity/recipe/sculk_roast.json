@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:cooked_beef"
+    },
+    {
+      "item": "thinity:sculk_berries"
+    },
+    {
+      "item": "thinity:sculk_berries"
+    },
+    {
+      "item": "minecraft:sculk"
+    }
+  ],
+  "result": {
+    "id": "thinity:sculk_roast",
+    "count": 1
+  }
+}
