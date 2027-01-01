@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.32-alpha - 2027-01-01
+
+### Changed
+
+- Snake Jade armor set (helmet, chestplate, leggings, boots): each piece now has max stack size 1.
+
 ## 0.2.31-alpha - 2027-01-01
 
 ### Added

@@ -150,19 +150,19 @@ public class ModItems {
         // snake jade armor layer; the 3D helmet renderer lives on the helmet-3d branch.
         SNAKE_JADE_HELMET = register("snake_jade_helmet",
                 new SnakeJadeArmorItem(ModArmorMaterials.SNAKE_JADE,
-                        ArmorItem.Type.HELMET, new Item.Settings()));
+                        ArmorItem.Type.HELMET, new Item.Settings().maxCount(1)));
 
         SNAKE_JADE_CHESTPLATE = register("snake_jade_chestplate",
                 new SerpentChestplateItem(ModArmorMaterials.SNAKE_JADE,
-                        ArmorItem.Type.CHESTPLATE, new Item.Settings()));
+                        ArmorItem.Type.CHESTPLATE, new Item.Settings().maxCount(1)));
 
         SNAKE_JADE_LEGGINGS = register("snake_jade_leggings",
                 new SnakeJadeArmorItem(ModArmorMaterials.SNAKE_JADE,
-                        ArmorItem.Type.LEGGINGS, new Item.Settings()));
+                        ArmorItem.Type.LEGGINGS, new Item.Settings().maxCount(1)));
 
         SNAKE_JADE_BOOTS = register("snake_jade_boots",
                 new SnakeJadeArmorItem(ModArmorMaterials.SNAKE_JADE,
-                        ArmorItem.Type.BOOTS, new Item.Settings()));
+                        ArmorItem.Type.BOOTS, new Item.Settings().maxCount(1)));
 
         WATER_HELMET = register("water_helmet",
                 new WaterArmorItem(ModArmorMaterials.WATER,
